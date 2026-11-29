@@ -1,9 +1,11 @@
-/* Tern 简体中文汉化样式 (v0.4.3)
+/* Tern 简体中文汉化样式 (v0.4.5)
  * - 使用嵌套 CSS 压缩体积，远低于 256 KiB 插件样式上限
  * - 性能优化：收窄 :has() 与直接子代选择器作用域、合并公共排版规则，并跳过快捷键列表 (.pf-key) 无效匹配
  * - 全面适配 Tern 0.9.33：原生 Settings 弹窗（导航、14 页标题、说明文案、分段选项、操作按钮、提示文案）、命令面板页签/底栏、标签栏
  * - 跨平台防错位：Keyboard 顶部分组、General Windows 缺失 Browser/System 时的 Files/Saving 锚点、Terminal 缺失 Three-finger swipes 锚点与远程主机 .pf-seg.tn-at 隔离
  * - 适配 Tern 0.9.37 (v0.4.3)：font-size: 0 不再隐藏原文，改用 visibility / 透明文字隐藏英文，修复中英文重叠与分段按钮选中态消失
+ * - 适配 Tern 0.9.38 (v0.4.4)：原生 .pf-lbl .h 新增 max-width: 60ch，font-size: 0 下 ch 归零导致说明文字逐字竖排；改由 ::before 承担 60ch 上限
+ * - 全面适配 Tern 0.9.38 (v0.4.5)：14 页说明文案与新增/重排行重写，新增分节脚注 (.pf-fn > p) 逐条翻译
  */
 
 [data-surface="plugin.zh-cn"] .sf-card, [data-surface="carly"] .sf-card { border-radius: 10px; }
@@ -29,7 +31,7 @@
 button.tb-add > span.lbl { font-size: 0; visibility: hidden; &::before { content: "新建标签页"; font-size: 13px; visibility: visible; display: inline-block; white-space: nowrap; } }
 button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { content: "文件"; font-size: 13px; visibility: visible; display: inline-block; white-space: nowrap; } }
 
-.pf-brand > .pf-name { font-size: 0; visibility: hidden; &::before { content: "设置"; font-size: 14px; visibility: visible; display: inline-block; font-weight: 600; } }
+.pf-brand > .pf-name { font-size: 0; visibility: hidden; &::before { content: "设置"; font-size: 14px; visibility: visible; display: inline-block; font-weight: 600; white-space: nowrap; } }
 .pf-groups > .pf-group > .nav-head { font-size: 0; visibility: hidden; &::before { font-size: 12.5px; visibility: visible; display: inline-block;  } }
 .pf-groups > .pf-group > .pf-items > .nav-row > .pf-txt > .lbl { font-size: 0; visibility: hidden; &::before { font-size: 13.5px; visibility: visible; display: inline-block;  } }
 .pf-groups > .pf-group:nth-of-type(1) > .nav-head::before { content: "应用"; }
@@ -58,286 +60,294 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
 .pf-doc {
   > section.pf-sec > h2.pf-sec-t { font-size: 0; visibility: hidden; &::before { font-size: 12.5px; visibility: visible; display: inline-block;  } }
   > section.pf-sec > .pf-rows > .pf-row:not(.pf-key) > .pf-lbl > .t { font-size: 0; visibility: hidden; &::before { font-size: 13.5px; visibility: visible; display: inline-block;  } }
-  > section.pf-sec > .pf-rows > .pf-row:not(.pf-key) > .pf-lbl > .h { font-size: 0; visibility: hidden; &::before { font-size: 12.5px; visibility: visible; display: inline-block; line-height: 1.45; display: block; } }
+  > section.pf-sec > .pf-rows > .pf-row:not(.pf-key) > .pf-lbl > .h { font-size: 0; visibility: hidden; max-width: none; &::before { font-size: 12.5px; visibility: visible; line-height: 1.45; display: block; max-width: 60ch; } }
   > section.pf-sec > .pf-rows > .pf-row:not(.pf-key) .pf-seg:not(.tn-at) > button { font-size: 0; color: transparent; &::after { font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+  > section.pf-sec > .pf-fn > p::before { font-size: 12px; line-height: 16px; display: block; }
 }
 
 .pf-nav:has(> .pf-groups > .pf-group:nth-of-type(1) > .pf-items > .nav-row:nth-of-type(1).on) + .pf-scroll > .pf-doc {
   > header.pf-head > h1.pf-title::before { content: "常规"; }
   > section.pf-sec:nth-of-type(1) {
-    > h2.pf-sec-t::before { content: "Shell 终端"; }
-    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "默认 Shell"; }
-      > .pf-lbl > .h::before { content: "在本机新建终端块时运行的登录 Shell，留空则使用当前系统默认登录 Shell"; }
-    }
-  }
-  > section.pf-sec:nth-of-type(2) {
     > h2.pf-sec-t::before { content: "标签与分屏"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "新建标签与分屏默认启动"; }
-      > .pf-lbl > .h::before { content: "按下新建标签或分屏快捷键时默认启动的类型，选“每次询问”将弹出类型列表（终端与智能体快捷键始终新建对应类型）"; }
+      > .pf-lbl > .t::before { content: "Shell"; }
+      > .pf-lbl > .h::before { content: "留空则运行你的登录 Shell"; }
+    }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
+      > .pf-lbl > .t::before { content: "新建标签与分屏时打开"; }
+      > .pf-lbl > .h::before { content: "⌘T 和 ⌘D 新建的类型"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "终端"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "智能体"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "每次询问"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "新建标签起始位置"; }
-      > .pf-lbl > .h::before { content: "分屏总是从当前窗格所在目录启动；此项决定新建独立标签页时的初始目录"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "当前目录"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "启动目录"; }
-    }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "默认启动目录"; }
-      > .pf-lbl > .h::before { content: "无目录可继承时新建窗口和会话的初始路径（远程主机在其自身目录启动；留空或目录不存在时使用主目录）"; }
+      > .pf-lbl > .t::before { content: "新块放置位置"; }
+      > .pf-lbl > .h::before { content: "在当前聚焦块旁打开的块放在哪里"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "自动适配"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "右侧"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "下方"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "焦点越过边缘时切换标签页"; }
-      > .pf-lbl > .h::before { content: "在靠近窗口边缘的窗格继续向外移动焦点时，切换到上一或下一标签页（顶部标签用 ←/→，侧边标签用 ↑/↓）"; }
-      /* Tern 0.9.37 turned this toggle into Stay / Next tab / Wrap around */
-      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "不切换"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "下一标签页"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "循环切换"; }
+      > .pf-lbl > .t::before { content: "新标签页起始目录"; }
+      > .pf-lbl > .h::before { content: "分屏总是从被拆分块所在目录启动"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "当前目录"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "起始文件夹"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
+      > .pf-lbl > .t::before { content: "起始文件夹"; }
+      > .pf-lbl > .h::before { content: "本机新窗口和新会话的起始目录；留空则为主目录"; }
+    }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
+      > .pf-lbl > .t::before { content: "到达标签页边缘时"; }
+      > .pf-lbl > .h::before { content: "焦点移出标签页边缘时的行为"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "停留"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "下一标签页"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "循环"; }
+    }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(7) {
       > .pf-lbl > .t::before { content: "向左移动焦点进入文件树"; }
-      > .pf-lbl > .h::before { content: "当文件树面板打开时，在最左侧窗格继续向左移动焦点将直接聚焦文件树"; }
+      > .pf-lbl > .h::before { content: "文件树显示时，从最左侧的块向左移动焦点"; }
     }
   }
-  > section.pf-sec:nth-of-type(3) {
+  > section.pf-sec:nth-of-type(2) {
     > h2.pf-sec-t::before { content: "文本选择"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "选中即复制"; }
-      > .pf-lbl > .h::before { content: "在终端中完成文本选区后自动复制到剪贴板"; }
-    }
-    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "中键粘贴"; }
-      > .pf-lbl > .h::before { content: "鼠标中键粘贴最近一次在任意应用中选中的文本；选择“跟随桌面”将遵循系统桌面设置"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "跟随桌面"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "开启"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "关闭"; }
+      > .pf-lbl > .h::before { content: "完成选择后自动放到剪贴板"; }
     }
   }
-  > section.pf-sec:nth-of-type(4) {
-    > h2.pf-sec-t::before { content: "超链接"; }
+  > section.pf-sec:nth-of-type(3) {
+    > h2.pf-sec-t::before { content: "链接"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "打开链接方式"; }
-      > .pf-lbl > .h::before { content: "点击终端或界面链接的触发方式；设为单击时拖选仍可复制，使用鼠标的 vim/tmux 等程序保留普通点击"; }
+      > .pf-lbl > .h::before { content: "⌘+单击总能打开链接；拖动仍会选中文本"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "单击"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "Ctrl+单击"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "⌘+单击"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
       > .pf-lbl > .t::before { content: "网页链接打开位置"; }
-      > .pf-lbl > .h::before { content: "点击网页链接时使用 Tern 内置浏览器块还是系统默认浏览器"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "内置浏览器"; }
+      > .pf-lbl > .h::before { content: "点击时按住 ⌥ 则用另一种方式打开"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "Tern"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "默认浏览器"; }
     }
   }
-  > section.pf-sec:nth-of-type(5):has(.pf-row:first-of-type .pf-seg:not(.tn-at)) {
-    > h2.pf-sec-t::before { content: "内置浏览器"; }
+  > section.pf-sec:nth-of-type(4) {
+    > h2.pf-sec-t::before { content: "浏览器"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "新浏览器块的网站数据存储"; }
-      > .pf-lbl > .h::before { content: "新建浏览器块保存 Cookie、本地存储与缓存的作用域（按仓库隔离会绑定到当前 Git 仓库）"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "全局共享"; }
+      > .pf-lbl > .t::before { content: "新浏览器块的网站数据"; }
+      > .pf-lbl > .h::before { content: "新块存放 Cookie、存储和缓存的位置：全部共用一份、按仓库或按会话"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "共享"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "按仓库"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "按会话"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "浏览器配置档案"; }
-      > .pf-lbl > .h::before { content: "自定义浏览器数据隔离档案名称"; }
+      > .pf-lbl > .t::before { content: "配置档案"; }
+      > .pf-lbl > .h::before { content: "你自己的数据存储，在块的配置档案标签中用「New profile…」创建"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "新浏览器块的网站数据：可在块的配置档案标签中切换"; } } }
   }
   > section.pf-sec:has(.pf-row:nth-of-type(6) .pf-sw) {
     > h2.pf-sec-t::before { content: "文件树"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "显示隐藏文件"; }
-      > .pf-lbl > .h::before { content: "在文件树侧栏中显示以点开头的隐藏文件与目录"; }
+      > .pf-lbl > .h::before { content: "在文件树中显示点开头的文件（在文件树中按 ⇧⌘.）"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "显示 Git 忽略文件"; }
-      > .pf-lbl > .h::before { content: "在文件树中以淡色显示 .gitignore 忽略的条目"; }
+      > .pf-lbl > .t::before { content: "显示忽略文件"; }
+      > .pf-lbl > .h::before { content: "被 git 忽略的条目以淡色显示"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "过滤搜索包含忽略目录"; }
-      > .pf-lbl > .h::before { content: "在文件树过滤搜索时一并检索被 Git 忽略的目录内容"; }
+      > .pf-lbl > .t::before { content: "搜索忽略文件"; }
+      > .pf-lbl > .h::before { content: "过滤（⌘F）时也搜索 node_modules 等目录"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "折叠单一子目录链"; }
-      > .pf-lbl > .h::before { content: "将仅含单个子文件夹的路径链合并为一行展示"; }
+      > .pf-lbl > .t::before { content: "紧凑显示文件夹"; }
+      > .pf-lbl > .h::before { content: "只有一个子文件夹时与上级合并为一行：crates / tern / src"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
-      > .pf-lbl > .t::before { content: "自动定位当前打开文件"; }
-      > .pf-lbl > .h::before { content: "切换文件编辑器时自动在左侧文件树中滚动定位该文件"; }
+      > .pf-lbl > .t::before { content: "定位当前文件"; }
+      > .pf-lbl > .h::before { content: "文件树跟随你正在编辑的块"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
-      > .pf-lbl > .t::before { content: "单击文件即预览"; }
-      > .pf-lbl > .h::before { content: "单击文件即快速预览内容；关闭则需双击或按空格预览"; }
+      > .pf-lbl > .t::before { content: "单击打开"; }
+      > .pf-lbl > .h::before { content: "单击即预览文件；否则需双击或按空格"; }
     }
   }
   > section.pf-sec:has(.pf-row:nth-of-type(6) .pf-sw) + section.pf-sec {
-    > h2.pf-sec-t::before { content: "自动保存"; }
+    > h2.pf-sec-t::before { content: "保存"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "编辑器自动保存"; }
-      > .pf-lbl > .h::before { content: "在文件块编辑器中修改内容后的自动保存策略"; }
+      > .pf-lbl > .t::before { content: "自动保存"; }
+      > .pf-lbl > .h::before { content: "文件块无需 ⌘S 即可保存；不会覆盖已被改动的文件"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "关闭"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "延时保存"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "失焦保存"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "切换焦点时"; }
     }
   }
   > section.pf-sec:has(.pf-row:nth-of-type(6) .pf-sw) + section.pf-sec + section.pf-sec:not(:has(.pf-status.tn-up-line)) {
-    > h2.pf-sec-t::before { content: "系统集成"; }
+    > h2.pf-sec-t::before { content: "系统"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "桌面集成"; }
-      > .pf-lbl > .h::before { content: "将 Tern 注册到应用菜单、打开方式与默认终端选项，并在 ~/.local/bin 中链接 tern 命令；关闭则移除"; }
+      > .pf-lbl > .t::before { content: "命令行"; }
+      > .pf-lbl > .h::before { content: "在登录 Shell 能找到的位置链接 tern，在任意终端输入 tern 即可打开 Tern"; }
     }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
+      > .pf-lbl > .t::before { content: "macOS 权限"; }
+      > .pf-lbl > .h::before { content: "Tern 及其中运行的程序可以做什么：访问网络、读取所有文件夹、立即启动新程序"; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "设置…"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+    }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "命令行：关闭则移除该链接"; } } }
   }
   > section.pf-sec:has(.pf-status.tn-up-line):has(.pf-sw) {
     > h2.pf-sec-t::before { content: "更新"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(2) {
-      > .pf-lbl > .h::before { content: "从 build.stencil.so 获取新版本，点击“重启并更新”可立即安装"; }
-      .pf-ctl button.btn.sm:first-of-type { font-size: 0; color: transparent; &::after { content: "检查更新"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      > .pf-lbl > .t { font-size: 13.5px; visibility: visible; }
+      > .pf-lbl > .h::before { content: "新版本来自 build.stencil.so，「重启以更新」会立即安装"; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "检查更新"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
     > .pf-rows > .pf-row:not(.pf-key):last-of-type {
-      > .pf-lbl > .t::before { content: "自动检查并下载更新"; }
-      > .pf-lbl > .h::before { content: "每小时后台检测新版本并下载，退出 Tern 时安装；关闭则仅手动检查时更新"; }
+      > .pf-lbl > .t::before { content: "自动更新"; }
+      > .pf-lbl > .h::before { content: "每小时检查一次，在后台下载新版本并在退出时安装"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "自动更新：关闭后，Tern 仅在你点「检查更新」时检查，下载好的版本也只在你点「重启以更新」时安装"; } } }
   }
   > section.pf-sec:has(.pf-status.tn-up-line):has(.pf-sw) + section.pf-sec {
-    > h2.pf-sec-t::before { content: "omp 助手"; }
+    > h2.pf-sec-t::before { content: "omp"; }
     > .pf-rows > .pf-row:not(.pf-key):last-of-type {
-      > .pf-lbl > .t::before { content: "由 Tern 自动托管"; }
-      > .pf-lbl > .h::before { content: "由 Tern 从 build.stencil.so 安装并自动更新 omp，并优先加入终端 PATH"; }
+      > .pf-lbl > .t::before { content: "由 Tern 托管"; }
+      > .pf-lbl > .h::before { content: "Tern 从 build.stencil.so 安装 omp 并保持更新，在其终端中将它放在 PATH 首位，并链接到 Shell 能找到的位置"; }
       .pf-ctl button.btn.sm:first-of-type:last-of-type { font-size: 0; color: transparent; &::after { content: "安装 omp"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
       .pf-ctl button.btn.sm:nth-of-type(1):not(:last-of-type) { font-size: 0; color: transparent; &::after { content: "检查更新"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
       .pf-ctl button.btn.sm:nth-of-type(2) { font-size: 0; color: transparent; &::after { content: "停止托管"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
   }
   > section.pf-sec:has(.pf-status.tn-up-line):has(.pf-sw) + section.pf-sec + section.pf-sec {
-    > h2.pf-sec-t::before { content: "ovnfs 文件系统"; }
+    > h2.pf-sec-t::before { content: "ovnfs"; }
     > .pf-rows > .pf-row:not(.pf-key):last-of-type {
-      > .pf-lbl > .t::before { content: "由 Tern 自动托管"; }
-      > .pf-lbl > .h::before { content: "由 Tern 从 build.stencil.so 安装并自动更新 ovnfs，并加入终端 PATH"; }
+      > .pf-lbl > .t::before { content: "由 Tern 托管"; }
+      > .pf-lbl > .h::before { content: "Tern 从 build.stencil.so 安装 ovnfs 并保持更新，在其终端中将它放在 PATH 首位，并链接到 Shell 能找到的位置；运行中的 ovnfs 守护进程在 ovnfs restart 后切换到新版本"; }
       .pf-ctl button.btn.sm:first-of-type:last-of-type { font-size: 0; color: transparent; &::after { content: "安装 ovnfs"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
       .pf-ctl button.btn.sm:nth-of-type(1):not(:last-of-type) { font-size: 0; color: transparent; &::after { content: "检查更新"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
       .pf-ctl button.btn.sm:nth-of-type(2) { font-size: 0; color: transparent; &::after { content: "停止托管"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
   }
   > section.pf-sec:has(.pf-status.tn-up-line):has(.pf-sw) + section.pf-sec + section.pf-sec + section.pf-sec {
-    > h2.pf-sec-t::before { content: "ABKit 网页引擎"; }
+    > h2.pf-sec-t::before { content: "ABKit"; }
     > .pf-rows > .pf-row:not(.pf-key):last-of-type {
-      > .pf-lbl > .t::before { content: "由 Tern 自动托管"; }
-      > .pf-lbl > .h::before { content: "由 Tern 安装并自动更新 ABKit（用于 omp 浏览器与 Tern 内置网页视图的底层渲染引擎）"; }
+      > .pf-lbl > .t::before { content: "由 Tern 托管"; }
+      > .pf-lbl > .h::before { content: "Tern 从 build.stencil.so 安装 ABKit（omp 浏览器和 Tern 网页视图的网页引擎）并保持更新，链接到 ~/.o2/lib/abkit 供两者使用；网页视图和 omp 浏览器重新启动后切换到新版本"; }
       .pf-ctl button.btn.sm:first-of-type:last-of-type { font-size: 0; color: transparent; &::after { content: "安装 ABKit"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
       .pf-ctl button.btn.sm:nth-of-type(1):not(:last-of-type) { font-size: 0; color: transparent; &::after { content: "检查更新"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
       .pf-ctl button.btn.sm:nth-of-type(2) { font-size: 0; color: transparent; &::after { content: "停止托管"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
-  }
-  > section.pf-sec:has(.pf-status.tn-up-line):has(.pf-sw) {
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(2) > .pf-lbl > .t { font-size: 13.5px; visibility: visible; }
   }
 }
 
 .pf-nav:has(> .pf-groups > .pf-group:nth-of-type(1) > .pf-items > .nav-row:nth-of-type(2).on) + .pf-scroll > .pf-doc {
   > header.pf-head > h1.pf-title::before { content: "智能体"; }
   > section.pf-sec:nth-of-type(1) {
-    > h2.pf-sec-t::before { content: "默认配置"; }
+    > h2.pf-sec-t::before { content: "默认"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "默认智能体命令"; }
-      > .pf-lbl > .h::before { content: "新建智能体块时通过登录 Shell 启动的命令"; }
+      > .pf-lbl > .t::before { content: "智能体"; }
+      > .pf-lbl > .h::before { content: "智能体块（⇧⌘A）运行的命令"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "新建智能体打开位置"; }
-      > .pf-lbl > .h::before { content: "通过快捷键或菜单新建智能体块时的放置位置"; }
+      > .pf-lbl > .t::before { content: "新智能体打开位置"; }
+      > .pf-lbl > .h::before { content: "新智能体块放在哪里"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "分屏"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "单窗格时替换"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "替换"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "新标签页"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "新智能体打开位置：当标签页唯一的窗格是停在提示符的空闲 Shell 时「替换」会占用它，否则分屏打开"; } } }
   }
   > section.pf-sec:nth-of-type(2) {
-    > h2.pf-sec-t::before { content: "系统通知"; }
+    > h2.pf-sec-t::before { content: "通知"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "等待人工确认时通知"; }
-      > .pf-lbl > .h::before { content: "当 Tern 处于后台且智能体阻塞等待确认或输入时发送系统通知"; }
+      > .pf-lbl > .t::before { content: "需要处理时"; }
+      > .pf-lbl > .h::before { content: "Tern 在后台时，智能体等待你（被阻塞或提问）会发送系统通知"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "回复完成时通知"; }
-      > .pf-lbl > .h::before { content: "当 Tern 处于后台且智能体结束本轮输出时发送系统通知"; }
+      > .pf-lbl > .t::before { content: "本轮结束时"; }
+      > .pf-lbl > .h::before { content: "Tern 在后台时，智能体完成或失败本轮会发送系统通知"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "需要处理时：点击通知会跳到该智能体的窗格"; } } }
   }
   > section.pf-sec:nth-of-type(3) {
-    > h2.pf-sec-t::before { content: "ACP 原生对话"; }
+    > h2.pf-sec-t::before { content: "ACP 对话"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "输入 Agent CLI 时自动以 ACP 打开"; }
-      > .pf-lbl > .h::before { content: "在终端输入 claude、codex 等命令时自动转为 Tern 原生 ACP 对话界面（新开 Shell 生效）"; }
+      > .pf-lbl > .t::before { content: "以 ACP 对话打开智能体命令"; }
+      > .pf-lbl > .h::before { content: "在新的 Tern Shell 中输入 claude、codex 或 copilot 会通过 ACP 在 Tern 对话中打开，首次会询问一次；`command claude` 运行其自带界面"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "显示 Claude 思考摘要"; }
-      > .pf-lbl > .h::before { content: "在 Claude 对话界面中展示其思考摘要"; }
+      > .pf-lbl > .t::before { content: "显示 Claude 的思考"; }
+      > .pf-lbl > .h::before { content: "Claude 对话在工作时显示其推理摘要"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "显示 Claude 的思考：环境变量 MAX_THINKING_TOKENS=0 会关闭思考"; } } }
   }
   > section.pf-sec:nth-of-type(4):has(.pf-row:nth-of-type(3)) {
     > h2.pf-sec-t::before { content: "Claude Code"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "命令行工具"; }
-      .pf-ctl button.btn.sm:first-of-type { font-size: 0; color: transparent; &::after { content: "安装"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      > .pf-lbl > .h { font-size: 12.5px; visibility: visible; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "以 ACP 对话方式打开 Claude Code"; }
-      > .pf-lbl > .h::before { content: "在新 Tern 终端中输入 claude 时自动打开 Tern 对话界面；关闭则运行 Claude Code 原生界面"; }
+      > .pf-lbl > .t::before { content: "以 ACP 对话打开 Claude Code"; }
+      > .pf-lbl > .h::before { content: "在新的 Tern Shell 中输入 claude 会打开 Tern 对话"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "使用 Claude Code 自带文件与终端工具"; }
-      > .pf-lbl > .h::before { content: "在 ACP 对话中由 Claude Code 自行读写文件与执行命令，而非通过 Tern 执行"; }
+      > .pf-lbl > .t::before { content: "使用 Claude Code 自带的文件和终端工具"; }
+      > .pf-lbl > .h::before { content: "在 ACP 对话中由 Claude Code 自己读写文件、运行命令，而不经过 Tern"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "以 ACP 对话打开 Claude Code：关闭则运行 Claude Code 自己的界面"; } } }
   }
   > section.pf-sec:nth-of-type(5):has(.pf-row:nth-of-type(3)) {
     > h2.pf-sec-t::before { content: "Codex"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "命令行工具"; }
-      .pf-ctl button.btn.sm:first-of-type { font-size: 0; color: transparent; &::after { content: "安装"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      > .pf-lbl > .h { font-size: 12.5px; visibility: visible; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "以 ACP 对话方式打开 Codex"; }
-      > .pf-lbl > .h::before { content: "在新 Tern 终端中输入 codex 时自动打开 Tern 对话界面；关闭则运行 Codex 原生界面"; }
+      > .pf-lbl > .t::before { content: "以 ACP 对话打开 Codex"; }
+      > .pf-lbl > .h::before { content: "在新的 Tern Shell 中输入 codex 会打开 Tern 对话"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "使用 Codex 自带文件与终端工具"; }
-      > .pf-lbl > .h::before { content: "在 ACP 对话中由 Codex 自行读写文件与执行命令，而非通过 Tern 执行"; }
+      > .pf-lbl > .t::before { content: "使用 Codex 自带的文件和终端工具"; }
+      > .pf-lbl > .h::before { content: "在 ACP 对话中由 Codex 自己读写文件、运行命令，而不经过 Tern"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "以 ACP 对话打开 Codex：关闭则运行 Codex 自己的界面"; } } }
   }
   > section.pf-sec:nth-of-type(6):has(.pf-row:nth-of-type(3)) {
     > h2.pf-sec-t::before { content: "GitHub Copilot"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "命令行工具"; }
-      .pf-ctl button.btn.sm:first-of-type { font-size: 0; color: transparent; &::after { content: "安装"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      > .pf-lbl > .h { font-size: 12.5px; visibility: visible; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "以 ACP 对话方式打开 GitHub Copilot"; }
-      > .pf-lbl > .h::before { content: "在新 Tern 终端中输入 copilot 时自动打开 Tern 对话界面；关闭则运行 GitHub Copilot 原生界面"; }
+      > .pf-lbl > .t::before { content: "以 ACP 对话打开 GitHub Copilot"; }
+      > .pf-lbl > .h::before { content: "在新的 Tern Shell 中输入 copilot 会打开 Tern 对话"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "使用 GitHub Copilot 自带文件与终端工具"; }
-      > .pf-lbl > .h::before { content: "在 ACP 对话中由 GitHub Copilot 自行读写文件与执行命令，而非通过 Tern 执行"; }
+      > .pf-lbl > .t::before { content: "使用 GitHub Copilot 自带的文件和终端工具"; }
+      > .pf-lbl > .h::before { content: "在 ACP 对话中由 GitHub Copilot 自己读写文件、运行命令，而不经过 Tern"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "以 ACP 对话打开 GitHub Copilot：关闭则运行 GitHub Copilot 自己的界面"; } } }
   }
   > section.pf-sec:nth-last-of-type(2) {
     > h2.pf-sec-t::before { content: "自定义智能体"; }
     > .pf-rows > .pf-row:not(.pf-key):first-of-type {
-      > .pf-lbl > .t::before { content: "智能体列表"; }
-      > .pf-lbl > .h::before { content: "添加自定义的 ACP 智能体（指定 ID、显示名称和启动命令）"; }
-      .pf-ctl button.btn.sm:first-of-type { font-size: 0; color: transparent; &::after { content: "添加"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      > .pf-lbl > .t::before { content: "智能体"; }
+      > .pf-lbl > .h::before { content: "通过 stdio 使用 ACP 的命令"; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "添加"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "智能体：环境变量在 settings.json 中设置"; } } }
   }
   > section.pf-sec:last-of-type {
     > h2.pf-sec-t::before { content: "MCP 服务器"; }
     > .pf-rows > .pf-row:not(.pf-key):first-of-type {
-      > .pf-lbl > .t::before { content: "服务器列表"; }
-      > .pf-lbl > .h::before { content: "为 Tern 内置智能体会话注入的 MCP 工具服务器"; }
-      .pf-ctl button.btn.sm:first-of-type { font-size: 0; color: transparent; &::after { content: "添加"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      > .pf-lbl > .t::before { content: "服务器"; }
+      > .pf-lbl > .h::before { content: "智能体在 Tern 对话中可用的工具"; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "添加"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "服务器：环境变量和请求头在 settings.json 中设置；${VAR} 读取环境变量"; } } }
   }
-  > section.pf-sec:nth-of-type(4):has(.pf-row:nth-of-type(3)) > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) > .pf-lbl > .h { font-size: 12.5px; visibility: visible; }
-  > section.pf-sec:nth-of-type(5):has(.pf-row:nth-of-type(3)) > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) > .pf-lbl > .h { font-size: 12.5px; visibility: visible; }
-  > section.pf-sec:nth-of-type(6):has(.pf-row:nth-of-type(3)) > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) > .pf-lbl > .h { font-size: 12.5px; visibility: visible; }
   > section.pf-sec:nth-last-of-type(2) > .pf-rows > .pf-row:not(.pf-key):not(:first-of-type) { > .pf-lbl { > .t { font-size: 13.5px; visibility: visible; } > .h { font-size: 12.5px; visibility: visible; } } .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); } }
   > section.pf-sec:last-of-type > .pf-rows > .pf-row:not(.pf-key):not(:first-of-type) { > .pf-lbl { > .t { font-size: 13.5px; visibility: visible; } > .h { font-size: 12.5px; visibility: visible; } } .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); } }
 }
@@ -345,86 +355,86 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
 .pf-nav:has(> .pf-groups > .pf-group:nth-of-type(1) > .pf-items > .nav-row:nth-of-type(3).on) + .pf-scroll > .pf-doc {
   > header.pf-head > h1.pf-title::before { content: "外观"; }
   > section.pf-sec:nth-of-type(1) {
-    > h2.pf-sec-t::before { content: "配色主题"; }
-    > .pf-rows > .pf-row:not(.pf-key):last-of-type {
-      > .pf-lbl > .t::before { content: "主题同步状态"; }
-      > .pf-lbl > .h::before { content: "未单独固定深浅色主题时，自动跟随 omp 的 config.yml 主题配置"; }
-    }
-    .tn-pf-hint { font-size: 0; visibility: hidden; &::before { content: "悬停主题卡片可实时预览，点击即可选用；按住卡片可全窗口预览该主题效果。"; font-size: 12px; visibility: visible; display: inline-block; line-height: 16px; display: block; } }
-  }
-  > section.pf-sec:nth-of-type(2) {
-    > h2.pf-sec-t::before { content: "外观与字体"; }
-    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "外观模式"; }
-      > .pf-lbl > .h::before { content: "跟随系统深浅色，或固定使用浅色/深色外观"; }
+    > h2.pf-sec-t::before { content: "主题"; }
+    > .pf-rows > .pf-row:not(.pf-key):first-of-type {
+      > .pf-lbl > .t::before { content: "外观"; }
+      > .pf-lbl > .h::before { content: "浅色、深色或跟随系统"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "跟随系统"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "浅色"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "深色"; }
     }
+    > .pf-rows > .pf-row:not(.pf-key):last-of-type {
+      > .pf-lbl > .t::before { content: "跟随 omp"; }
+      > .pf-lbl > .h::before { content: "使用 omp 的 config.yml 所选主题：深色时 titanium，浅色时 light"; }
+    }
+    .tn-pf-hint { font-size: 0; visibility: hidden; &::before { content: "悬停主题卡片即可试用，点击选用；按住卡片可在整个窗口预览"; font-size: 12.5px; visibility: visible; } }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "跟随 omp：读取 omp 的默认配置（~/.omp/agent）"; } } }
+  }
+  > section.pf-sec:nth-of-type(2) {
+    > h2.pf-sec-t::before { content: "文字"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
+      > .pf-lbl > .t::before { content: "字体"; }
+      > .pf-lbl > .h::before { content: "终端网格使用的字体；旁边是网格以及编辑器、差异和对话中代码的字号（⌘= 和 ⌘− 会同时调整它和界面字号）"; }
+    }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "终端主字体"; }
-      > .pf-lbl > .h::before { content: "终端网格使用的主字体家族与基准字号（留空使用内置字体，快捷键可缩放字号）"; }
+      > .pf-lbl > .t::before { content: "粗体字体"; }
+      > .pf-lbl > .h::before { content: "粗体文字的字体，可填多个、按优先级排列；留空使用主字体的 Bold 字形"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "粗体字体"; }
-      > .pf-lbl > .h::before { content: "终端粗体文字使用的字体家族（留空跟随主字体）"; }
+      > .pf-lbl > .t::before { content: "斜体字体"; }
+      > .pf-lbl > .h::before { content: "斜体文字的字体，可填多个、按优先级排列；留空使用主字体的 Italic 字形"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "斜体字体"; }
-      > .pf-lbl > .h::before { content: "终端斜体文字使用的字体家族（留空跟随主字体）"; }
+      > .pf-lbl > .t::before { content: "粗斜体字体"; }
+      > .pf-lbl > .h::before { content: "粗斜体文字的字体，可填多个、按优先级排列；留空使用主字体的 Bold Italic 字形"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
-      > .pf-lbl > .t::before { content: "粗斜体字体"; }
-      > .pf-lbl > .h::before { content: "终端粗斜体文字使用的字体家族"; }
+      > .pf-lbl > .t::before { content: "字重"; }
+      > .pf-lbl > .h::before { content: "终端网格文字的字重；粗体再加 300，至少 700"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
-      > .pf-lbl > .t::before { content: "字体字重"; }
-      > .pf-lbl > .h::before { content: "终端正常文本的字重（100–900，默认 400）"; }
+      > .pf-lbl > .t::before { content: "代码字体"; }
+      > .pf-lbl > .h::before { content: "终端网格之外的等宽文字：编辑器和块中的代码"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(8) {
-      > .pf-lbl > .t::before { content: "代码等宽字体"; }
-      > .pf-lbl > .h::before { content: "界面代码块、徽章、面板及编辑器使用的等宽字体家族"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(7) {
+      > .pf-lbl > .t::before { content: "界面字体"; }
+      > .pf-lbl > .h::before { content: "界面使用的字体，可按优先级填写多个"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(7) {
-      > .pf-lbl > .t::before { content: "界面无衬线字体"; }
-      > .pf-lbl > .h::before { content: "菜单、设置面板等 UI 界面文字的字体家族与缩放字号"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(8) {
+      > .pf-lbl > .t::before { content: "行高"; }
+      > .pf-lbl > .h::before { content: "加到每个终端和代码行上：整数像素（2、-1）或百分比（20%），同 Ghostty 的 adjust-cell-height"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(6) {
-      > .pf-lbl > .t::before { content: "终端行高"; }
-      > .pf-lbl > .h::before { content: "附加到终端网格行高的像素值或百分比（例如 2、-1 或 20%）"; }
-    }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(5) {
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(9) {
       > .pf-lbl > .t::before { content: "字符宽度"; }
-      > .pf-lbl > .h::before { content: "附加到终端字符列宽的像素值或百分比（例如 1 或 -5%）"; }
+      > .pf-lbl > .h::before { content: "加到每个终端和代码列上：整数像素（1、-1）或百分比（-7%），同 Ghostty 的 adjust-cell-width"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(4) {
-      > .pf-lbl > .t::before { content: "窗格内边距"; }
-      > .pf-lbl > .h::before { content: "终端文本区域与窗格边框之间的水平和垂直内边距（px）"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(10) {
+      > .pf-lbl > .t::before { content: "内边距"; }
+      > .pf-lbl > .h::before { content: "终端文字与块边缘的间距：先水平后垂直，同 Ghostty 的 window-padding-x 和 -y"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(3) {
-      > .pf-lbl > .t::before { content: "文字像素对齐"; }
-      > .pf-lbl > .h::before { content: "将所有字形对齐到整数设备像素；关闭则保留亚像素平滑定位"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(11) {
+      > .pf-lbl > .t::before { content: "文字对齐像素"; }
+      > .pf-lbl > .h::before { content: "像多数终端一样把每个字符画在整像素上：文字更锐利，间距最多有半像素不均"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(2) {
-      > .pf-lbl > .t::before { content: "自动对比度修正"; }
-      > .pf-lbl > .h::before { content: "自动提亮或修正终端中对比度过低的文字颜色"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "仅浅色主题"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "始终"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "关闭"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(12) {
+      > .pf-lbl > .t::before { content: "加粗文字"; }
+      > .pf-lbl > .h::before { content: "用 macOS 字体平滑而非更粗的字形加粗终端、代码和命令输出的文字，同 Ghostty 的 font-thicken；旁边是强度，从最轻的 0 到 255"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):last-of-type {
-      > .pf-lbl > .t::before { content: "减弱动画效果"; }
-      > .pf-lbl > .h::before { content: "是否减少界面过渡与动画（跟随系统、始终开启或关闭）"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "跟随系统"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "开启"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "关闭"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(13) {
+      > .pf-lbl > .t::before { content: "响铃波纹"; }
+      > .pf-lbl > .h::before { content: "响铃时还会从光标处向终端扩散一圈波纹"; }
     }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(14) {
+      > .pf-lbl > .t::before { content: "CRT 关机效果"; }
+      > .pf-lbl > .h::before { content: "关闭窗口会话时像老式显像管一样熄灭"; }
+    }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "代码字体：留空时编辑器跟随「字体」，其余使用内置的 Ioskeley Mono Term"; } } > p:nth-of-type(2) { font-size: 0; &::before { content: "界面字体：留空使用默认字体；字号作用于标签页、菜单、块和设置"; } } > p:nth-of-type(3) { font-size: 0; &::before { content: "字符宽度：字形本身大小不变"; } } > p:nth-of-type(4) { font-size: 0; &::before { content: "文字对齐像素：关闭时字符按四分之一像素定位"; } } > p:nth-of-type(5) { font-size: 0; &::before { content: "响铃波纹：关闭时窗格边缘闪烁"; } } > p:nth-of-type(6) { font-size: 0; &::before { content: "CRT 关机效果：关闭时淡出"; } } }
   }
   > section.pf-sec:nth-of-type(3) {
-    > h2.pf-sec-t::before { content: "光标与指针"; }
+    > h2.pf-sec-t::before { content: "光标"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "光标形状"; }
-      > .pf-lbl > .h::before { content: "默认光标外观（自动模式下终端为方块、编辑器为竖线并由程序控制）"; }
+      > .pf-lbl > .t::before { content: "形状"; }
+      > .pf-lbl > .h::before { content: "「自动」保留各处默认（终端用方块、编辑器用竖线）并允许程序修改：Shell 在提示符处请求竖线，Vim 随模式切换"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "自动"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "方块"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "柔和"; }
@@ -432,398 +442,489 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
       .pf-seg:not(.tn-at) > button:nth-of-type(5)::after { content: "下划线"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "允许程序改变光标"; }
-      > .pf-lbl > .h::before { content: "固定光标形状后仍允许 Vim 等程序临时切换光标形态"; }
+      > .pf-lbl > .t::before { content: "允许程序修改"; }
+      > .pf-lbl > .h::before { content: "Shell 和 Vim 等程序也能切换上面选定的形状，释放后恢复；关闭则始终显示所选形状"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "光标闪烁"; }
-      > .pf-lbl > .h::before { content: "光标是否按程序请求周期性闪烁；关闭则保持常亮"; }
+      > .pf-lbl > .t::before { content: "闪烁"; }
+      > .pf-lbl > .h::before { content: "光标闪烁（终端中需程序请求），停止输入 10 秒后保持静止"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "呼吸渐变闪烁"; }
-      > .pf-lbl > .h::before { content: "以柔和淡入淡出代替生硬的闪烁切换"; }
+      > .pf-lbl > .t::before { content: "平滑闪烁"; }
+      > .pf-lbl > .h::before { content: "闪烁时淡出再淡入"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
-      > .pf-lbl > .t::before { content: "平滑滑行"; }
-      > .pf-lbl > .h::before { content: "光标跳转位置时的平滑移动时长（0–240 ms，0 为瞬间移动）"; }
+      > .pf-lbl > .t::before { content: "滑行"; }
+      > .pf-lbl > .h::before { content: "光标移动到新位置时滑行而非跳跃的时长"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
-      > .pf-lbl > .t::before { content: "移动拖尾特效"; }
-      > .pf-lbl > .h::before { content: "光标大幅跳转时留下的动态视觉拖尾效果"; }
+      > .pf-lbl > .t::before { content: "拖尾"; }
+      > .pf-lbl > .h::before { content: "光标跳转时留下的效果：Neovide 的拉伸跃迁、kitty 的彗星、火焰、星火或渐隐回声"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "关闭"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "跃迁"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "彗星"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(4)::after { content: "焰迹"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(4)::after { content: "火焰"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(5)::after { content: "星火"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(6)::after { content: "回声"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(7) {
-      > .pf-lbl > .t::before { content: "形状切换脉冲"; }
-      > .pf-lbl > .h::before { content: "光标形状改变时（如切换 Vim 模式）触发的脉冲波纹特效"; }
+      > .pf-lbl > .t::before { content: "脉冲"; }
+      > .pf-lbl > .h::before { content: "程序改变光标形状时（如 Vim 切换模式时方块变竖线）触发的效果（「形状」为自动或允许程序修改时）"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "关闭"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "波纹"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "音爆"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "冲击"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(4)::after { content: "方框波纹"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(5)::after { content: "方框冲击"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(8) {
-      > .pf-lbl > .t::before { content: "在终端窗格生效"; }
-      > .pf-lbl > .h::before { content: "将上述光标设置应用到终端窗格"; }
+      > .pf-lbl > .t::before { content: "用于终端"; }
+      > .pf-lbl > .h::before { content: "终端窗格使用此光标"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(9) {
-      > .pf-lbl > .t::before { content: "在输入编排器生效"; }
-      > .pf-lbl > .h::before { content: "将上述光标设置应用到 omp 等内置输入编排器"; }
+      > .pf-lbl > .t::before { content: "用于对话输入框"; }
+      > .pf-lbl > .h::before { content: "omp 的输入框也使用它"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(10) {
-      > .pf-lbl > .t::before { content: "在编辑器生效"; }
-      > .pf-lbl > .h::before { content: "将上述光标设置应用到文件编辑器"; }
+      > .pf-lbl > .t::before { content: "用于编辑器"; }
+      > .pf-lbl > .h::before { content: "文件块编辑代码、文本和 Markdown 时使用它"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(11) {
-      > .pf-lbl > .t::before { content: "鼠标指针样式"; }
-      > .pf-lbl > .h::before { content: "鼠标悬停在终端区域时的指针形态"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "I 型文本"; }
+      > .pf-lbl > .t::before { content: "鼠标指针"; }
+      > .pf-lbl > .h::before { content: "鼠标在终端上方时的指针"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "I 型"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "箭头"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "鼠标指针：可点击打开的链接上仍显示手形"; } } }
   }
   > section.pf-sec:nth-of-type(4) {
     > h2.pf-sec-t::before { content: "界面风格"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "窗口布局"; }
-      > .pf-lbl > .h::before { content: "主窗口框架、标签与窗格的组织方式"; }
+      > .pf-lbl > .t::before { content: "布局"; }
+      > .pf-lbl > .h::before { content: "终端周围的界面框架有多少（⌃⌘L 循环切换）"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "导轨"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "浮动"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "平铺"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(4)::after { content: "工作室"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(5)::after { content: "停靠"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "背景材质"; }
-      > .pf-lbl > .h::before { content: "窗口背景的毛玻璃、半透明或纯色实底质感"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "毛玻璃"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "半透明"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "纯色实底"; }
+      > .pf-lbl > .t::before { content: "标签页滑动切换"; }
+      > .pf-lbl > .h::before { content: "平铺布局下标签页在无尽长条上并排：三指轻扫从所在一侧滑入下一个，越过最后一个回到第一个"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "不透明度"; }
-      > .pf-lbl > .h::before { content: "半透明窗口背景的不透明比例（0–100%）"; }
+      > .pf-lbl > .t::before { content: "材质"; }
+      > .pf-lbl > .h::before { content: "窗口表面的材质"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "液态玻璃"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "透明"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "实色"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "背景模糊"; }
-      > .pf-lbl > .h::before { content: "半透明背景背后的高斯模糊半径（0 为清晰无模糊）"; }
+      > .pf-lbl > .t::before { content: "不透明度"; }
+      > .pf-lbl > .h::before { content: "玻璃效果下终端背景遮住桌面的程度"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
-      > .pf-lbl > .t::before { content: "界面密度"; }
-      > .pf-lbl > .h::before { content: "紧凑直角分屏或带圆角边距的岛屿卡片风格"; }
+      > .pf-lbl > .t::before { content: "模糊"; }
+      > .pf-lbl > .h::before { content: "「透明」材质下窗口背后桌面的模糊程度"; }
+    }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
+      > .pf-lbl > .t::before { content: "密度"; }
+      > .pf-lbl > .h::before { content: "块彼此紧贴，或各自成为卡片"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "岛屿"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "紧凑"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
-      > .pf-lbl > .t::before { content: "标签栏位置"; }
-      > .pf-lbl > .h::before { content: "标签页列表放置在顶部水平栏还是左侧垂直侧栏"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "水平顶部"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "垂直侧栏"; }
-    }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(7) {
-      > .pf-lbl > .t::before { content: "自动隐藏侧边标签栏"; }
-      > .pf-lbl > .h::before { content: "垂直标签栏收起为左边缘细条，鼠标移入时滑出展开"; }
+      > .pf-lbl > .t::before { content: "标签栏"; }
+      > .pf-lbl > .h::before { content: "位于顶部，或在侧边显示所有会话的标签页（⇧⌘S）"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "顶部"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "侧边"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(8) {
-      > .pf-lbl > .t::before { content: "滚轮滚动侧边栏切标签"; }
-      > .pf-lbl > .h::before { content: "在垂直标签栏上滚动滚轮直接切换上一/下一标签页"; }
+      > .pf-lbl > .t::before { content: "隐藏侧边标签栏"; }
+      > .pf-lbl > .h::before { content: "侧边标签栏收进窗口边缘的细条，指针停留时滑出（⌘B 隐藏或显示）"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(9) {
-      > .pf-lbl > .t::before { content: "跨会话统一编号侧边标签"; }
-      > .pf-lbl > .h::before { content: "将垂直侧边栏中所有会话的标签页统一按顺序编号，使快捷键数字始终指向固定标签；关闭则按各会话分别编号"; }
+      > .pf-lbl > .t::before { content: "在侧边标签栏上滚动切换标签"; }
+      > .pf-lbl > .h::before { content: "在侧边标签栏上用滚轮或触控板滚动会选中上一个或下一个标签页，而不是滚动列表；触控板轻扫一次移动一个"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(2) {
-      > .pf-lbl > .t::before { content: "系统原生标题栏与窗口按钮"; }
-      > .pf-lbl > .h::before { content: "使用操作系统原生的标题栏或窗口控制按钮，替代 Tern 在标签栏内自绘的控制按钮"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(10) {
+      > .pf-lbl > .t::before { content: "跨会话为侧边标签编号"; }
+      > .pf-lbl > .h::before { content: "标签编号及其快捷键把侧边所有会话的标签页算作一个列表，同一数字始终指向同一标签页；关闭则只计当前会话"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):last-of-type {
-      > .pf-lbl > .t::before { content: "自定义程序图标"; }
-      > .pf-lbl > .h::before { content: "在标签页与窗格卡片上替换特定程序的默认图标"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(11) {
+      > .pf-lbl > .t::before { content: "系统红绿灯按钮"; }
+      > .pf-lbl > .h::before { content: "在标签栏中使用 macOS 自带的关闭、最小化和全屏按钮；关闭则由 Tern 自绘"; }
     }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(12) {
+      > .pf-lbl > .t::before { content: "程序图标"; }
+      > .pf-lbl > .h::before { content: "替换标签页、窗格行和停放卡片上程序自身的图标：按程序（codex、vim、shell）或命令（nvim、npm）填写 程序=图标（codex=provider-openai, nvim=sparkle）"; }
+    }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "标签页滑动切换：点击和按键始终立即切换；关闭时轻扫也立即切换"; } } > p:nth-of-type(2) { font-size: 0; &::before { content: "程序图标：插件为同一程序提供的图标优先；对应 settings.json 中的 program_icons"; } } }
   }
   > section.pf-sec:nth-of-type(5) {
-    > h2.pf-sec-t::before { content: "窗格与状态栏"; }
+    > h2.pf-sec-t::before { content: "窗格"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "窗格标题栏"; }
-      > .pf-lbl > .h::before { content: "何时显示每个窗格顶部的标题与目录信息栏"; }
+      > .pf-lbl > .h::before { content: "窗格标题及分屏、浮动、缩放和关闭按钮：从不显示、标签页分屏后显示或每个窗格都显示"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "从不"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "分屏时"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "始终"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2):not(:has(.btn.sm)) {
-      > .pf-lbl > .t::before { content: "淡化非聚焦窗格"; }
-      > .pf-lbl > .h::before { content: "分屏时为非聚焦窗格叠加柔暗蒙层以突出当前焦点；设为关闭则所有窗格保持相同亮度"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
+      > .pf-lbl > .t::before { content: "淡化未聚焦窗格"; }
+      > .pf-lbl > .h::before { content: "标签页分屏时，未聚焦的窗格和块蒙上一层的程度，让聚焦的更突出"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(3) {
-      > .pf-lbl > .t::before { content: "底部组件"; }
-      > .pf-lbl > .h::before { content: "窗口底部状态栏显示的组件（当前目录、分支、上次命令、系统指标、AI 用量等）"; }
-      .pf-ctl button.btn.sm:first-of-type { font-size: 0; color: transparent; &::after { content: "编辑组件…"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
+      > .pf-lbl > .t::before { content: "小组件"; }
+      > .pf-lbl > .h::before { content: "窗口底部的小组件：聚焦窗格的目录和分支、上一条命令、本机监控、omp 的 AI 用量以及插件小组件"; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "编辑小组件…"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(2) {
-      > .pf-lbl > .t::before { content: "组件栏外观"; }
-      > .pf-lbl > .h::before { content: "底部状态组件的视觉样式"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "简约"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
+      > .pf-lbl > .t::before { content: "小组件栏样式"; }
+      > .pf-lbl > .h::before { content: "小组件之间如何区分：均匀间距、柔和胶囊、细线描边或细线分隔"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "朴素"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "胶囊"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "描边"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(4)::after { content: "分隔"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):last-of-type {
-      > .pf-lbl > .t::before { content: "原生 tmux 状态栏"; }
-      > .pf-lbl > .h::before { content: "将窗格内运行的 tmux 状态栏渲染为 Tern 原生外观"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
+      > .pf-lbl > .t::before { content: "tmux 状态栏"; }
+      > .pf-lbl > .h::before { content: "把窗格中运行的 tmux 状态栏绘制为 Tern 原生样式：会话及其窗口显示为窗格标题栏的外观，点击即可切换窗口"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "窗格标题栏：除非小组件栏中有「目录」小组件，标题栏还会显示目录和分支"; } } > p:nth-of-type(2) { font-size: 0; &::before { content: "淡化未聚焦窗格：关闭时每个窗格保持完整对比度"; } } }
   }
   > section.pf-sec:nth-of-type(6) {
-    > h2.pf-sec-t::before { content: "程序原生界面"; }
+    > h2.pf-sec-t::before { content: "程序"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "对话阅读风格"; }
-      > .pf-lbl > .h::before { content: "支持 TSP 的程序（如 omp）对话记录排版方式"; }
+      > .pf-lbl > .t::before { content: "对话样式"; }
+      > .pf-lbl > .h::before { content: "omp 对话的呈现方式：「阅读」为居中栏，「脊线」为步骤时间线，「控制台」为 omp 自己的终端外观"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "阅读"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "时间线"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "脊线"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "控制台"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2):has(.pf-seg:not(.tn-at)) {
-      > .pf-lbl > .t::before { content: "时间线列宽"; }
-      > .pf-lbl > .h::before { content: "Spine 时间线风格的对话栏宽度：标准为居中窄栏，宽栏更舒展，全宽铺满整个窗格"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
+      > .pf-lbl > .t::before { content: "对话宽度"; }
+      > .pf-lbl > .h::before { content: "「阅读」和「脊线」栏的宽度：标准为居中阅读栏，宽为更宽的栏，全宽像「控制台」一样铺满窗格"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "标准"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "宽栏"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "宽"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "全宽"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3):has(.pf-seg:not(.tn-at)) {
-      > .pf-lbl > .t::before { content: "omp 设置打开方式"; }
-      > .pf-lbl > .h::before { content: "在 omp 中执行 /settings 时的打开形态：覆盖窗格的独立弹窗，或贴在对话旁的侧栏"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "独立弹窗"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "对话侧栏"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
+      > .pf-lbl > .t::before { content: "欢迎动画"; }
+      > .pf-lbl > .h::before { content: "空白的「阅读」对话如何开场：ASCII 字符迸发、盲文沿窗格打印或点阵涟漪，首条提示前显示 omp 标志"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "随机"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "冲击波"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "点阵"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "折叠工具调用"; }
-      > .pf-lbl > .h::before { content: "将连续的工具调用和思考过程折叠到单行摘要"; }
+      > .pf-lbl > .t::before { content: "omp 设置"; }
+      > .pf-lbl > .h::before { content: "omp 的 /settings 如何打开：像 Tern 设置一样在窗格上方弹出窗口，或在对话旁打开侧栏"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "窗口"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "对话旁"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
-      > .pf-lbl > .t::before { content: "展开思考过程"; }
-      > .pf-lbl > .h::before { content: "默认展开 AI 的思考内容，不折叠到标题下"; }
+      > .pf-lbl > .t::before { content: "折叠工具调用"; }
+      > .pf-lbl > .h::before { content: "回答出现后，连续的工具调用和思考折叠为一行「Worked · Read ×2 · 1 thought」，适用于所有对话样式"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
-      > .pf-lbl > .t::before { content: "上下文状态条"; }
-      > .pf-lbl > .h::before { content: "在输入编排器上方显示上下文占用状态条"; }
+      > .pf-lbl > .t::before { content: "展开思考"; }
+      > .pf-lbl > .h::before { content: "omp 的思考完整展开、与回答并列，不再显示折叠它的「Thought」行"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(7) {
-      > .pf-lbl > .t::before { content: "失焦保持输入框展开"; }
-      > .pf-lbl > .h::before { content: "切换到其他窗格时保持输入框完整展开"; }
+      > .pf-lbl > .t::before { content: "上下文进度线"; }
+      > .pf-lbl > .h::before { content: "omp 输入框顶部随对话占用上下文窗口而填满的线条；点击可查看占用明细。关闭则不显示"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(8) {
-      > .pf-lbl > .t::before { content: "智能体任务托盘"; }
-      > .pf-lbl > .h::before { content: "将 omp 正在运行的子智能体与后台任务以托盘卡片形式显示在输入框上方；关闭则仅显示计数摘要"; }
+      > .pf-lbl > .t::before { content: "保持输入框展开"; }
+      > .pf-lbl > .h::before { content: "切换到其他窗格时 omp 的输入框保持完整展开"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(5) {
-      > .pf-lbl > .t::before { content: "输入框渲染模式"; }
-      > .pf-lbl > .h::before { content: "输入框草稿按纯文本还是渲染后的 Markdown 显示"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(9) {
+      > .pf-lbl > .t::before { content: "智能体托盘"; }
+      > .pf-lbl > .h::before { content: "omp 运行中的子智能体和后台任务以卡片形式显示在输入框上方"; }
+    }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(10) {
+      > .pf-lbl > .t::before { content: "输入框"; }
+      > .pf-lbl > .h::before { content: "omp 输入框如何显示你的草稿"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "纯文本"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "Markdown"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(4) {
-      > .pf-lbl > .t::before { content: "Markdown 标题样式"; }
-      > .pf-lbl > .h::before { content: "标注式以正文大小加粗并带 # 标记；自动模式跟随当前对话阅读风格"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(11) {
+      > .pf-lbl > .t::before { content: "Markdown 标题"; }
+      > .pf-lbl > .h::before { content: "「标注」让标题保持正文字号、加粗并带暗色 # 标记，与 omp 终端视图一致"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "自动"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "标注式"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "分级字号"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "标注"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "按级缩放"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(3) {
-      > .pf-lbl > .t::before { content: "代码块自动折行"; }
-      > .pf-lbl > .h::before { content: "对话回复中的代码块长行自动折行适配宽度；关闭则单行横向滚动"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(12) {
+      > .pf-lbl > .t::before { content: "代码自动换行"; }
+      > .pf-lbl > .h::before { content: "代码块和回复中代码的长行按对话宽度换行"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(2) {
-      > .pf-lbl > .t::before { content: "代码编辑对比方式"; }
-      > .pf-lbl > .h::before { content: "原生界面展示文件修改差异的方式；宽度足够时并排模式左右对比新旧内容"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "行内"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(13) {
+      > .pf-lbl > .t::before { content: "编辑差异"; }
+      > .pf-lbl > .h::before { content: "原生界面如何显示差异"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "内联"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "并排"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):last-of-type {
-      > .pf-lbl > .t::before { content: "Tab 缩进宽度"; }
-      > .pf-lbl > .h::before { content: "原生界面代码块与 Diff 中每个 Tab 对应的空格列数"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(14) {
+      > .pf-lbl > .t::before { content: "Tab 宽度"; }
+      > .pf-lbl > .h::before { content: "代码和差异中每个 Tab 占的列数"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "欢迎动画：「随机」在每次启动 Tern 时选一种"; } } > p:nth-of-type(2) { font-size: 0; &::before { content: "展开思考：进行中的思考保留加载动画和计时"; } } > p:nth-of-type(3) { font-size: 0; &::before { content: "保持输入框展开：关闭时折叠为一行（会话名、未发送草稿和用量），把空间留给对话"; } } > p:nth-of-type(4) { font-size: 0; &::before { content: "智能体托盘：关闭时恢复托盘之前的样式：输入框上方显示运行中智能体和任务的计数，点击打开智能体或任务列表；运行中的会话立即切换"; } } > p:nth-of-type(5) { font-size: 0; &::before { content: "输入框：Markdown 会像 Notion 一样按最终效果显示粗体、代码、链接、标题、列表和引用，光标到达时才显示标记；纯文本则逐字显示"; } } > p:nth-of-type(6) { font-size: 0; &::before { content: "Markdown 标题：「自动」跟随对话样式：「阅读」中按级缩放，「脊线」和「控制台」中为标注"; } } > p:nth-of-type(7) { font-size: 0; &::before { content: "代码自动换行：关闭时保持单行，代码块可横向滚动"; } } > p:nth-of-type(8) { font-size: 0; &::before { content: "编辑差异：窗格足够宽时「并排」把新旧内容左右放置"; } } }
   }
 }
 
 .pf-nav:has(> .pf-groups > .pf-group:nth-of-type(1) > .pf-items > .nav-row:nth-of-type(4).on) + .pf-scroll > .pf-doc {
   > header.pf-head > h1.pf-title::before { content: "终端"; }
   > section.pf-sec:nth-of-type(1) {
-    > h2.pf-sec-t::before { content: "滚动与历史"; }
+    > h2.pf-sec-t::before { content: "滚动"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "平滑滚动"; }
-      > .pf-lbl > .h::before { content: "为终端、编辑器与列表的滚轮滚动添加缓动动画"; }
+      > .pf-lbl > .h::before { content: "让终端、文件、列表和画布中的滚轮滚动更平滑"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
       > .pf-lbl > .t::before { content: "弹性回弹"; }
-      > .pf-lbl > .h::before { content: "滚动到边缘时启用橡皮筋回弹效果；关闭则直接停止"; }
+      > .pf-lbl > .h::before { content: "滚动超出终端、文件、列表和画布边缘时拉伸并弹回"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "滚动条显示"; }
-      > .pf-lbl > .h::before { content: "终端区域滚动条的显示策略"; }
+      > .pf-lbl > .t::before { content: "滚动条"; }
+      > .pf-lbl > .h::before { content: "终端何时显示可拖动的滚动条"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "自动"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "始终"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "从不"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4):has(.pf-sw) {
-      > .pf-lbl > .t::before { content: "三指触控板手势"; }
-      > .pf-lbl > .h::before { content: "允许三指滑动触发标签预览、调度中心与切标签"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
+      > .pf-lbl > .t::before { content: "三指轻扫"; }
+      > .pf-lbl > .h::before { content: "在触控板上三指下滑预览标签页，再下滑进入调度中心，上滑返回，左右滑切换标签页"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(2) {
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
       > .pf-lbl > .t::before { content: "滚动速度"; }
-      > .pf-lbl > .h::before { content: "鼠标滚轮与触控板的滚动灵敏度倍率（25–500%）"; }
+      > .pf-lbl > .h::before { content: "鼠标滚轮和触控板在终端、文件、列表和画布中的滚动距离，相对于系统速度"; }
     }
-    > .pf-rows > .pf-row:not(.pf-key):last-of-type {
-      > .pf-lbl > .t::before { content: "回滚缓冲行数"; }
-      > .pf-lbl > .h::before { content: "每个终端窗格在内存中保留的历史输出行数"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
+      > .pf-lbl > .t::before { content: "回滚行数"; }
+      > .pf-lbl > .h::before { content: "每个终端保留的行数，压缩存放在会话守护进程和本窗口内存中；调低会立即释放最旧的行，「清除」释放全部"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "平滑滚动：关闭时滚动立即生效，终端按整行滚动；触控板直接跟随手指，自行处理鼠标的程序保留自己的滚动"; } } > p:nth-of-type(2) { font-size: 0; &::before { content: "弹性回弹：关闭时滚动到边缘即停止"; } } > p:nth-of-type(3) { font-size: 0; &::before { content: "滚动条：「自动」在滚动时或指针靠近右边缘时显示"; } } > p:nth-of-type(4) { font-size: 0; &::before { content: "三指轻扫：关闭时 Tern 忽略这些手势"; } } > p:nth-of-type(5) { font-size: 0; &::before { content: "回滚行数：崩溃恢复会保存每个终端最新的 2 MiB"; } } }
   }
   > section.pf-sec:nth-of-type(2) {
-    > h2.pf-sec-t::before { content: "程序集成"; }
+    > h2.pf-sec-t::before { content: "程序"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "原生程序界面 (TSP)"; }
-      > .pf-lbl > .h::before { content: "允许支持 Tern Surface Protocol 的程序（如 omp）渲染原生界面"; }
+      > .pf-lbl > .t::before { content: "原生程序界面"; }
+      > .pf-lbl > .h::before { content: "支持 Tern Surface Protocol 的程序（omp）绘制原生视图"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "原生命令输出镜头"; }
-      > .pf-lbl > .h::before { content: "自动将 git、ls、cargo、docker 等命令输出渲染为原生交互块"; }
+      > .pf-lbl > .t::before { content: "原生命令输出"; }
+      > .pf-lbl > .h::before { content: "把识别出的命令（git、ls、cargo、docker…）显示为原生视图；原始输出点一下即可查看"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "长输出折叠阈值"; }
-      > .pf-lbl > .h::before { content: "单条命令输出超过此行数时自动折叠中间内容，仅保留首尾"; }
+      > .pf-lbl > .t::before { content: "输出折叠阈值"; }
+      > .pf-lbl > .h::before { content: "命令结束后，较长的输出折叠为首尾几行；单条命令保留此行数或回滚行数的八分之一，取较大者"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "原生 Shell Tab 补全"; }
-      > .pf-lbl > .h::before { content: "在光标处以原生弹出框显示 Shell 的 Tab 补全候选"; }
+      > .pf-lbl > .t::before { content: "原生补全"; }
+      > .pf-lbl > .h::before { content: "在原生弹出框中显示 Tab 补全；补全内容仍由 Shell 决定"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
-      > .pf-lbl > .t::before { content: "原生编排器编辑体验"; }
-      > .pf-lbl > .h::before { content: "为程序输入框启用常规选区、复制剪切与标准文本编辑"; }
+      > .pf-lbl > .t::before { content: "原生输入框编辑"; }
+      > .pf-lbl > .h::before { content: "在 omp 输入框中用 ⇧+方向键或拖动选中，然后直接输入覆盖、⌘X、⌘C 或 ⌘A；⌃Z 执行撤销而不是挂起 omp"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
-      > .pf-lbl > .t::before { content: "聊天自动拼写纠错"; }
-      > .pf-lbl > .h::before { content: "在聊天输入框中启用系统拼写纠错与词组建议"; }
+      > .pf-lbl > .t::before { content: "对话自动纠错"; }
+      > .pf-lbl > .h::before { content: "在 omp 和智能体对话的输入框中，键盘像聊天应用一样纠正拼写并联想下一个词"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "原生程序界面：关闭时它们以字符单元绘制"; } } > p:nth-of-type(2) { font-size: 0; &::before { content: "输出折叠阈值：「从不」保留所有行"; } } > p:nth-of-type(3) { font-size: 0; &::before { content: "原生输入框编辑：关闭或处于 Vim 模式时，所有按键直接交给程序"; } } > p:nth-of-type(4) { font-size: 0; &::before { content: "对话自动纠错：关闭时按输入原样提交"; } } }
   }
   > section.pf-sec:nth-of-type(3) {
-    > h2.pf-sec-t::before { content: "原生提示符"; }
+    > h2.pf-sec-t::before { content: "提示符"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "启用原生提示符"; }
-      > .pf-lbl > .h::before { content: "将 zsh/bash/fish/PowerShell 提示符渲染为原生状态条（新开 Shell 生效）"; }
+      > .pf-lbl > .t::before { content: "原生提示符"; }
+      > .pf-lbl > .h::before { content: "由 Tern 自己绘制 Shell 的提示符行（zsh、bash、fish、nushell 和 PowerShell），调整大小时不会折行或错位"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "预设风格起点"; }
-      > .pf-lbl > .h::before { content: "原生提示符的预设风格（或从 p10k 配置导入）"; }
+      > .pf-lbl > .t::before { content: "起始预设"; }
+      > .pf-lbl > .h::before { content: "下面各项的起点"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(4) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(5) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(6) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(7) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(8) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(9) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(10) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(11) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(12) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(13) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(14) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "配色方案"; }
-      > .pf-lbl > .h::before { content: "覆盖提示符使用的配色主题"; }
+      > .pf-lbl > .t::before { content: "配色"; }
+      > .pf-lbl > .h::before { content: "每个分段的颜色，含随主题切换的浅色和深色版本"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(4) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(5) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(6) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(7) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(8) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(9) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(10) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(11) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(12) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(13) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(14) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "填充方式"; }
-      > .pf-lbl > .h::before { content: "实色胶囊背景还是纯文本风格"; }
+      > .pf-lbl > .t::before { content: "填充"; }
+      > .pf-lbl > .h::before { content: "分段显示为彩色色块或彩色文字"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "色块"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "文字"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
-      > .pf-lbl > .t::before { content: "分段形状"; }
-      > .pf-lbl > .h::before { content: "各个提示符分段块的几何形状"; }
+      > .pf-lbl > .t::before { content: "形状"; }
+      > .pf-lbl > .h::before { content: "色块的端部和分隔形状"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "圆角"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "胶囊"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "箭头"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(4)::after { content: "斜切"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(5)::after { content: "直角"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(6)::after { content: "标签"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(7)::after { content: "渐隐"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
-      > .pf-lbl > .t::before { content: "外框样式"; }
-      > .pf-lbl > .h::before { content: "提示符周围边框线风格"; }
+      > .pf-lbl > .t::before { content: "外框"; }
+      > .pf-lbl > .h::before { content: "把状态条与下方输入行连起来的线条"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "无"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "圆角"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "直角"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(7) {
-      > .pf-lbl > .t::before { content: "框线右端收尾"; }
-      > .pf-lbl > .h::before { content: "启用边框时绘制右侧收尾线条"; }
+      > .pf-lbl > .t::before { content: "行尾"; }
+      > .pf-lbl > .h::before { content: "外框沿右边缘的右端"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "开"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "关"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(8) {
-      > .pf-lbl > .t::before { content: "中间填充线"; }
-      > .pf-lbl > .h::before { content: "提示符左右分段之间的连线填充样式"; }
+      > .pf-lbl > .t::before { content: "间隙"; }
+      > .pf-lbl > .h::before { content: "状态条左右两侧之间的填充"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "无"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "线"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "点"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(9) {
       > .pf-lbl > .t::before { content: "提示符字符"; }
-      > .pf-lbl > .h::before { content: "输入行首引导符号（如 ❯、➜、λ、$）"; }
+      > .pf-lbl > .h::before { content: "输入内容前的字符；出错后变红"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(4) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(5) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(6) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(7) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(10) {
-      > .pf-lbl > .t::before { content: "分段分隔符"; }
-      > .pf-lbl > .h::before { content: "纯文本模式下分段之间的分隔符"; }
+      > .pf-lbl > .t::before { content: "分隔符"; }
+      > .pf-lbl > .h::before { content: "分段之间的分隔"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "空格"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "文字"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "圆点"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(4)::after { content: "竖线"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(11) {
-      > .pf-lbl > .t::before { content: "Git 状态格式"; }
-      > .pf-lbl > .h::before { content: "Git 分支与变更统计的展示格式"; }
+      > .pf-lbl > .t::before { content: "Git"; }
+      > .pf-lbl > .h::before { content: "分支及其变更的显示方式"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "计数"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "符号"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "紧凑"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(4)::after { content: "仅分支"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(5) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(12) {
-      > .pf-lbl > .t::before { content: "目录显示格式"; }
-      > .pf-lbl > .h::before { content: "工作目录路径的缩写方式"; }
+      > .pf-lbl > .t::before { content: "目录"; }
+      > .pf-lbl > .h::before { content: "显示多少工作目录"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "完整路径"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "从仓库起"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "最后三级"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(4)::after { content: "仅最后一级"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(13) {
-      > .pf-lbl > .t::before { content: "显示分段图标"; }
-      > .pf-lbl > .h::before { content: "在目录、Git、时间分段前显示图标"; }
+      > .pf-lbl > .t::before { content: "图标"; }
+      > .pf-lbl > .h::before { content: "分段图标，或文字和纯文本"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "开"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "关"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(14) {
-      > .pf-lbl > .t::before { content: "时钟格式"; }
-      > .pf-lbl > .h::before { content: "提示符中时间的制式"; }
+      > .pf-lbl > .t::before { content: "时钟"; }
+      > .pf-lbl > .h::before { content: "时间的显示方式"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "24 小时"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "24 小时含秒"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "12 小时"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(15) {
-      > .pf-lbl > .t::before { content: "提示符前空行"; }
-      > .pf-lbl > .h::before { content: "每次输出新提示符前插入一行空白"; }
+      > .pf-lbl > .t::before { content: "空行"; }
+      > .pf-lbl > .h::before { content: "每个提示符上方空一行，隔开上一条命令的输出和下一个提示符"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(16) {
-      > .pf-lbl > .t::before { content: "提示符分段定制"; }
-      > .pf-lbl > .h::before { content: "自定义左右两侧各分段的布局排列"; }
+      > .pf-lbl > .t::before { content: "提示符分段"; }
+      > .pf-lbl > .h::before { content: "状态条左右两侧依次显示的内容；所有风格共用一套"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "左"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "右"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(17) {
       > .pf-lbl > .t::before { content: "折叠历史提示符"; }
-      > .pf-lbl > .h::before { content: "旧命令的提示符条自动折叠为单个符号，保持屏幕整洁"; }
+      > .pf-lbl > .h::before { content: "较早的提示符缩成提示符字符，类似 powerlevel10k 的 transient prompt"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "原生提示符：对新块生效"; } } > p:nth-of-type(2) { font-size: 0; &::before { content: "起始预设：选择预设会把每一项恢复为该预设的设定；p10k 配置仅在 zsh 运行 powerlevel10k 时接管，其他预设可在 zsh、bash、fish、nushell 和 PowerShell 中使用，无需安装"; } } > p:nth-of-type(3) { font-size: 0; &::before { content: "形状：对色块填充生效"; } } > p:nth-of-type(4) { font-size: 0; &::before { content: "行尾：有外框时生效"; } } > p:nth-of-type(5) { font-size: 0; &::before { content: "分隔符：对文字填充生效"; } } > p:nth-of-type(6) { font-size: 0; &::before { content: "提示符分段：拖动以排序或移到另一侧，立即应用到所有窗格"; } } > p:nth-of-type(7) { font-size: 0; &::before { content: "折叠历史提示符：关闭时保留每个状态条的淡色副本"; } } }
   }
   > section.pf-sec:nth-of-type(4) {
-    > h2.pf-sec-t::before { content: "安全与隐私"; }
+    > h2.pf-sec-t::before { content: "安全"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "程序写入剪贴板"; }
-      > .pf-lbl > .h::before { content: "控制终端程序通过 OSC 52/5522 写入剪贴板的权限"; }
+      > .pf-lbl > .h::before { content: "vim、tmux 和 ssh 中的程序通过 OSC 52 复制；「询问」会先显示程序要复制的内容"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "允许"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "询问"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "禁止"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "从不"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "程序超链接"; }
-      > .pf-lbl > .h::before { content: "控制终端程序输出的 OSC 8 超链接行为"; }
+      > .pf-lbl > .t::before { content: "程序链接"; }
+      > .pf-lbl > .h::before { content: "OSC 8 链接的文字不一定显示目标地址；「询问」在打开前显示地址，「从不」忽略它们"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "允许"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "询问"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "禁止"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "从不"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "程序桌面通知"; }
-      > .pf-lbl > .h::before { content: "允许终端程序通过 OSC 9/99/777 发送系统通知"; }
+      > .pf-lbl > .t::before { content: "程序通知"; }
+      > .pf-lbl > .h::before { content: "程序的提醒（OSC 9、99 和 777）显示为弹出提示并进入收件箱；settings.json 中的 notification_filters 可过滤部分，类似 kitty 的 filter_notification"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "程序写入剪贴板：程序永远无法读取剪贴板"; } } }
   }
   > section.pf-sec:nth-of-type(5) {
-    > h2.pf-sec-t::before { content: "粘贴保护"; }
+    > h2.pf-sec-t::before { content: "粘贴"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "粘贴危险内容前确认"; }
-      > .pf-lbl > .h::before { content: "向无括号粘贴保护的程序粘贴控制字符或换行符前确认"; }
+      > .pf-lbl > .t::before { content: "确认有风险的粘贴"; }
+      > .pf-lbl > .h::before { content: "粘贴控制字符，或向会逐行执行的程序粘贴换行前先询问，并提供清理选项"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "替换危险控制字符"; }
-      > .pf-lbl > .h::before { content: "不弹窗直接将控制字符替换为可见符号粘贴"; }
+      > .pf-lbl > .t::before { content: "清理控制字符"; }
+      > .pf-lbl > .h::before { content: "控制字符直接粘贴为可见符号，不再询问"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "粘贴换行符不触发执行"; }
-      > .pf-lbl > .h::before { content: "在无括号粘贴的程序里把换行符转为非回车换行"; }
+      > .pf-lbl > .t::before { content: "粘贴换行不回车"; }
+      > .pf-lbl > .h::before { content: "向会逐行执行的程序粘贴时，换行以 NEL 粘贴：换行但不执行前一行"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "粘贴大文本前确认"; }
-      > .pf-lbl > .h::before { content: "粘贴超大体积文本前弹窗确认"; }
+      > .pf-lbl > .t::before { content: "确认大段粘贴"; }
+      > .pf-lbl > .h::before { content: "粘贴超过 16 KB 前先询问"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
-      > .pf-lbl > .t::before { content: "提示符处自动引号转义 URL"; }
-      > .pf-lbl > .h::before { content: "在 Shell 提示符处粘贴 URL 时自动加上引号"; }
+      > .pf-lbl > .t::before { content: "在提示符处给 URL 加引号"; }
+      > .pf-lbl > .h::before { content: "在 Shell 提示符处粘贴的 URL 会加引号，让 ? 和 & 保持在 URL 内"; }
     }
   }
   > section.pf-sec:nth-of-type(6) {
-    > h2.pf-sec-t::before { content: "内置功能"; }
+    > h2.pf-sec-t::before { content: "内置"; }
   }
-  > section.pf-sec:nth-of-type(3) .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
   > section.pf-sec:nth-of-type(6) > .pf-rows > .pf-row:not(.pf-key) { > .pf-lbl { > .t { font-size: 13.5px; visibility: visible; } > .h { font-size: 12.5px; visibility: visible; } } .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); } }
 }
 
@@ -835,13 +936,13 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
       > .pf-lbl > .t::before { content: "工作区状态"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "差异对比"; }
+      > .pf-lbl > .t::before { content: "差异"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "分支列表"; }
+      > .pf-lbl > .t::before { content: "分支"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "标签列表"; }
+      > .pf-lbl > .t::before { content: "标签"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
       > .pf-lbl > .t::before { content: "远程仓库"; }
@@ -850,28 +951,28 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
       > .pf-lbl > .t::before { content: "拉取与推送"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(7) {
-      > .pf-lbl > .t::before { content: "已追踪文件"; }
+      > .pf-lbl > .t::before { content: "已跟踪文件"; }
     }
   }
   > section.pf-sec:nth-of-type(2) {
     > h2.pf-sec-t::before { content: "Git 历史"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "提交日志"; }
+      > .pf-lbl > .t::before { content: "日志"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "提交与变更文件"; }
+      > .pf-lbl > .t::before { content: "提交与文件"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "引用日志 (Reflog)"; }
+      > .pf-lbl > .t::before { content: "引用日志"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "贮藏区 (Stash)"; }
+      > .pf-lbl > .t::before { content: "储藏"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
-      > .pf-lbl > .t::before { content: "代码追溯 (Blame)"; }
+      > .pf-lbl > .t::before { content: "逐行追溯"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
-      > .pf-lbl > .t::before { content: "贡献者统计"; }
+      > .pf-lbl > .t::before { content: "作者统计"; }
     }
   }
   > section.pf-sec:nth-of-type(3) {
@@ -893,7 +994,7 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
     }
   }
   > section.pf-sec:nth-of-type(4) {
-    > h2.pf-sec-t::before { content: "文件与目录"; }
+    > h2.pf-sec-t::before { content: "文件"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "目录列表"; }
     }
@@ -901,31 +1002,31 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
       > .pf-lbl > .t::before { content: "目录树"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "查找到的文件"; }
+      > .pf-lbl > .t::before { content: "查找结果"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
       > .pf-lbl > .t::before { content: "磁盘占用"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
-      > .pf-lbl > .t::before { content: "行数与字数统计"; }
+      > .pf-lbl > .t::before { content: "计数"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
       > .pf-lbl > .t::before { content: "文件详情"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(7) {
-      > .pf-lbl > .t::before { content: "命令路径查找"; }
+      > .pf-lbl > .t::before { content: "命令查找"; }
     }
   }
   > section.pf-sec:nth-of-type(5) {
-    > h2.pf-sec-t::before { content: "通用查看器"; }
+    > h2.pf-sec-t::before { content: "查看器"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "文件内容"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "实时跟踪日志"; }
+      > .pf-lbl > .t::before { content: "跟踪日志"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "Diff 差异"; }
+      > .pf-lbl > .t::before { content: "差异"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
       > .pf-lbl > .t::before { content: "JSON 与 YAML"; }
@@ -934,17 +1035,17 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
       > .pf-lbl > .t::before { content: "查询结果"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
-      > .pf-lbl > .t::before { content: "表格数据"; }
+      > .pf-lbl > .t::before { content: "表格"; }
     }
   }
   > section.pf-sec:nth-of-type(6) {
-    > h2.pf-sec-t::before { content: "文本搜索"; }
+    > h2.pf-sec-t::before { content: "搜索"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "匹配结果"; }
     }
   }
   > section.pf-sec:nth-of-type(7) {
-    > h2.pf-sec-t::before { content: "Rust 与构建"; }
+    > h2.pf-sec-t::before { content: "构建"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "Cargo 构建"; }
     }
@@ -955,28 +1056,28 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
       > .pf-lbl > .t::before { content: "Cargo 依赖树"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "编译器诊断信息"; }
+      > .pf-lbl > .t::before { content: "编译器诊断"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
-      > .pf-lbl > .t::before { content: "构建运行器"; }
+      > .pf-lbl > .t::before { content: "构建工具"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
       > .pf-lbl > .t::before { content: "Swift 与 Xcode"; }
     }
   }
   > section.pf-sec:nth-of-type(8) {
-    > h2.pf-sec-t::before { content: "JavaScript / TypeScript"; }
+    > h2.pf-sec-t::before { content: "JavaScript"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "类型错误"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "Lint 与格式化检查"; }
+      > .pf-lbl > .t::before { content: "Lint 与格式检查"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "单元测试"; }
+      > .pf-lbl > .t::before { content: "测试"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "依赖安装"; }
+      > .pf-lbl > .t::before { content: "安装依赖"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
       > .pf-lbl > .t::before { content: "包与脚本"; }
@@ -991,7 +1092,7 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
       > .pf-lbl > .t::before { content: "Python 检查"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "Python 包管理"; }
+      > .pf-lbl > .t::before { content: "Python 包"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
       > .pf-lbl > .t::before { content: "Go 测试"; }
@@ -1001,18 +1102,18 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
     }
   }
   > section.pf-sec:nth-of-type(10) {
-    > h2.pf-sec-t::before { content: "系统监控"; }
+    > h2.pf-sec-t::before { content: "系统"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "进程列表"; }
+      > .pf-lbl > .t::before { content: "进程"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "磁盘挂载"; }
+      > .pf-lbl > .t::before { content: "磁盘"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
       > .pf-lbl > .t::before { content: "环境变量"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "网络套接字"; }
+      > .pf-lbl > .t::before { content: "套接字"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
       > .pf-lbl > .t::before { content: "负载与内存"; }
@@ -1021,7 +1122,7 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
       > .pf-lbl > .t::before { content: "系统信息"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(7) {
-      > .pf-lbl > .t::before { content: "Shell 历史记录"; }
+      > .pf-lbl > .t::before { content: "Shell 历史"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(8) {
       > .pf-lbl > .t::before { content: "日历"; }
@@ -1031,22 +1132,22 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
     }
   }
   > section.pf-sec:nth-of-type(11) {
-    > h2.pf-sec-t::before { content: "网络诊断"; }
+    > h2.pf-sec-t::before { content: "网络"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "Ping 连通性"; }
+      > .pf-lbl > .t::before { content: "Ping"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "HTTP 请求"; }
+      > .pf-lbl > .t::before { content: "HTTP"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "DNS 解析"; }
+      > .pf-lbl > .t::before { content: "DNS"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "路由表"; }
+      > .pf-lbl > .t::before { content: "路由"; }
     }
   }
   > section.pf-sec:nth-of-type(12) {
-    > h2.pf-sec-t::before { content: "容器与云原生"; }
+    > h2.pf-sec-t::before { content: "容器与云"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "容器与镜像"; }
     }
@@ -1069,22 +1170,22 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
       > .pf-lbl > .t::before { content: "Terraform 计划"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(8) {
-      > .pf-lbl > .t::before { content: "云服务 CLI"; }
+      > .pf-lbl > .t::before { content: "云 CLI"; }
     }
   }
   > section.pf-sec:nth-of-type(13) {
-    > h2.pf-sec-t::before { content: "文档与手册"; }
+    > h2.pf-sec-t::before { content: "文档"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "Manual 手册页"; }
+      > .pf-lbl > .t::before { content: "man 手册"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
       > .pf-lbl > .t::before { content: "tldr 速查"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "命令 Help 帮助"; }
+      > .pf-lbl > .t::before { content: "帮助"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "systemd 服务"; }
+      > .pf-lbl > .t::before { content: "systemd"; }
     }
   }
   > section.pf-sec > .pf-rows > .pf-row:not(.pf-key) > .pf-lbl > .h { font-size: 12.5px; visibility: visible; }
@@ -1095,250 +1196,254 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
   > section.pf-sec:nth-of-type(1) {
     > h2.pf-sec-t::before { content: "常规"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "默认目录策略"; }
-      > .pf-lbl > .h::before { content: "新建数据库和打开数据库对话框启动时的默认目录策略"; }
+      > .pf-lbl > .t::before { content: "默认位置"; }
+      > .pf-lbl > .h::before { content: "新建数据库和打开数据库从哪里开始"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "指定文件夹"; }
-      > .pf-lbl > .h::before { content: "选择“始终使用此位置”或“每次启动使用此位置”时的默认目录路径"; }
+      > .pf-lbl > .t::before { content: "文件夹"; }
+      > .pf-lbl > .h::before { content: "「始终使用此位置」的起点，也是本会话位置每次启动时的起点"; }
       .pf-ctl button.btn.sm:not(.pf-pick) { font-size: 0; color: transparent; &::after { content: "选择…"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "最近打开文件上限"; }
-      > .pf-lbl > .h::before { content: "“打开最近使用”菜单中保留的数据库条目数量"; }
+      > .pf-lbl > .t::before { content: "最近文件"; }
+      > .pf-lbl > .h::before { content: "「打开最近使用」列出的数据库数量"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "只读模式快捷键打开最近项"; }
-      > .pf-lbl > .h::before { content: "Ctrl+Alt+Shift+1–9 以反转只读状态的方式打开最近数据库（对应 Ctrl+1–9）"; }
+      > .pf-lbl > .t::before { content: "只读打开最近项快捷键"; }
+      > .pf-lbl > .h::before { content: "⌃⇧1–9 以相反的只读设置打开最近的数据库，⌃1–9 则照常打开"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
-      > .pf-lbl > .t::before { content: "恢复会话时重新打开数据库"; }
-      > .pf-lbl > .h::before { content: "恢复的数据库块自动重新打开文件；关闭则等待手动点击打开"; }
+      > .pf-lbl > .t::before { content: "恢复时重新打开数据库"; }
+      > .pf-lbl > .h::before { content: "恢复的数据库块立即打开其文件"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
-      > .pf-lbl > .t::before { content: "保存项目时询问 SQL 标签页"; }
-      > .pf-lbl > .h::before { content: "保存项目时提示是否将各个 SQL 标签页的脚本一并保存在项目内"; }
+      > .pf-lbl > .t::before { content: "询问 SQL 标签页"; }
+      > .pf-lbl > .h::before { content: "保存项目时询问是否保留每个 SQL 标签页的文本"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "恢复时重新打开数据库：关闭时它们等你点「打开」"; } } }
   }
   > section.pf-sec:nth-of-type(2) {
     > h2.pf-sec-t::before { content: "数据库文件类型"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "支持的文件后缀"; }
-      > .pf-lbl > .h::before { content: "打开与保存对话框提供的文件类型筛选器（多个通配符以空格分隔）"; }
+      > .pf-lbl > .t::before { content: "文件类型"; }
+      > .pf-lbl > .h::before { content: "打开和保存对话框在「所有文件」之前提供的类型"; }
       .pf-ctl button.btn.sm:not(.pf-pick) { font-size: 0; color: transparent; &::after { content: "添加"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "文件类型：多个模式用空格分隔"; } } }
   }
   > section.pf-sec:nth-of-type(3) {
-    > h2.pf-sec-t::before { content: "数据库行为"; }
+    > h2.pf-sec-t::before { content: "数据库"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "新建库默认编码"; }
-      > .pf-lbl > .h::before { content: "新建数据库默认采用的文本字符编码"; }
+      > .pf-lbl > .t::before { content: "默认编码"; }
+      > .pf-lbl > .h::before { content: "新数据库使用的文本编码"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "启用外键约束"; }
-      > .pf-lbl > .h::before { content: "打开数据库时自动开启外键约束检查 (PRAGMA foreign_keys)"; }
+      > .pf-lbl > .t::before { content: "外键"; }
+      > .pf-lbl > .h::before { content: "打开数据库时开启外键检查"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "结构树单行显示建表语句"; }
-      > .pf-lbl > .h::before { content: "在结构树中移除 CREATE 语句内的换行符，按单行显示"; }
+      > .pf-lbl > .t::before { content: "去掉结构中的换行"; }
+      > .pf-lbl > .h::before { content: "结构视图中每条 CREATE 语句显示为一行"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "每页预取行数"; }
-      > .pf-lbl > .h::before { content: "数据浏览器每次预加载的数据行批次大小"; }
+      > .pf-lbl > .t::before { content: "预取块大小"; }
+      > .pf-lbl > .h::before { content: "数据浏览器每次读取的行数"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
-      > .pf-lbl > .t::before { content: "新建字段默认类型"; }
-      > .pf-lbl > .h::before { content: "在“编辑表结构”中新增字段时的默认数据类型"; }
+      > .pf-lbl > .t::before { content: "默认字段类型"; }
+      > .pf-lbl > .h::before { content: "「编辑表」中新字段的类型"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
-      > .pf-lbl > .t::before { content: "结构树字号"; }
-      > .pf-lbl > .h::before { content: "标准字号下的结构树文本大小（随 Tern 主字号等比缩放）"; }
+      > .pf-lbl > .t::before { content: "结构字号"; }
+      > .pf-lbl > .h::before { content: "默认字号下结构视图的文字大小；随 Tern 字号缩放"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(7) {
-      > .pf-lbl > .t::before { content: "自动刷新只读数据库"; }
-      > .pf-lbl > .h::before { content: "以只读方式打开的数据库在磁盘文件变化时自动重载"; }
+      > .pf-lbl > .t::before { content: "刷新只读数据库"; }
+      > .pf-lbl > .h::before { content: "以只读方式打开的数据库在磁盘文件变化时重新加载"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(8) {
-      > .pf-lbl > .t::before { content: "跳过未知排序规则询问"; }
-      > .pf-lbl > .h::before { content: "遇到 SQLite 不识别的排序规则时不再弹窗询问，自动以长度优先替代排序"; }
+      > .pf-lbl > .t::before { content: "不询问排序规则"; }
+      > .pf-lbl > .h::before { content: "数据库使用 SQLite 不认识的排序规则时，直接用短文本优先的替代规则，不再询问"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(9) {
-      > .pf-lbl > .t::before { content: "打开后自动执行 SQL"; }
-      > .pf-lbl > .h::before { content: "对以可写模式打开的每个数据库自动执行此 SQL（如 PRAGMA 语句）"; }
+      > .pf-lbl > .t::before { content: "打开后执行的 SQL"; }
+      > .pf-lbl > .h::before { content: "对每个以可写方式打开的数据库执行，如 PRAGMA 语句"; }
     }
   }
   > section.pf-sec:nth-of-type(4) {
     > h2.pf-sec-t::before { content: "数据浏览器"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "网格字体"; }
-      > .pf-lbl > .h::before { content: "数据表格使用的字体家族（留空使用 Tern 默认等宽字体）"; }
+      > .pf-lbl > .t::before { content: "字体"; }
+      > .pf-lbl > .h::before { content: "表格使用的字体"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "网格字号"; }
-      > .pf-lbl > .h::before { content: "表格与单元格编辑器文字大小（随 UI 字号等比缩放）"; }
+      > .pf-lbl > .t::before { content: "字号"; }
+      > .pf-lbl > .h::before { content: "默认字号下表格和「编辑单元格」的文字大小；随界面字号缩放"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "最大查询行数"; }
-      > .pf-lbl > .h::before { content: "单张表或查询在表格视图中最多展示的行数"; }
+      > .pf-lbl > .t::before { content: "行数上限"; }
+      > .pf-lbl > .h::before { content: "表或查询在表格中最多显示的行数"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "单元格显示字符上限"; }
-      > .pf-lbl > .h::before { content: "单元格内截断省略前最多显示的字符数"; }
+      > .pf-lbl > .t::before { content: "单元格字符上限"; }
+      > .pf-lbl > .h::before { content: "单元格截断文本前显示的字符数"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
-      > .pf-lbl > .t::before { content: "过滤补全与汇总行数上限"; }
-      > .pf-lbl > .h::before { content: "超过此行数后停止列筛选补全和底部汇总统计计算"; }
+      > .pf-lbl > .t::before { content: "补全阈值"; }
+      > .pf-lbl > .h::before { content: "超过此行数后，筛选不再补全取值，表格也不再对列求和"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
-      > .pf-lbl > .t::before { content: "图片单元格预览"; }
-      > .pf-lbl > .h::before { content: "直接在表格单元格内渲染缩略预览包含图片的二进制数据"; }
+      > .pf-lbl > .t::before { content: "在单元格中显示图片"; }
+      > .pf-lbl > .h::before { content: "包含图片的单元格直接显示图片"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(7) {
-      > .pf-lbl > .t::before { content: "单元格自动换行"; }
-      > .pf-lbl > .h::before { content: "允许较长的单元格文本在单元内折为多行显示"; }
+      > .pf-lbl > .t::before { content: "单元格内换行"; }
+      > .pf-lbl > .h::before { content: "长文本在单元格内换行显示"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(8) {
-      > .pf-lbl > .t::before { content: "过滤防抖延迟"; }
-      > .pf-lbl > .h::before { content: "停止输入过滤条件后等待应用筛选的毫秒数"; }
+      > .pf-lbl > .t::before { content: "筛选延迟"; }
+      > .pf-lbl > .h::before { content: "停止输入多久后应用筛选"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(9) {
-      > .pf-lbl > .t::before { content: "过滤转义字符"; }
-      > .pf-lbl > .h::before { content: "在筛选框中输入 % 或 _ 前放置此转义符以按字面字符匹配"; }
+      > .pf-lbl > .t::before { content: "转义字符"; }
+      > .pf-lbl > .h::before { content: "在筛选中放在 % 或 _ 前以按字面匹配"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(10) {
-      > .pf-lbl > .t::before { content: "NULL 占位文本"; }
-      > .pf-lbl > .h::before { content: "空值 (NULL) 单元格中显示的提示文字"; }
+      > .pf-lbl > .t::before { content: "NULL 文本"; }
+      > .pf-lbl > .h::before { content: "NULL 单元格显示的文字"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(11) {
-      > .pf-lbl > .t::before { content: "BLOB 占位文本"; }
-      > .pf-lbl > .h::before { content: "二进制数据 (BLOB) 单元格中显示的提示文字"; }
+      > .pf-lbl > .t::before { content: "BLOB 文本"; }
+      > .pf-lbl > .h::before { content: "二进制数据单元格显示的文字"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "字体：留空使用 Tern 的等宽字体"; } } }
   }
   > section.pf-sec:nth-of-type(5) {
-    > h2.pf-sec-t::before { content: "单元格配色"; }
+    > h2.pf-sec-t::before { content: "单元格颜色"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "NULL 单元格"; }
-      > .pf-lbl > .h::before { content: "文字与背景十六进制颜色 (#rrggbb)，留空使用主题默认色"; }
+      > .pf-lbl > .h::before { content: "文字和背景颜色，格式为 #rrggbb"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
       > .pf-lbl > .t::before { content: "BLOB 单元格"; }
-      > .pf-lbl > .h::before { content: "文字与背景十六进制颜色 (#rrggbb)，留空使用主题默认色"; }
+      > .pf-lbl > .h::before { content: "文字和背景颜色，格式为 #rrggbb"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
       > .pf-lbl > .t::before { content: "普通单元格"; }
-      > .pf-lbl > .h::before { content: "文字与背景十六进制颜色 (#rrggbb)，留空使用主题默认色"; }
+      > .pf-lbl > .h::before { content: "文字和背景颜色，格式为 #rrggbb"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
       > .pf-lbl > .t::before { content: "格式化单元格"; }
-      > .pf-lbl > .h::before { content: "文字与背景十六进制颜色 (#rrggbb)，留空使用主题默认色"; }
+      > .pf-lbl > .h::before { content: "文字和背景颜色，格式为 #rrggbb"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "NULL 单元格：留空保留主题颜色"; } } > p:nth-of-type(2) { font-size: 0; &::before { content: "BLOB 单元格：留空保留主题颜色"; } } > p:nth-of-type(3) { font-size: 0; &::before { content: "普通单元格：留空保留主题颜色"; } } > p:nth-of-type(4) { font-size: 0; &::before { content: "格式化单元格：留空保留主题颜色"; } } }
   }
   > section.pf-sec:nth-of-type(6) {
     > h2.pf-sec-t::before { content: "编辑单元格"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "紧凑缩进 JSON/XML"; }
-      > .pf-lbl > .h::before { content: "格式化 JSON 与 XML 时采用较少的缩进空格"; }
+      > .pf-lbl > .t::before { content: "紧凑缩进"; }
+      > .pf-lbl > .h::before { content: "JSON 和 XML 使用更少的空格缩进"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "排序 JSON 键名"; }
-      > .pf-lbl > .h::before { content: "格式化 JSON 时按字母顺序排列对象的键名"; }
+      > .pf-lbl > .t::before { content: "JSON 键排序"; }
+      > .pf-lbl > .h::before { content: "格式化 JSON 时对每个对象的键排序"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "自动切换编辑模式"; }
-      > .pf-lbl > .h::before { content: "根据单元格内容自动切换纯文本、JSON、XML 或图片视图"; }
+      > .pf-lbl > .t::before { content: "自动切换模式"; }
+      > .pf-lbl > .h::before { content: "编辑器根据单元格内容选择文本、JSON、XML 或图片模式"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "编辑器自动折行"; }
-      > .pf-lbl > .h::before { content: "在单元格编辑器中自动折行显示长行文本"; }
+      > .pf-lbl > .t::before { content: "自动换行"; }
+      > .pf-lbl > .h::before { content: "单元格编辑器中的长行自动换行"; }
     }
   }
   > section.pf-sec:nth-of-type(7) {
-    > h2.pf-sec-t::before { content: "从结构拖拽生成 SQL"; }
+    > h2.pf-sec-t::before { content: "从结构视图拖放"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "生成 SELECT 查询"; }
-      > .pf-lbl > .h::before { content: "拖放数据表或字段时生成 SELECT 查询语句"; }
+      > .pf-lbl > .t::before { content: "生成 SELECT"; }
+      > .pf-lbl > .h::before { content: "拖放表或其列时生成查询这些列的语句"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "生成 INSERT 语句"; }
-      > .pf-lbl > .h::before { content: "拖放数据表或字段时生成 INSERT 插入语句"; }
+      > .pf-lbl > .t::before { content: "生成 INSERT"; }
+      > .pf-lbl > .h::before { content: "拖放时生成对应的 INSERT 语句"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "带 Schema 限定名"; }
-      > .pf-lbl > .h::before { content: "生成表名时附带 schema 限定前缀（如 main.users）"; }
+      > .pf-lbl > .t::before { content: "带限定名"; }
+      > .pf-lbl > .h::before { content: "名称带上所属 schema：main.users"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "标识符加引号"; }
-      > .pf-lbl > .h::before { content: "按下方 SQL 编辑器设置的引号规则为生成的表名和列名加引号"; }
+      > .pf-lbl > .t::before { content: "加引号的名称"; }
+      > .pf-lbl > .h::before { content: "名称按 SQL 页面的标识符引号设置加引号"; }
     }
   }
   > section.pf-sec:nth-of-type(8) {
     > h2.pf-sec-t::before { content: "SQL 编辑器"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "编辑器字体"; }
-      > .pf-lbl > .h::before { content: "SQL 编辑器的字体家族（留空使用 Tern 默认等宽字体）"; }
+      > .pf-lbl > .t::before { content: "字体"; }
+      > .pf-lbl > .h::before { content: "SQL 编辑器使用的字体"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "编辑器字号"; }
-      > .pf-lbl > .h::before { content: "SQL 编辑器正文默认字号（随 UI 字号等比缩放）"; }
+      > .pf-lbl > .t::before { content: "字号"; }
+      > .pf-lbl > .h::before { content: "默认字号下 SQL 编辑器的文字大小；随界面字号缩放"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "查询结果字号"; }
-      > .pf-lbl > .h::before { content: "查询消息与 SQL 日志面板文字大小（随 Tern 主字号等比缩放）"; }
+      > .pf-lbl > .t::before { content: "结果字号"; }
+      > .pf-lbl > .h::before { content: "默认字号下查询消息和 SQL 日志的文字大小；随 Tern 字号缩放"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "Tab 宽度"; }
-      > .pf-lbl > .h::before { content: "每个制表符 (Tab) 对应的空格列数"; }
+      > .pf-lbl > .t::before { content: "Tab 大小"; }
+      > .pf-lbl > .h::before { content: "每个制表位的列数"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
-      > .pf-lbl > .t::before { content: "使用 Tab 缩进"; }
-      > .pf-lbl > .h::before { content: "按 Tab 键时插入真实制表符；关闭则插入对应数量的空格"; }
+      > .pf-lbl > .t::before { content: "用 Tab 缩进"; }
+      > .pf-lbl > .h::before { content: "按 Tab 插入制表符"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
-      > .pf-lbl > .t::before { content: "长行折行模式"; }
-      > .pf-lbl > .h::before { content: "SQL 编辑器中超长文本行的自动折行方式"; }
+      > .pf-lbl > .t::before { content: "自动换行"; }
+      > .pf-lbl > .h::before { content: "SQL 编辑器中长行的换行方式"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(7) {
-      > .pf-lbl > .t::before { content: "标识符引号风格"; }
-      > .pf-lbl > .h::before { content: "自动生成 SQL 语句时为表名与列名包裹的引号样式"; }
+      > .pf-lbl > .t::before { content: "标识符引号"; }
+      > .pf-lbl > .h::before { content: "生成的 SQL 如何给表名和列名加引号"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(8) {
-      > .pf-lbl > .t::before { content: "SQL 代码补全"; }
-      > .pf-lbl > .h::before { content: "键入 SQL 时自动弹出关键字、表名与列名补全建议"; }
+      > .pf-lbl > .t::before { content: "代码补全"; }
+      > .pf-lbl > .h::before { content: "输入时补全关键字、表和列"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(9) {
       > .pf-lbl > .t::before { content: "关键字大小写"; }
-      > .pf-lbl > .h::before { content: "代码补全插入 SQL 关键字时采用的大小写风格"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "大写 SELECT"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "小写 select"; }
+      > .pf-lbl > .h::before { content: "补全时关键字的写法"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(10) {
-      > .pf-lbl > .t::before { content: "标记出错 SQL 语句"; }
-      > .pf-lbl > .h::before { content: "执行出错时在编辑器中标出失败的 SQL 语句位置"; }
+      > .pf-lbl > .t::before { content: "错误标记"; }
+      > .pf-lbl > .h::before { content: "编辑器标出执行失败的语句"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(11) {
-      > .pf-lbl > .t::before { content: "编辑器与结果左右并排"; }
-      > .pf-lbl > .h::before { content: "开启后 SQL 编辑器与查询结果左右并列；关闭则结果放在下方"; }
+      > .pf-lbl > .t::before { content: "结果并排显示"; }
+      > .pf-lbl > .h::before { content: "编辑器与结果左右并排"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(12) {
-      > .pf-lbl > .t::before { content: "标签页显示关闭按钮"; }
-      > .pf-lbl > .h::before { content: "在每个 SQL 查询标签页上直接显示关闭按钮"; }
+      > .pf-lbl > .t::before { content: "标签页关闭按钮"; }
+      > .pf-lbl > .h::before { content: "SQL 标签页显示关闭按钮"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "字体：留空使用 Tern 的等宽字体"; } } > p:nth-of-type(2) { font-size: 0; &::before { content: "用 Tab 缩进：关闭时插入空格"; } } > p:nth-of-type(3) { font-size: 0; &::before { content: "结果并排显示：关闭时结果显示在下方"; } } }
   }
   > section.pf-sec:nth-of-type(9) {
-    > h2.pf-sec-t::before { content: "扩展与函数"; }
+    > h2.pf-sec-t::before { content: "扩展"; }
     > .pf-rows > .pf-row:not(.pf-key):first-of-type {
-      > .pf-lbl > .t::before { content: "自动加载扩展库"; }
-      > .pf-lbl > .h::before { content: "每次打开数据库时自动加载的 SQLite 扩展库列表"; }
+      > .pf-lbl > .t::before { content: "扩展"; }
+      > .pf-lbl > .h::before { content: "每次打开数据库时加载的扩展库"; }
       .pf-ctl button.btn.sm:not(.pf-pick) { font-size: 0; color: transparent; &::after { content: "添加…"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(2) {
-      > .pf-lbl > .t::before { content: "禁用 REGEXP 函数"; }
-      > .pf-lbl > .h::before { content: "不在数据库上注册内置 REGEXP 函数，以便由外部扩展提供自定义实现"; }
+      > .pf-lbl > .t::before { content: "禁用 REGEXP"; }
+      > .pf-lbl > .h::before { content: "数据库不提供 REGEXP 函数，以便扩展自带实现"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):last-of-type {
       > .pf-lbl > .t::before { content: "允许 SQL 调用 load_extension"; }
-      > .pf-lbl > .h::before { content: "允许在 SQL 语句中执行 load_extension()；仅建议对完全信任的数据库开启"; }
+      > .pf-lbl > .h::before { content: "SQL 可以自行加载扩展库"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "允许 SQL 调用 load_extension：仅对信任的数据库开启"; } } }
   }
 }
 
@@ -1348,66 +1453,69 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
     > h2.pf-sec-t::before { content: "内核"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "本机 Python 解释器"; }
-      > .pf-lbl > .h::before { content: "本机 Notebook 内核默认使用的 Python 路径（留空自动探测虚拟环境或 python3）"; }
+      > .pf-lbl > .h::before { content: "本机笔记本内核使用的 Python，除非笔记本自己指定"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "打开笔记本时立即启动内核"; }
-      > .pf-lbl > .h::before { content: "关闭则仅在首次运行单元格或补全时启动内核"; }
+      > .pf-lbl > .t::before { content: "打开笔记本时启动内核"; }
+      > .pf-lbl > .h::before { content: "否则在首次运行或补全时启动内核"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "本机 Python 解释器：留空则为每个笔记本自动选择；其他主机上的笔记本在其主机上选择"; } } }
   }
   > section.pf-sec:nth-of-type(2) {
-    > h2.pf-sec-t::before { content: "运行控制"; }
+    > h2.pf-sec-t::before { content: "运行"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "单元格出错后停止后续运行"; }
-      > .pf-lbl > .h::before { content: "队列中任一单元格执行失败后中止后续排队单元格"; }
+      > .pf-lbl > .t::before { content: "出错后停止"; }
+      > .pf-lbl > .h::before { content: "排在失败单元格之后的单元格不再运行"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "重启内核前询问确认"; }
-      > .pf-lbl > .h::before { content: "重启内核会清空全部内存变量，操作前弹出确认"; }
+      > .pf-lbl > .t::before { content: "重启前询问"; }
+      > .pf-lbl > .h::before { content: "重启内核会丢失所有变量，因此先询问"; }
     }
   }
   > section.pf-sec:nth-of-type(3) {
-    > h2.pf-sec-t::before { content: "编辑体验"; }
+    > h2.pf-sec-t::before { content: "编辑"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "代码单元显示行号"; }
-      > .pf-lbl > .h::before { content: "在代码单元格左侧显示行号（按 L 可单独切换）"; }
+      > .pf-lbl > .t::before { content: "行号"; }
+      > .pf-lbl > .h::before { content: "代码单元格显示行号（按 L 切换单个单元格）"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "代码单元自动折行"; }
-      > .pf-lbl > .h::before { content: "代码单元格长行自动折行（Markdown 单元格始终折行）"; }
+      > .pf-lbl > .t::before { content: "代码自动换行"; }
+      > .pf-lbl > .h::before { content: "代码单元格中的长行自动换行"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "输入时自动弹出补全"; }
-      > .pf-lbl > .h::before { content: "键入代码时自动弹出补全列表，不仅限按 Tab"; }
+      > .pf-lbl > .t::before { content: "输入时补全"; }
+      > .pf-lbl > .h::before { content: "输入时就显示补全，而不只在按 Tab 时"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "代码自动换行：Markdown 单元格始终换行"; } } }
   }
   > section.pf-sec:nth-of-type(4) {
-    > h2.pf-sec-t::before { content: "输出渲染"; }
+    > h2.pf-sec-t::before { content: "输出"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "长输出滚动阈值"; }
-      > .pf-lbl > .h::before { content: "输出超过指定行数时在单元格内部滚动（0 为从不滚动）"; }
+      > .pf-lbl > .t::before { content: "输出滚动阈值"; }
+      > .pf-lbl > .h::before { content: "超过此长度的输出在单元格内滚动（按 O 切换单个单元格）"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "图表渲染格式"; }
-      > .pf-lbl > .h::before { content: "Matplotlib 等图形输出格式（重启内核后生效）"; }
+      > .pf-lbl > .t::before { content: "图像格式"; }
+      > .pf-lbl > .h::before { content: "matplotlib 图像的渲染方式：PNG、适配 Retina 屏的清晰 PNG 或矢量 SVG"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "PNG"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "Retina 高清"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "矢量 SVG"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
       > .pf-lbl > .t::before { content: "交互式 HTML 输出"; }
-      > .pf-lbl > .h::before { content: "带脚本的 Plotly/Bokeh/Widget HTML 输出在 Web 视图中交互运行"; }
+      > .pf-lbl > .h::before { content: "带脚本的输出（Plotly、Bokeh、widgets 的 HTML）在网页视图中运行"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "图像格式：对更改后启动的内核生效"; } } > p:nth-of-type(2) { font-size: 0; &::before { content: "交互式 HTML 输出：关闭时以静态方式显示"; } } }
   }
   > section.pf-sec:nth-of-type(5) {
-    > h2.pf-sec-t::before { content: "保存与元数据"; }
+    > h2.pf-sec-t::before { content: "保存"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "自动保存间隔"; }
-      > .pf-lbl > .h::before { content: "存在未保存修改时自动保存的间隔（0 为关闭）"; }
+      > .pf-lbl > .h::before { content: "有改动的笔记本自动保存；⌘S 还会写入检查点"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "记录单元执行耗时"; }
-      > .pf-lbl > .h::before { content: "在单元格元数据中记录开始与结束运行时间戳"; }
+      > .pf-lbl > .t::before { content: "记录执行时间"; }
+      > .pf-lbl > .h::before { content: "像 JupyterLab 的同名设置一样，在单元格元数据中记录开始和结束运行的时间"; }
     }
   }
 }
@@ -1417,83 +1525,127 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
   > section.pf-sec:nth-of-type(1) {
     > h2.pf-sec-t::before { content: "智能体"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "默认模型"; }
-      > .pf-lbl > .h::before { content: "Carly 对话所使用的 omp 模型选择器（例如 @smol、@default）"; }
+      > .pf-lbl > .t::before { content: "模型"; }
+      > .pf-lbl > .h::before { content: "Carly 思考所用的 omp 模型：角色（@smol、@default）或模型名"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "记忆管理"; }
-      > .pf-lbl > .h::before { content: "查看或编辑 Carly 的持久化记忆与新开对话"; }
-      .pf-ctl button.btn.sm:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "打开记忆"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
-      .pf-ctl button.btn.sm:nth-of-type(2) { font-size: 0; color: transparent; &::after { content: "新建对话"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      > .pf-lbl > .t::before { content: "记忆"; }
+      > .pf-lbl > .h::before { content: "Carly 每次对话开始时读取、在学习中写入的 Markdown：她是谁（SOUL.md）、关于你（USER.md）、长期记忆（MEMORY.md）、每日笔记以及心跳清单（HEARTBEAT.md）"; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "打开记忆"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      .pf-ctl button.btn:nth-of-type(2) { font-size: 0; color: transparent; &::after { content: "新建对话"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "模型：使用你在 omp 中的登录"; } } }
   }
   > section.pf-sec:nth-of-type(2) {
-    > h2.pf-sec-t::before { content: "实时语音"; }
+    > h2.pf-sec-t::before { content: "语音"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "语音音色"; }
-      > .pf-lbl > .h::before { content: "Carly 实时语音使用的音色（例如 sol、maple，留空跟随 omp）"; }
+      > .pf-lbl > .t::before { content: "语音"; }
+      > .pf-lbl > .h::before { content: "麦克风对话所用的实时语音音色（Codex 上可选 arbor、breeze、cove、ember、juniper、maple、sol、spruce、vale）"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "打开面板自动开启语音"; }
-      > .pf-lbl > .h::before { content: "唤出 Carly 时自动开启语音麦克风"; }
+      > .pf-lbl > .t::before { content: "以语音开始"; }
+      > .pf-lbl > .h::before { content: "打开 Carly 时开启麦克风，可以直接说话"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "语音：留空使用 omp 的设置；语音需要 omp 登录 ChatGPT（Codex），或在 omp 的 live.endpoint 设置你自己的实时服务器"; } } > p:nth-of-type(2) { font-size: 0; &::before { content: "以语音开始：无论哪种方式，麦克风按钮或在空输入框按 ↵ 都可开关麦克风"; } } }
   }
   > section.pf-sec:nth-of-type(3) {
     > h2.pf-sec-t::before { content: "定时任务"; }
-    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "心跳检查间隔"; }
-      > .pf-lbl > .h::before { content: "内置心跳定时任务执行间隔（0 为关闭，否则 5–1440 分钟）"; }
+    > .pf-rows > .pf-row:not(.pf-key):last-of-type {
+      > .pf-lbl > .t::before { content: "间隔"; }
+      > .pf-lbl > .h::before { content: "Carly 按此频率检查 HEARTBEAT.md，只在需要你处理时出声"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "间隔：清单为空时不运行任何任务"; } } }
   }
+  > section.pf-sec:nth-of-type(3) > .pf-rows > .pf-row:not(.pf-key):not(:last-of-type) { > .pf-lbl { > .t { font-size: 13.5px; visibility: visible; } > .h { font-size: 12.5px; visibility: visible; } } .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); } }
 }
 
 .pf-nav:has(> .pf-groups > .pf-group:nth-of-type(1) > .pf-items > .nav-row:nth-of-type(9).on) + .pf-scroll > .pf-doc {
   > header.pf-head > h1.pf-title::before { content: "快捷键"; }
-  .tn-pf-hint { font-size: 0; visibility: hidden; &::before { content: "将鼠标悬停在下方任意命令上：点击 + 录制快捷键，点击按键上的 × 移除绑定；连续按键可组成按键序列，单独轻按修饰键（如双击 Ctrl / ⌘）也可绑定。"; font-size: 12px; visibility: visible; display: inline-block; line-height: 16px; display: block; } }
-  > section.pf-sec:first-of-type:not(:has(.pf-seg:not(.tn-at))):not(:has(.pf-sw)) {
-    > h2.pf-sec-t::before { content: "全局热键"; }
+  .tn-pf-hint { font-size: 0; visibility: hidden; &::before { content: "悬停在下方命令上：点 + 录制快捷键，点按键上的 × 移除。依次按下的键组成按键序列，单独轻按修饰键也算一次，如连按两次 ⌘。"; font-size: 12.5px; visibility: visible; } }
+  > section.pf-sec:has(.pf-row:first-of-type .pf-seg:not(.tn-at) > button:nth-of-type(5)):has(.pf-row:nth-of-type(2) .pf-sw) {
+    > h2.pf-sec-t::before { content: "修饰键"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "全局唤出热键"; }
-      > .pf-lbl > .h::before { content: "在任意应用中按下可将 Tern 切到前台，或在前台时隐藏它"; }
+      > .pf-lbl > .t::before { content: "Option 作为 Alt"; }
+      > .pf-lbl > .h::before { content: "哪些 Option 键向程序发送 Alt；其余的输入键盘布局中的字符"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "自动"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "关闭"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "两侧"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(4)::after { content: "左侧"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(5)::after { content: "右侧"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "快捷终端热键"; }
-      > .pf-lbl > .h::before { content: "在任意应用中按下可在鼠标所在屏幕呼出或隐藏快捷终端"; }
+      > .pf-lbl > .t::before { content: "Ctrl 与 ⌘ 已互换"; }
+      > .pf-lbl > .h::before { content: "适用于用 Karabiner 或「修饰键」互换了 Ctrl 和 ⌘ 的 PC 键盘：Tern 会换回来，并按 Linux 方式读取按键"; }
+    }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "Option 作为 Alt：「自动」在美式布局下两侧都启用，其他布局都不启用 · option_as_alt"; } } > p:nth-of-type(2) { font-size: 0; &::before { content: "Ctrl 与 ⌘ 已互换：Ctrl+C 中断，Ctrl+Shift+C 和 Ctrl+Shift+V 复制粘贴，kitty 的 Ctrl+Shift 快捷键生效 · swap_ctrl_cmd"; } } }
+  }
+  > section.pf-sec:has(.pf-row:nth-of-type(3) .pf-sw):not(:has(.pf-row.pf-key)) {
+    > h2.pf-sec-t::before { content: "安全键盘输入"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
+      > .pf-lbl > .t::before { content: "在密码提示时"; }
+      > .pf-lbl > .h::before { content: "聚焦窗格等待输入密码时，其他应用无法读取你的输入 · auto_secure_input"; }
+    }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
+      > .pf-lbl > .t::before { content: "始终"; }
+      > .pf-lbl > .h::before { content: "只要 Tern 窗口处于焦点，其他应用就无法读取你的输入，同「终端」的安全键盘输入"; }
+    }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
+      > .pf-lbl > .t::before { content: "显示锁形图标"; }
+      > .pf-lbl > .h::before { content: "安全键盘输入开启时，在聚焦窗格的角落显示一把锁 · secure_input_indication"; }
+    }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "始终：期间一些监听键盘的工具会停止工作 · secure_keyboard_entry"; } } }
+  }
+  > section.pf-sec:not(:has(.pf-seg)):not(:has(.pf-sw)):not(:has(.pf-row.pf-key)) {
+    > h2.pf-sec-t::before { content: "全局热键"; }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
+      > .pf-lbl > .t::before { content: "显示与隐藏 Tern"; }
+      > .pf-lbl > .h::before { content: "在任何应用中：把 Tern 切到前台，已在前台时隐藏 · global_hotkey"; }
+    }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
+      > .pf-lbl > .t::before { content: "快捷终端"; }
+      > .pf-lbl > .h::before { content: "在任何应用中：在指针所在屏幕显示快捷终端，已聚焦时隐藏 · quick_hotkey"; }
     }
   }
   > section.pf-sec:has(.pf-row:first-of-type .pf-seg:not(.tn-at) > button:nth-of-type(2):last-of-type) {
     > h2.pf-sec-t::before { content: "快捷终端"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "弹出样式"; }
-      > .pf-lbl > .h::before { content: "顶部下拉从屏幕上边缘滑出卡片；居中唤出类似 Spotlight 从顶部展开并随输出增长"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "顶部下拉"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "居中唤出"; }
+      > .pf-lbl > .t::before { content: "样式"; }
+      > .pf-lbl > .h::before { content: "「下拉」从屏幕顶部垂下一张卡片，可拖动边缘调整大小；「唤出」像 Spotlight 一样在顶部附近打开一行，随输出增长"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "下拉"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "唤出"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "失去焦点时自动隐藏"; }
-      > .pf-lbl > .h::before { content: "点击其他应用或窗口时自动隐藏快捷终端；关闭则需再次按热键隐藏"; }
+      > .pf-lbl > .t::before { content: "失去焦点时隐藏"; }
+      > .pf-lbl > .h::before { content: "点击其他应用或窗口会隐藏快捷终端；关闭则一直保留到再次按热键 · quick_autohide"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "样式：「全局热键 › 快捷终端」或 `tern quick` 可显示和隐藏它 · quick_style"; } } }
   }
-  > section.pf-sec:has(.pf-row:nth-of-type(1) .pf-sw):has(.pf-row:nth-of-type(2) .pf-sw) {
-    > h2.pf-sec-t::before { content: "输入法 (IME)"; }
+  > section.pf-sec:has(.pf-row:nth-of-type(1) .pf-sw):has(.pf-row:nth-of-type(2) .pf-sw):not(:has(.pf-row:nth-of-type(3))) {
+    > h2.pf-sec-t::before { content: "输入法"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "在终端中使用输入法"; }
-      > .pf-lbl > .h::before { content: "在终端窗格和内置输入框中使用中文/日文/韩文等系统输入法组合输入"; }
+      > .pf-lbl > .t::before { content: "在终端中"; }
+      > .pf-lbl > .h::before { content: "日文、中文、韩文等输入法在终端和程序输入框中组合输入"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "在编辑器中使用输入法"; }
-      > .pf-lbl > .h::before { content: "在文件块的代码、纯文本和 Markdown 编辑器中使用系统输入法"; }
+      > .pf-lbl > .t::before { content: "在编辑器中"; }
+      > .pf-lbl > .h::before { content: "文件块的代码、文本和 Markdown 编辑器中同样适用 · editor_ime"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "在终端中：关闭时按键直接输入键盘布局中的字符，Android 键盘逐键输入，而不是等整词完成 · terminal_ime"; } } }
   }
-  > section.pf-sec:has(.pf-row:first-of-type .pf-seg:not(.tn-at) > button:nth-of-type(5)) {
-    > h2.pf-sec-t::before { content: "键位预设"; }
+  > section.pf-sec:has(.pf-row:first-of-type .pf-seg:not(.tn-at) > button:nth-of-type(5)):not(:has(.pf-row:nth-of-type(2) .pf-sw)) {
+    > h2.pf-sec-t::before { content: "预设"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "快捷键预设方案"; }
-      > .pf-lbl > .h::before { content: "以其他主流终端的默认键位覆盖 Tern 快捷键，未冲突的按键仍保留 Tern 默认值"; }
+      > .pf-lbl > .t::before { content: "快捷键"; }
+      > .pf-lbl > .h::before { content: "用其他终端的默认键位覆盖 Tern 的：它的组合键占用对应按键，Tern 的其他快捷键保留 · keymap"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(4) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(5) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "Tmux 前缀键"; }
-      > .pf-lbl > .h::before { content: "先按下前缀键再按 tmux 键表中的按键；连按两次将把按键发送给程序"; }
+      > .pf-lbl > .t::before { content: "tmux 前缀键"; }
+      > .pf-lbl > .h::before { content: "先按前缀键，再按 tmux 键表中的按键；连按两次会把按键发送给程序"; }
     }
   }
   > section.pf-sec:nth-last-of-type(10) {
@@ -1526,7 +1678,6 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
   > section.pf-sec:last-of-type {
     > h2.pf-sec-t::before { content: "Git 面板"; }
   }
-  > section.pf-sec:has(.pf-row:first-of-type .pf-seg:not(.tn-at) > button:nth-of-type(5)) > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
 }
 
 .pf-nav:has(> .pf-groups > .pf-group:nth-of-type(1) > .pf-items > .nav-row:nth-of-type(10).on) + .pf-scroll > .pf-doc {
@@ -1687,8 +1838,9 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
     > h2.pf-sec-t::before { content: "AI 辅助"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "使用模型"; }
-      > .pf-lbl > .h::before { content: "Git AI 辅助功能使用的 omp 模型选择器"; }
+      > .pf-lbl > .h::before { content: "通过 omp 及其登录运行：填写 omp 模型或角色"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "使用模型：留空使用 omp 的 commit 角色，否则用 smol 角色"; } } }
   }
   > section.pf-sec:nth-of-type(13) {
     > h2.pf-sec-t::before { content: "当前仓库"; }
@@ -1715,32 +1867,54 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
       > .pf-lbl > .t::before { content: "热修分支前缀"; }
       > .pf-lbl > .h::before { content: "Git-flow hotfix 分支前缀"; }
     }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
+      > .pf-lbl > .t::before { content: "初始化"; }
+      > .pf-lbl > .h::before { content: "将 gitflow.* 写入 .git/config 并创建开发分支"; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "初始化 git-flow"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+    }
   }
   > section.pf-sec:nth-of-type(4) > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
   > section.pf-sec:nth-of-type(5) > .pf-rows > .pf-row:not(.pf-key) { > .pf-lbl { > .t { font-size: 13.5px; visibility: visible; } > .h { font-size: 12.5px; visibility: visible; } } .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); } }
   > section.pf-sec:nth-of-type(6) > .pf-rows > .pf-row:not(.pf-key) { > .pf-lbl { > .t { font-size: 13.5px; visibility: visible; } > .h { font-size: 12.5px; visibility: visible; } } .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); } }
   > section.pf-sec:nth-of-type(13) > .pf-rows > .pf-row:not(.pf-key) { > .pf-lbl { > .t { font-size: 13.5px; visibility: visible; } > .h { font-size: 12.5px; visibility: visible; } } .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); } }
+  > section.pf-sec:nth-of-type(15) {
+    > h2.pf-sec-t::before { content: "大文件存储 (LFS)"; }
+    > .pf-rows > .pf-row:not(.pf-key):last-of-type {
+      > .pf-lbl > .t::before { content: "对象"; }
+      > .pf-lbl > .h::before { content: "下载、上传或清理 LFS 内容"; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "检出"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      .pf-ctl button.btn:nth-of-type(2) { font-size: 0; color: transparent; &::after { content: "拉取"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      .pf-ctl button.btn:nth-of-type(3) { font-size: 0; color: transparent; &::after { content: "推送"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      .pf-ctl button.btn:nth-of-type(4) { font-size: 0; color: transparent; &::after { content: "清理"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+    }
+  }
+  > section.pf-sec:nth-of-type(16) {
+    > h2.pf-sec-t::before { content: "稀疏检出"; }
+  }
+  > section.pf-sec:nth-of-type(15) > .pf-rows > .pf-row:not(.pf-key):not(:last-of-type) { > .pf-lbl { > .t { font-size: 13.5px; visibility: visible; } > .h { font-size: 12.5px; visibility: visible; } } .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); } }
+  > section.pf-sec:nth-of-type(16) > .pf-rows > .pf-row:not(.pf-key) { > .pf-lbl { > .t { font-size: 13.5px; visibility: visible; } > .h { font-size: 12.5px; visibility: visible; } } .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); } }
 }
 
 .pf-nav:has(> .pf-groups > .pf-group:nth-of-type(1) > .pf-items > .nav-row:nth-of-type(11).on) + .pf-scroll > .pf-doc {
   > header.pf-head > h1.pf-title::before { content: "插件"; }
   > section.pf-sec:first-of-type {
-    > h2.pf-sec-t::before { content: "插件管理"; }
+    > h2.pf-sec-t::before { content: "插件"; }
     > .pf-rows > .pf-row:not(.pf-key):first-of-type {
-      > .pf-lbl > .t::before { content: "启用插件系统"; }
-      > .pf-lbl > .h::before { content: "开启后将加载 plugins 目录中的插件以扩展功能块、镜头、命令与界面样式；关闭则全部停用"; }
+      > .pf-lbl > .t::before { content: "加载插件"; }
+      > .pf-lbl > .h::before { content: "plugins 文件夹中的插件可添加块、镜头、命令和样式"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(2) {
-      > .pf-lbl > .t::before { content: "插件目录"; }
-      > .pf-lbl > .h::before { content: "当你在文件夹中添加、修改或删除插件后，点击重载即可在当前窗口和会话守护进程中立即生效"; }
-      .pf-ctl button.btn.sm:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "重载"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
-      .pf-ctl button.btn.sm:nth-of-type(2) { font-size: 0; color: transparent; &::after { content: "打开插件目录"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      > .pf-lbl > .t::before { content: "插件文件夹"; }
+      > .pf-lbl > .h::before { content: "「重新加载」会在本窗口和会话守护进程中载入新增、删除或修改的插件"; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "重新加载"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      .pf-ctl button.btn:nth-of-type(2) { font-size: 0; color: transparent; &::after { content: "打开插件文件夹"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
     > .pf-rows > .pf-row:not(.pf-key):last-of-type {
-      > .pf-lbl > .t::before { content: "安装插件…"; }
-      > .pf-lbl > .h::before { content: "填入本地插件目录路径或 Git 仓库地址（如 github.com/owner/repo），自动安装到插件目录"; }
+      > .pf-lbl > .t::before { content: "安装…"; }
+      > .pf-lbl > .h::before { content: "插件目录或 git URL，会复制到插件文件夹"; }
       .pf-ctl button.btn.sm:first-of-type { font-size: 0; color: transparent; &::after { content: "安装"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "加载插件：关闭则不加载任何插件"; } } }
   }
   > section.pf-sec:first-of-type > .pf-rows > .pf-row:not(.pf-key):not(:first-of-type):not(:nth-last-of-type(2)):not(:last-of-type) { > .pf-lbl { > .t { font-size: 13.5px; visibility: visible; } > .h { font-size: 12.5px; visibility: visible; } } .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); } }
   > section.pf-sec:not(:first-of-type) > .pf-rows > .pf-row:not(.pf-key) { > .pf-lbl { > .t { font-size: 13.5px; visibility: visible; } > .h { font-size: 12.5px; visibility: visible; } } .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); } }
@@ -1749,219 +1923,237 @@ button.tb-files > span.lbl { font-size: 0; visibility: hidden; &::before { conte
 .pf-nav:has(> .pf-groups > .pf-group:nth-of-type(2) > .pf-items > .nav-row:nth-of-type(1).on) + .pf-scroll > .pf-doc {
   > header.pf-head > h1.pf-title::before { content: "会话"; }
   > section.pf-sec:nth-of-type(1) {
-    > h2.pf-sec-t::before { content: "后台守护进程"; }
+    > h2.pf-sec-t::before { content: "守护进程"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(3) {
-      > .pf-lbl > .t::before { content: "开机自启守护进程"; }
-      > .pf-lbl > .h::before { content: "登录系统时自动启动会话守护进程，关闭窗口后终端内的程序仍保持后台运行"; }
+      > .pf-lbl > .t::before { content: "登录时启动"; }
+      > .pf-lbl > .h::before { content: "登录时在无窗口状态下启动守护进程，并恢复它保留的会话：中途被打断（崩溃、断电）的智能体会从中断处继续"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(2) {
-      > .pf-lbl > .t::before { content: "显示系统托盘图标"; }
-      > .pf-lbl > .h::before { content: "守护进程运行时在系统托盘/菜单栏显示图标"; }
+      > .pf-lbl > .t::before { content: "在菜单栏显示"; }
+      > .pf-lbl > .h::before { content: "守护进程运行时，菜单栏中的 Tern 图标显示正在工作和需要你处理的内容，并可打开 Tern、新窗口或保留的窗口"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):last-of-type {
-      > .pf-lbl > .t::before { content: "Socket 路径"; }
-      > .pf-lbl > .h::before { content: "当前会话守护进程的本地 Unix Socket / 管道路径"; }
+      > .pf-lbl > .t::before { content: "Socket"; }
+      > .pf-lbl > .h::before { content: "窗口以及块中的 tern whoami 通过它连接守护进程"; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "复制 Socket 路径"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "在菜单栏显示：「停止会话」也在那里"; } } }
   }
   > section.pf-sec:nth-of-type(2) {
     > h2.pf-sec-t::before { content: "当前窗口"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "当前会话概览"; }
-      .pf-ctl button.btn.sm:first-of-type { font-size: 0; color: transparent; &::after { content: "切换会话…"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      > .pf-lbl > .t::before { content: "会话"; }
+      > .pf-lbl > .h { font-size: 12.5px; visibility: visible; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "切换会话…"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "点击其他会话标签页时"; }
-      > .pf-lbl > .h::before { content: "点击属于其他会话的标签页时是否自动切换到该会话"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "切换过去"; }
+      > .pf-lbl > .t::before { content: "点击其他会话的标签页"; }
+      > .pf-lbl > .h::before { content: "在侧边标签列表和调度中心中"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "切换"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "留在当前"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "点击其他会话的标签页：「留在当前」会停留在本会话直到双击；会话切换器（⌃⌘K）和收件箱始终会切换"; } } }
   }
   > section.pf-sec:nth-of-type(3) {
     > h2.pf-sec-t::before { content: "启动时"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "自动重连上次远程主机"; }
-      > .pf-lbl > .h::before { content: "启动 Tern 时自动重新连接上个窗口连接过的远程主机"; }
+      > .pf-lbl > .t::before { content: "重新连接远程主机"; }
+      > .pf-lbl > .h::before { content: "上个窗口用过的主机在后台重新连接"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "重新连接远程主机：关闭时它们仍会保存，可在「设置 › 主机」中按需连接；本机会话始终会恢复，因为守护进程保留着它们"; } } }
   }
   > section.pf-sec:nth-of-type(4) {
-    > h2.pf-sec-t::before { content: "关闭确认"; }
+    > h2.pf-sec-t::before { content: "关闭"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "关闭前弹出确认"; }
-      > .pf-lbl > .h::before { content: "关闭标签页或窗口前何时需要弹出确认提示"; }
+      > .pf-lbl > .t::before { content: "关闭前确认"; }
+      > .pf-lbl > .h::before { content: "关闭块、标签页或会话会结束其中的程序"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "从不"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "运行程序时"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "有程序运行时"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "始终"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "自动关闭空会话"; }
-      > .pf-lbl > .h::before { content: "当会话中最后一个标签页关闭或移走时自动关闭该空会话，并将窗口切回上一会话"; }
+      > .pf-lbl > .t::before { content: "关闭空会话"; }
+      > .pf-lbl > .h::before { content: "会话的最后一个标签页关闭或移走后关闭该会话，窗口显示上一个会话；开启时会立即关闭现有的空会话"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "关闭前确认：「有程序运行时」仅在有程序忙碌（命令、进行中的智能体、编辑器）时询问；空闲的 Shell 和智能体直接关闭。锁定的会话在任何情况下都不会关闭"; } } > p:nth-of-type(2) { font-size: 0; &::before { content: "关闭空会话：锁定的会话、有停放窗格的会话以及最后一个会话会保留"; } } }
   }
-  > section.pf-sec:nth-of-type(2) > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) > .pf-lbl > .h { font-size: 12.5px; visibility: visible; }
 }
 
 .pf-nav:has(> .pf-groups > .pf-group:nth-of-type(2) > .pf-items > .nav-row:nth-of-type(2).on) + .pf-scroll > .pf-doc {
   > header.pf-head > h1.pf-title::before { content: "主机"; }
   > section.pf-sec:nth-of-type(1) {
-    > h2.pf-sec-t::before { content: "会话共享"; }
+    > h2.pf-sec-t::before { content: "共享"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "允许共享本机终端会话"; }
-      > .pf-lbl > .h::before { content: "允许通过 tern remote serve 或 web serve 向其他设备或浏览器提供本机终端会话"; }
+      > .pf-lbl > .t::before { content: "共享会话"; }
+      > .pf-lbl > .h::before { content: "允许 tern remote serve --user 和 tern web serve 向其他机器和浏览器提供本机会话"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "共享会话：关闭时两者都拒绝启动；连接其他主机不受影响"; } } }
   }
   > section.pf-sec:nth-of-type(2) {
-    > h2.pf-sec-t::before { content: "已保存主机"; }
+    > h2.pf-sec-t::before { content: "已连接"; }
     > .pf-rows > .pf-row:not(.pf-key):last-of-type {
-      > .pf-lbl > .t::before { content: "添加远程主机"; }
-      > .pf-lbl > .h::before { content: "通过 SSH 在远端安装并启动 Tern 服务，或通过主机名/IP/中继节点 ID 连接"; }
+      > .pf-lbl > .t::before { content: "添加主机"; }
+      > .pf-lbl > .h::before { content: "先用 tern remote install --allow you 设置（在其 authorized_keys 中加入你的密钥并在 access.toml 中加一条规则），然后通过主机名、IP[:端口] 或 tailnet 名称经 UDP 8376 添加，或在任何地方通过中继用它打印的 endpoint id 添加：无需入站 UDP"; }
       .pf-ctl button.btn.sm:first-of-type { font-size: 0; color: transparent; &::after { content: "添加远程主机…"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
   }
   > section.pf-sec:nth-of-type(3) {
-    > h2.pf-sec-t::before { content: "连接通知"; }
+    > h2.pf-sec-t::before { content: "通知"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "连接状态通知"; }
-      > .pf-lbl > .h::before { content: "当远程主机无法连接或中途断开时发送提示；关闭或在某台主机旁点击静音后，仅在状态栏显示"; }
+      > .pf-lbl > .t::before { content: "连接通知"; }
+      > .pf-lbl > .h::before { content: "远程主机无法连接或连接断开时提示"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "连接通知：关闭时，或对用铃铛静音的主机，仅在其状态中显示；你主动发起的连接仍会说明失败原因"; } } }
   }
   > section.pf-sec:nth-of-type(4) {
-    > h2.pf-sec-t::before { content: "主机指纹密钥"; }
+    > h2.pf-sec-t::before { content: "主机密钥"; }
   }
   > section.pf-sec:nth-of-type(5) {
-    > h2.pf-sec-t::before { content: "云端环境 (Cloud)"; }
+    > h2.pf-sec-t::before { content: "云端"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "云端服务商"; }
-      > .pf-lbl > .h::before { content: "执行“发送到云端”时负责运行云端机器的服务提供方"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "Stencil 云端"; }
+      > .pf-lbl > .t::before { content: "提供方"; }
+      > .pf-lbl > .h::before { content: "谁来运行「发送到云端」启动的机器"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "Stencil Cloud"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "自托管"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "云端机器规格"; }
-      > .pf-lbl > .h::before { content: "发送到云端时默认申请的 CPU 与内存配置"; }
+      > .pf-lbl > .t::before { content: "机器规格"; }
+      > .pf-lbl > .h::before { content: "「发送到云端」申请的配置"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
-      > .pf-lbl > .t::before { content: "闲置自动暂停"; }
-      > .pf-lbl > .h::before { content: "云端机器空闲超过该时长后自动暂停，再次打开时自动恢复"; }
+      > .pf-lbl > .t::before { content: "闲置暂停"; }
+      > .pf-lbl > .h::before { content: "机器闲置这么久后暂停，打开时恢复"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "同步 AI 模型登录凭据"; }
-      > .pf-lbl > .h::before { content: "让云端机器上的智能体直接使用你的模型登录态（部分轮换令牌的服务商可能会使本机登出）"; }
+      > .pf-lbl > .t::before { content: "发送我的模型登录"; }
+      > .pf-lbl > .h::before { content: "让机器上的智能体使用你的模型"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
-      > .pf-lbl > .t::before { content: "同步 GitHub 登录凭据"; }
-      > .pf-lbl > .h::before { content: "将本机 gh（或 git credential）令牌同步到云端，方便执行 clone、push 与 gh 命令"; }
+      > .pf-lbl > .t::before { content: "发送 GitHub 登录"; }
+      > .pf-lbl > .h::before { content: "你的 gh（否则为 git credential）令牌，让 clone、push 和 gh 能在机器上使用"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
-      > .pf-lbl > .t::before { content: "同时同步忽略文件"; }
-      > .pf-lbl > .h::before { content: "匹配以下 glob 规则的 Git 忽略文件也会一并发送到云端"; }
+      > .pf-lbl > .t::before { content: "同时发送忽略的文件"; }
+      > .pf-lbl > .h::before { content: "匹配这些 glob 的 git 忽略文件也一并发送"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(7) {
-      > .pf-lbl > .t::before { content: "环境快照重建周期"; }
-      > .pf-lbl > .h::before { content: "超过该时长的自托管环境快照将在下次发送后自动重建"; }
+      > .pf-lbl > .t::before { content: "环境重建周期"; }
+      > .pf-lbl > .h::before { content: "早于此时长的自托管环境快照会在发送后重建"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "发送我的模型登录：会轮换登录令牌的提供方可能在机器刷新令牌后让本机登出"; } } }
   }
   > section.pf-sec:nth-of-type(2) > .pf-rows > .pf-row:not(.pf-key):not(:last-of-type) { > .pf-lbl { > .t { font-size: 13.5px; visibility: visible; } > .h { font-size: 12.5px; visibility: visible; } } .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); } }
   > section.pf-sec:nth-of-type(4) > .pf-rows > .pf-row:not(.pf-key) { > .pf-lbl { > .t { font-size: 13.5px; visibility: visible; } > .h { font-size: 12.5px; visibility: visible; } } .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); } }
-  > section.pf-sec:nth-of-type(5) > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
 }
 
 .pf-nav:has(> .pf-groups > .pf-group:nth-of-type(2) > .pf-items > .nav-row:nth-of-type(3).on) + .pf-scroll > .pf-doc {
   > header.pf-head > h1.pf-title::before { content: "高级"; }
   > section.pf-sec:nth-of-type(1) {
-    > h2.pf-sec-t::before { content: "图形渲染"; }
+    > h2.pf-sec-t::before { content: "渲染"; }
     > .pf-rows > .pf-row:not(.pf-key):first-of-type {
-      > .pf-lbl > .t::before { content: "渲染后端"; }
-      > .pf-lbl > .h::before { content: "下次启动 Tern 时使用的图形绘制后端"; }
+      > .pf-lbl > .t::before { content: "渲染器"; }
+      > .pf-lbl > .h::before { content: "由什么绘制 Tern 的窗口"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "自动"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "独显 GPU"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "GPU"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "集成显卡"; }
-      .pf-seg:not(.tn-at) > button:nth-of-type(4)::after { content: "CPU 软件"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(6) {
-      > .pf-lbl > .t::before { content: "当前绘制设备"; }
+      > .pf-lbl > .t::before { content: "绘制设备"; }
+      > .pf-lbl > .h::before { content: "窗口绘制所用的 GPU 和图形 API"; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "复制"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(5) {
-      > .pf-lbl > .t::before { content: "图形抗锯齿"; }
-      > .pf-lbl > .h::before { content: "对界面矢量边缘进行抗锯齿平滑渲染"; }
+      > .pf-lbl > .t::before { content: "抗锯齿"; }
+      > .pf-lbl > .h::before { content: "平滑形状、边框和线条的边缘"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(4) {
-      > .pf-lbl > .t::before { content: "多重采样 (MSAA)"; }
-      > .pf-lbl > .h::before { content: "GPU 多重采样抗锯齿倍率"; }
+      > .pf-lbl > .t::before { content: "MSAA"; }
+      > .pf-lbl > .h::before { content: "每像素多次采样渲染边缘：曲线和细线更精细，GPU 负担更重"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "关闭"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "2×"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "4×"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(4)::after { content: "8×"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(3) {
-      > .pf-lbl > .t::before { content: "帧率上限"; }
-      > .pf-lbl > .h::before { content: "Tern 每秒绘制的最高帧数；在高刷新率显示器上适当降低可明显省电"; }
+      > .pf-lbl > .t::before { content: "帧率"; }
+      > .pf-lbl > .h::before { content: "Tern 每秒最多绘制的帧数"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(1)::after { content: "跟随显示器"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(2)::after { content: "120"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(3)::after { content: "60"; }
       .pf-seg:not(.tn-at) > button:nth-of-type(4)::after { content: "30"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(2) {
-      > .pf-lbl > .t::before { content: "垂直同步 (VSync)"; }
-      > .pf-lbl > .h::before { content: "同步显示器刷新率输出画面；关闭可降低延迟但可能撕裂"; }
+      > .pf-lbl > .t::before { content: "垂直同步"; }
+      > .pf-lbl > .h::before { content: "每帧等待显示器刷新"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):last-of-type {
-      > .pf-lbl > .t::before { content: "GPU 排队帧数"; }
-      > .pf-lbl > .h::before { content: "GPU 允许提前排队的显示帧缓冲数量（1–3）"; }
+      > .pf-lbl > .t::before { content: "排队帧数"; }
+      > .pf-lbl > .h::before { content: "GPU 可提前准备的帧数：少则输入响应更快，多则繁重动画更流畅"; }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3) { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "渲染器：「自动」使用独立显卡，显卡无响应时停用它；重启后生效"; } } > p:nth-of-type(2) { font-size: 0; &::before { content: "抗锯齿：文字保留自己的平滑方式"; } } > p:nth-of-type(3) { font-size: 0; &::before { content: "MSAA：会降到 GPU 支持的级别"; } } > p:nth-of-type(4) { font-size: 0; &::before { content: "帧率：在高刷新率显示器上调低更省电；会向下取整为刷新率的整数分之一，所以在 165 Hz 显示器上 60 实为 55"; } } > p:nth-of-type(5) { font-size: 0; &::before { content: "垂直同步：关闭时每帧立即显示，略快但可能撕裂；不影响帧率"; } } }
   }
   > section.pf-sec:nth-of-type(2) {
-    > h2.pf-sec-t::before { content: "配置文件"; }
+    > h2.pf-sec-t::before { content: "设置文件"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t::before { content: "settings.json 配置文件"; }
-      > .pf-lbl > .h::before { content: "直接打开并编辑 JSON 配置文件，或立即重新加载磁盘配置"; }
-      .pf-ctl button.btn.sm:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "打开 settings.json"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
-      .pf-ctl button.btn.sm:nth-of-type(2) { font-size: 0; color: transparent; &::after { content: "重载"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      > .pf-lbl > .t::before { content: "settings.json"; }
+      > .pf-lbl > .h::before { content: "与默认值不同的设置，以 JSON 保存"; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "打开 settings.json"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      .pf-ctl button.btn:nth-of-type(2) { font-size: 0; color: transparent; &::after { content: "重新加载"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "配置目录"; }
-      > .pf-lbl > .h::before { content: "存放 settings.json 与插件的本地配置目录路径"; }
+      > .pf-lbl > .t::before { content: "配置文件夹"; }
+      > .pf-lbl > .h::before { content: "settings.json、known_hosts 和主机列表存放在这里"; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "复制"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "settings.json：「重新加载」应用手动编辑的内容"; } } }
   }
   > section.pf-sec:nth-of-type(3) {
-    > h2.pf-sec-t::before { content: "诊断与资源目录"; }
+    > h2.pf-sec-t::before { content: "诊断"; }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t::before { content: "日志与应用状态"; }
-      > .pf-lbl > .h::before { content: "打开运行日志目录或应用持久化状态目录"; }
-      .pf-ctl button.btn.sm:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "打开日志"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
-      .pf-ctl button.btn.sm:nth-of-type(2) { font-size: 0; color: transparent; &::after { content: "打开数据目录"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      > .pf-lbl > .h::before { content: "每个 Tern 进程的日志、Tern 当前显示内容的快照（含正在运行的命令和选区），以及 Tern 在两次运行之间保留的状态"; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "打开日志"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
+      .pf-ctl button.btn:nth-of-type(2) { font-size: 0; color: transparent; &::after { content: "打开应用数据"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
-      > .pf-lbl > .t::before { content: "日志目录"; }
-      > .pf-lbl > .h::before { content: "Tern 日志与崩溃追踪文件存放路径"; }
+      > .pf-lbl > .t::before { content: "日志文件夹"; }
+      > .pf-lbl > .h::before { content: "STENCIL_LOG 设置日志记录内容，STENCIL_TRACE 记录性能分析"; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "复制"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
       > .pf-lbl > .t::before { content: "发送崩溃报告"; }
-      > .pf-lbl > .h::before { content: "将崩溃日志自动上传给官方以帮助定位问题；关闭则仅保留在本地"; }
+      > .pf-lbl > .h::before { content: "Tern 崩溃时把错误、最近的日志行以及系统和 GPU 信息发送给 Stencil"; }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(4) {
-      > .pf-lbl > .t::before { content: "主题目录"; }
-      > .pf-lbl > .h::before { content: "自定义主题文件存放目录"; }
+      > .pf-lbl > .t::before { content: "主题文件夹"; }
+      > .pf-lbl > .h::before { content: "此处的 CSS 主题（NAME.css，各自基于另一个主题）会加入内置主题，编辑后实时变化"; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "复制"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(5) {
-      > .pf-lbl > .t::before { content: "语法高亮目录"; }
-      > .pf-lbl > .h::before { content: "自定义语法高亮规则存放目录"; }
+      > .pf-lbl > .t::before { content: "语法文件夹"; }
+      > .pf-lbl > .h::before { content: "此处的 Sublime 语法（NAME.sublime-syntax）可高亮更多语言或替换内置语法"; }
+      .pf-ctl button.btn:nth-of-type(1) { font-size: 0; color: transparent; &::after { content: "复制"; font-size: 12.5px; visibility: visible; display: inline-block; white-space: nowrap; } }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
-      > .pf-lbl > .t::before { content: "omp 目录"; }
-      > .pf-lbl > .h::before { content: "读取 omp 配置与主题的文件夹路径"; }
+      > .pf-lbl > .t::before { content: "omp 文件夹"; }
+      > .pf-lbl > .h::before { content: "Tern 从这里读取 omp 的主题选择（config.yml）和 themes/ 中的主题，并跟随其变化"; }
     }
+    .pf-fn { > p:nth-of-type(1) { font-size: 0; &::before { content: "发送崩溃报告：报告也会保留在日志文件夹中"; } } > p:nth-of-type(2) { font-size: 0; &::before { content: "主题文件夹：文件夹不存在时会创建"; } } > p:nth-of-type(3) { font-size: 0; &::before { content: "语法文件夹：文件夹不存在时会创建；更改在重启后显示"; } } > p:nth-of-type(4) { font-size: 0; &::before { content: "omp 文件夹：留空使用 omp 自己会用的文件夹"; } } }
   }
-  > section.pf-sec:nth-of-type(1) > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(6) > .pf-lbl > .h { font-size: 12.5px; visibility: visible; }
-  > section.pf-sec:nth-of-type(1) > .pf-rows > .pf-row:not(.pf-key):last-of-type .pf-seg:not(.tn-at) > button { font-size: 12.5px; visibility: visible; color: var(--zh-fg); }
 }
 
-/* Tern 0.9.37: font-size:0 no longer hides text. Translated buttons hide their English with a
- * transparent color (visibility would also hide the button and the selected pill), so their
- * Chinese ::after and any English left untranslated take the native text color from --zh-fg. */
+/* Translated buttons hide their English with font-size: 0 plus a transparent color (visibility
+ * would also hide the button and the selected pill), so their Chinese ::after and any English
+ * left untranslated take the native text color from --zh-fg. */
 .pf-seg > button { --zh-fg: var(--t3); }
 .pf-seg > button.on { --zh-fg: var(--t1); }
 .pf-ctl button.btn { --zh-fg: var(--t1); }
 .pf-seg > button::after, .pf-ctl button.btn::after { color: var(--zh-fg); }
-/* The transparent English still sizes the button, so lay the Chinese label over it, centered. */
-.pf-seg > button, .pf-ctl button.btn { position: relative; }
-.pf-seg > button::after, .pf-ctl button.btn::after { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: block; text-align: center; }
+/* Tern 0.9.38 honors font-size: 0 again, so the English no longer sizes the button: keep the
+ * Chinese label in flow so it gives the button (and the selected pill) its width. */

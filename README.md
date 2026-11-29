@@ -1,8 +1,8 @@
 # Tern Chinese Plugin (`zh-cn`)
 
-[Tern](https://stencil.so/tern) 简体中文汉化插件（`v0.4.3`，完整适配 **Tern 0.9.37**）— **全面汉化原生设置弹窗（分类、标题、说明文案、分段选项、操作按钮与提示文案）、命令面板与标签栏**，并向命令面板注入全部 **241 项内置动作中文直达命令**，附带覆盖 **337 项设置的交互式中文设置中心**与**中文快捷键管理**。
+[Tern](https://stencil.so/tern) 简体中文汉化插件（`v0.4.5`，完整适配 **Tern 0.9.38**）— **全面汉化原生设置弹窗（分类、标题、说明文案、分段选项、操作按钮与提示文案）、命令面板与标签栏**，并向命令面板注入全部 **241 项内置动作中文直达命令**，附带覆盖 **337 项设置的交互式中文设置中心**与**中文快捷键管理**。
 
-A Simplified Chinese (`zh-CN`) localization plugin for [Tern](https://stencil.so/tern) (`v0.4.3`, aligned with **Tern 0.9.37**) that translates the native Settings dialog (sidebar, all 14 pages, descriptions, hints, segmented options, and action buttons), Command Palette scope tabs & footer, and tab-bar buttons via CSS, alongside an interactive 337-setting Chinese Settings Center, Keybind Manager, and 241-action Chinese Command Menu.
+A Simplified Chinese (`zh-CN`) localization plugin for [Tern](https://stencil.so/tern) (`v0.4.5`, aligned with **Tern 0.9.38**) that translates the native Settings dialog (sidebar, all 14 pages, descriptions, section footnotes, hints, segmented options, and action buttons), Command Palette scope tabs & footer, and tab-bar buttons via CSS, alongside an interactive 337-setting Chinese Settings Center, Keybind Manager, and 241-action Chinese Command Menu.
 
 ![Tern 原生设置界面汉化效果](docs/preview.png)
 
@@ -10,7 +10,8 @@ A Simplified Chinese (`zh-CN`) localization plugin for [Tern](https://stencil.so
 
 ## 核心特性 / Features
 
-1. **原生设置弹窗全量汉化（v0.4.3 适配 Tern 0.9.37，前端渲染深度优化）**
+1. **原生设置弹窗全量汉化（v0.4.5 适配 Tern 0.9.38，前端渲染深度优化）**
+   - **适配 Tern 0.9.38（v0.4.4 / v0.4.5）**：0.9.38 重写了几乎全部设置说明，多个页面新增或重排设置行，并把部分说明移入每节底部的脚注。现按新界面重写 14 个设置页的汉化，逐条翻译 49 处分节脚注（`.pf-fn > p`）；修复原生 `max-width: 60ch` / `66ch` 在 `font-size: 0` 下归零导致说明与脚注逐字竖排、外观页首行空白、分段按钮挤成一团的问题。
    - **适配 Tern 0.9.37（v0.4.3）**：Tern 0.9.37 中 `font-size: 0` 不再隐藏原文，导致英文与中文叠在一起。现改为文字用 `visibility: hidden`、按钮用透明文字隐藏英文，中文伪元素以 `inline-block` 显示，按钮中文标签居中覆盖；修复分段按钮选中态消失、看不清的问题，并汉化新增的「焦点越过边缘时切换标签页」三个选项。
    - **渲染性能飞跃（v0.4.2）**：合并公共排版规则、精确收敛 `:has()` 与直接子代选择器作用域，并在 `.pf-row` 中跳过快捷键列表（`.pf-key`），同时将设置描述预热延迟至首次打开中文设置中心按需执行，大幅降低设置页切换、滚动与首屏样式重算延迟。
    - 汉化左侧导航栏全部 14 个分类（常规、智能体、外观、终端、命令镜头、数据库、笔记本、Carly 助手、快捷键、Git、插件、会话、主机、高级）。
