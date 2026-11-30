@@ -1,4 +1,4 @@
-/* Tern 简体中文汉化样式 (v0.4.3)
+/* Tern 简体中文汉化样式 (v0.4.4)
  * - 使用嵌套 CSS 压缩体积，远低于 256 KiB 插件样式上限
  * - 性能优化：收窄 :has() 与直接子代选择器作用域、合并公共排版规则，并跳过快捷键列表 (.pf-key) 无效匹配
  * - 全面适配 Tern 0.9.33–0.9.39+：修复 0.9.39 新增 .pf-lbl > .h { max-width: 60ch } 与 font-size: 0 叠加导致 60ch=0px 竖排换行问题
@@ -52,16 +52,14 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
 .pf-seg.tn-at > button:nth-of-type(1)::after { content: "客户端"; }
 .pf-seg.tn-at > button:nth-of-type(2)::after { content: "远程主机"; }
 
-.pf.sheet > .pf-nav:has(> .pf-groups > .pf-group > .pf-items > .nav-row.on) + .pf-scroll > .pf-doc {
-  > header.pf-head > h1.pf-title { font-size: 0; &::before { font-size: 22px; } }
-  > section.pf-sec > div.pf-fn { display: none; }
-}
+.pf.sheet > .pf-nav:has(> .pf-groups > .pf-group > .pf-items > .nav-row.on) + .pf-scroll > .pf-doc > header.pf-head > h1.pf-title { font-size: 0; &::before { font-size: 22px; } }
 
 .pf-doc {
   > section.pf-sec > h2.pf-sec-t::before { font-size: 12.5px; }
   > section.pf-sec > .pf-rows > .pf-row:not(.pf-key) > .pf-lbl > .t::before { font-size: 13.5px; }
   > section.pf-sec > .pf-rows > .pf-row:not(.pf-key) > .pf-lbl > .h::before { font-size: 12.5px; line-height: 1.45; max-width: 60ch; display: block; }
   > section.pf-sec > .pf-rows > .pf-row:not(.pf-key) .pf-seg:not(.tn-at) > button::after { font-size: 12.5px; white-space: nowrap; }
+  > section.pf-sec > .pf-fn { max-width: 66ch; > p::before { font-size: 12px; line-height: 1.5; display: block; } }
 }
 
 .pf-nav:has(> .pf-groups > .pf-group:nth-of-type(1) > .pf-items > .nav-row:nth-of-type(1).on) + .pf-scroll > .pf-doc {
@@ -150,6 +148,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "浏览器配置档案"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "自定义浏览器数据隔离档案名称"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "新浏览器块的网站数据存储：可在浏览器块顶部的配置档案标签中随时切换"; } } }
   }
   > section.pf-sec:has(.pf-row:nth-of-type(6) .pf-sw) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "文件树"; } }
@@ -191,9 +190,15 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
   > section.pf-sec:has(.pf-row:nth-of-type(6) .pf-sw) + section.pf-sec + section.pf-sec:not(:has(.pf-status.tn-up-line)) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "系统集成"; } }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
-      > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "桌面集成"; } }
-      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "将 Tern 注册到应用菜单、打开方式与默认终端选项，并在 ~/.local/bin 中链接 tern 命令；关闭则移除"; } }
+      > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "桌面与命令行集成"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "将 Tern 注册到桌面环境并在 Shell PATH 中链接 tern 命令；关闭则移除"; } }
     }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
+      > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "macOS 权限"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "管理 Tern 及其中运行程序的访问网络、读取文件夹与启动程序权限"; } }
+      .pf-ctl button.btn.sm:first-of-type { font-size: 0; &::after { content: "设置…"; font-size: 12.5px; white-space: nowrap; } }
+    }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "桌面与命令行集成：关闭后将移除该命令链接与应用关联"; } } }
   }
   > section.pf-sec:has(.pf-status.tn-up-line):has(.pf-sw) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "更新"; } }
@@ -205,6 +210,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "自动检查并下载更新"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "每小时后台检测新版本并下载，退出 Tern 时安装；关闭则仅手动检查时更新"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "自动检查并下载更新：关闭后仅在点击「检查更新」时检测，下载好的版本也仅在点击「重启并更新」时安装"; } } }
   }
   > section.pf-sec:has(.pf-status.tn-up-line):has(.pf-sw) + section.pf-sec {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "omp 助手"; } }
@@ -253,6 +259,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       .pf-seg:not(.tn-at) > button:nth-of-type(2) { font-size: 0; &::after { content: "单窗格时替换"; } }
       .pf-seg:not(.tn-at) > button:nth-of-type(3) { font-size: 0; &::after { content: "新标签页"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "新建智能体打开位置：当标签页唯一窗格是停在提示符处的空闲 Shell 时，「单窗格时替换」会直接复用它，否则以分屏打开"; } } }
   }
   > section.pf-sec:nth-of-type(2) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "系统通知"; } }
@@ -264,6 +271,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "回复完成时通知"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "当 Tern 处于后台且智能体结束本轮输出时发送系统通知"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "等待人工确认时通知：点击系统通知可直接跳转到该智能体所在窗格"; } } }
   }
   > section.pf-sec:nth-of-type(3) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "ACP 原生对话"; } }
@@ -275,6 +283,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "显示 Claude 思考摘要"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "在 Claude 对话界面中展示其思考摘要"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "显示 Claude 思考摘要：在环境变量中设置 MAX_THINKING_TOKENS=0 可关闭思考"; } } }
   }
   > section.pf-sec:nth-of-type(4):has(.pf-row:nth-of-type(3)) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "Claude Code"; } }
@@ -290,6 +299,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "使用 Claude Code 自带文件与终端工具"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "在 ACP 对话中由 Claude Code 自行读写文件与执行命令，而非通过 Tern 执行"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "以 ACP 对话方式打开 Claude Code：关闭则运行 Claude Code 原生终端界面"; } } }
   }
   > section.pf-sec:nth-of-type(5):has(.pf-row:nth-of-type(3)) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "Codex"; } }
@@ -305,6 +315,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "使用 Codex 自带文件与终端工具"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "在 ACP 对话中由 Codex 自行读写文件与执行命令，而非通过 Tern 执行"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "以 ACP 对话方式打开 Codex：关闭则运行 Codex 原生终端界面"; } } }
   }
   > section.pf-sec:nth-of-type(6):has(.pf-row:nth-of-type(3)) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "GitHub Copilot"; } }
@@ -320,6 +331,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "使用 GitHub Copilot 自带文件与终端工具"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "在 ACP 对话中由 GitHub Copilot 自行读写文件与执行命令，而非通过 Tern 执行"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "以 ACP 对话方式打开 GitHub Copilot：关闭则运行 GitHub Copilot 原生终端界面"; } } }
   }
   > section.pf-sec:nth-last-of-type(2) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "自定义智能体"; } }
@@ -328,6 +340,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "添加自定义的 ACP 智能体（指定 ID、显示名称和启动命令）"; } }
       .pf-ctl button.btn.sm:first-of-type { font-size: 0; &::after { content: "添加"; font-size: 12.5px; white-space: nowrap; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "智能体列表：环境变量可在 settings.json 中配置"; } } }
   }
   > section.pf-sec:last-of-type {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "MCP 服务器"; } }
@@ -336,6 +349,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "为 Tern 内置智能体会话注入的 MCP 工具服务器"; } }
       .pf-ctl button.btn.sm:first-of-type { font-size: 0; &::after { content: "添加"; font-size: 12.5px; white-space: nowrap; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "服务器列表：环境变量与请求头可在 settings.json 中配置；支持用 ${VAR} 读取环境变量"; } } }
   }
 }
 
@@ -358,6 +372,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       .pf-ctl button.btn.sm:first-of-type { font-size: 0; &::after { content: "恢复跟随 omp"; font-size: 12.5px; white-space: nowrap; } }
     }
     .tn-pf-hint { font-size: 0; max-width: none; &::before { content: "悬停主题卡片可实时预览，点击即可选用；按住卡片可全窗口预览该主题效果。"; font-size: 12px; line-height: 16px; display: block; } }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "跟随 omp 默认主题：读取 omp 的默认配置目录（~/.omp/agent）"; } } }
   }
   > section.pf-sec:nth-of-type(2) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "字体与文本"; } }
@@ -381,42 +396,43 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "字体字重"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "终端正常文本的字重（100–900，粗体在此基础上加粗 300 且不低于 700）"; } }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6):not(:nth-last-of-type(8)) {
-      > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "字体加粗平滑"; } }
-      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "在 macOS 显示器上适度加粗字形笔画以提升清晰度"; } }
-    }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(8) {
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "代码等宽字体"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "界面代码块、徽章、面板及编辑器使用的等宽字体家族"; } }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(7) {
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(7) {
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "界面无衬线字体"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "菜单、设置面板等 UI 界面文字的字体家族与缩放字号"; } }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(6) {
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(8) {
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "终端行高"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "附加到终端与代码网格行高的像素值或百分比（例如 2、-1 或 20%）"; } }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(5) {
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(9) {
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "字符宽度"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "附加到终端与代码字符列宽的像素值或百分比（例如 1、-1 或 -7%）"; } }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(4) {
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(10) {
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "窗格内边距"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "终端文本区域与窗格边框之间的水平和垂直内边距（px）"; } }
     }
-    > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(3) {
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(11) {
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "文字像素对齐"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "将所有字形对齐到整数设备像素以获得锐利字形；关闭则保留亚像素平滑定位"; } }
     }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(12):not(:nth-last-of-type(2)) {
+      > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "字体加粗平滑"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "使用 macOS 字体平滑加粗终端、代码与命令输出字形；右侧为强度（0–255）"; } }
+    }
     > .pf-rows > .pf-row:not(.pf-key):nth-last-of-type(2) {
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "响铃波纹动效"; } }
-      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "终端响铃时从光标处向四周扩散水波纹动画；关闭则闪烁窗格边缘"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "终端响铃时从光标处向四周扩散水波纹动画"; } }
     }
     > .pf-rows > .pf-row:not(.pf-key):last-of-type {
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "复古显像管关机动画"; } }
-      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "关闭窗口当前会话时呈现老式显像管收束关机效果；关闭则柔和淡出"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "关闭窗口当前会话时呈现老式显像管收束关机效果"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "终端主字体：右侧字号同时控制终端网格及编辑器、Diff 与对话中的代码大小（缩放快捷键同步调整字号）"; } } > p:nth-of-type(2) { font-size: 0; line-height: 0; max-width: none; &::before { content: "代码等宽字体：留空时编辑器跟随终端主字体，其余位置使用内置的 Ioskeley Mono Term"; } } > p:nth-of-type(3) { font-size: 0; line-height: 0; max-width: none; &::before { content: "界面无衬线字体：留空使用内置 Geist；右侧字号控制标签页、菜单、功能块与设置面板大小"; } } > p:nth-of-type(4) { font-size: 0; line-height: 0; max-width: none; &::before { content: "字符宽度：仅调整字符列间距，字形本身大小不变"; } } > p:nth-of-type(5) { font-size: 0; line-height: 0; max-width: none; &::before { content: "文字像素对齐：关闭时字符按四分之一亚像素精度定位"; } } > p:nth-of-type(6) { font-size: 0; line-height: 0; max-width: none; &::before { content: "响铃波纹动效：关闭时改为闪烁窗格边缘"; } } > p:nth-of-type(7) { font-size: 0; line-height: 0; max-width: none; &::before { content: "复古显像管关机动画：关闭时改为柔和淡出"; } } }
   }
   > section.pf-sec:nth-of-type(3) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "光标与指针"; } }
@@ -482,6 +498,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       .pf-seg:not(.tn-at) > button:nth-of-type(1) { font-size: 0; &::after { content: "I 型文本"; } }
       .pf-seg:not(.tn-at) > button:nth-of-type(2) { font-size: 0; &::after { content: "箭头"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "鼠标指针样式：可点击打开的链接上方仍显示手形指针"; } } }
   }
   > section.pf-sec:nth-of-type(4) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "界面风格"; } }
@@ -545,6 +562,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "自定义程序图标"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "在标签页与窗格卡片上替换特定程序的默认图标"; } }
     }
+    > .pf-fn { > p:first-of-type { font-size: 0; line-height: 0; max-width: none; &::before { content: "平铺下横向滑动切标签：点击和快捷键始终立即切换；关闭时手势轻扫也立即切换"; } } > p:nth-of-type(2):not(:last-of-type) { font-size: 0; line-height: 0; max-width: none; &::before { content: "系统原生标题栏：部分 Linux 桌面环境（如 GNOME）不提供系统标题栏"; } } > p:last-of-type { font-size: 0; line-height: 0; max-width: none; &::before { content: "自定义程序图标：插件为同一程序提供的图标优先；对应 settings.json 中的 program_icons"; } } }
   }
   > section.pf-sec:nth-of-type(5) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "窗格与状态栏"; } }
@@ -576,6 +594,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "原生 tmux 状态栏"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "将窗格内运行的 tmux 状态栏渲染为 Tern 原生外观"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "窗格标题栏：除非底部组件栏中已放置「目录」组件，否则标题栏还会显示当前目录与分支"; } } > p:nth-of-type(2) { font-size: 0; line-height: 0; max-width: none; &::before { content: "淡化非聚焦窗格：设为关闭（0%）时所有窗格保持完整对比度"; } } }
   }
   > section.pf-sec:nth-of-type(6) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "程序原生界面"; } }
@@ -653,6 +672,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "Tab 缩进宽度"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "原生界面代码块与 Diff 中每个 Tab 对应的空格列数"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "欢迎页开场动效：「随机」会在每次启动 Tern 时挑选一种"; } } > p:nth-of-type(2) { font-size: 0; line-height: 0; max-width: none; &::before { content: "展开思考过程：正在生成中的思考仍保留加载动画与计时"; } } > p:nth-of-type(3) { font-size: 0; line-height: 0; max-width: none; &::before { content: "失焦保持输入框展开：关闭时折叠为单行（显示会话名、未发送草稿与用量），把空间留给对话"; } } > p:nth-of-type(4) { font-size: 0; line-height: 0; max-width: none; &::before { content: "智能体任务托盘：关闭时在输入框上方显示运行中智能体与任务的计数摘要，点击可打开对应列表"; } } > p:nth-of-type(5) { font-size: 0; line-height: 0; max-width: none; &::before { content: "输入框渲染模式：Markdown 会像 Notion 一样实时渲染粗体、代码、链接、标题、列表与引用，光标移入时才显示语法标记；纯文本则原样显示"; } } > p:nth-of-type(6) { font-size: 0; line-height: 0; max-width: none; &::before { content: "Markdown 标题样式：「自动」跟随对话阅读风格（阅读模式下分级缩放，时间线与控制台模式下使用标注式）"; } } > p:nth-of-type(7) { font-size: 0; line-height: 0; max-width: none; &::before { content: "代码块自动折行：关闭时保持单行，代码块可横向滚动"; } } > p:nth-of-type(8) { font-size: 0; line-height: 0; max-width: none; &::before { content: "代码编辑对比方式：窗格宽度足够时，「并排」会将新旧内容左右并列对比"; } } }
   }
 }
 
@@ -687,6 +707,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "回滚缓冲行数"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "每个终端窗格在内存中保留的历史输出行数"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "平滑滚动：关闭时滚动立即生效，终端按整行滚动；触控板直接跟随手指，自行接管鼠标的程序保留自身滚动"; } } > p:nth-of-type(2) { font-size: 0; line-height: 0; max-width: none; &::before { content: "弹性回弹：关闭时滚动到达边缘即停止"; } } > p:nth-of-type(3) { font-size: 0; line-height: 0; max-width: none; &::before { content: "滚动条显示：「自动」仅在滚动时或鼠标靠近右侧边缘时显示"; } } > p:nth-of-type(4):not(:last-of-type) { font-size: 0; line-height: 0; max-width: none; &::before { content: "三指触控板手势：关闭时 Tern 将忽略这些三指手势"; } } > p:last-of-type { font-size: 0; line-height: 0; max-width: none; &::before { content: "回滚缓冲行数：崩溃恢复会保存每个终端最新的 2 MiB 输出"; } } }
   }
   > section.pf-sec:nth-of-type(2) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "程序集成"; } }
@@ -714,6 +735,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "聊天自动拼写纠错"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "在聊天输入框中启用系统拼写纠错与词组建议"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "原生程序界面：关闭时程序界面退回传统终端字符网格绘制"; } } > p:nth-of-type(2) { font-size: 0; line-height: 0; max-width: none; &::before { content: "长输出自动折叠阈值：设为「从不」时保留全部输出行"; } } > p:nth-of-type(3) { font-size: 0; line-height: 0; max-width: none; &::before { content: "原生输入框编辑：关闭或处于 Vim 模式时，所有按键直接交给程序处理"; } } > p:nth-of-type(4) { font-size: 0; line-height: 0; max-width: none; &::before { content: "对话自动纠错：关闭时按原始键入内容提交"; } } }
   }
   > section.pf-sec:nth-of-type(3) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "原生提示符"; } }
@@ -785,6 +807,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "折叠历史提示符"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "旧命令的提示符条自动折叠为单个符号，保持屏幕整洁"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "启用原生提示符：对新打开的终端块生效"; } } > p:nth-of-type(2) { font-size: 0; line-height: 0; max-width: none; &::before { content: "起始预设：选择预设会将下方各项重置为该预设的设定；p10k 配置仅在 zsh 运行 powerlevel10k 时接管，其余预设支持 zsh、bash、fish、nushell 与 PowerShell 且无需额外安装"; } } > p:nth-of-type(3) { font-size: 0; line-height: 0; max-width: none; &::before { content: "分段形状：填充风格为色块时生效"; } } > p:nth-of-type(4) { font-size: 0; line-height: 0; max-width: none; &::before { content: "边框右端线：启用外框时生效"; } } > p:nth-of-type(5) { font-size: 0; line-height: 0; max-width: none; &::before { content: "分段分隔符：填充风格为纯文字时生效"; } } > p:nth-of-type(6) { font-size: 0; line-height: 0; max-width: none; &::before { content: "提示符分段布局：拖动分段可调整顺序或移至另一侧，立即对所有窗格生效"; } } > p:nth-of-type(7) { font-size: 0; line-height: 0; max-width: none; &::before { content: "折叠历史提示符：关闭时保留每条历史状态条的淡色副本"; } } }
   }
   > section.pf-sec:nth-of-type(4) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "安全与隐私"; } }
@@ -806,6 +829,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "程序桌面通知"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "允许终端程序通过 OSC 9/99/777 发送系统通知"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "程序写入剪贴板：终端程序在任何情况下都无法读取剪贴板内容"; } } }
   }
   > section.pf-sec:nth-of-type(5) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "粘贴保护"; } }
@@ -1126,6 +1150,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "保存项目时询问 SQL 标签页"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "保存项目时提示是否将各个 SQL 标签页的脚本一并保存在项目内"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "恢复会话时重新打开数据库：关闭时等待手动点击「打开」"; } } }
   }
   > section.pf-sec:nth-of-type(2) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "数据库文件类型"; } }
@@ -1134,6 +1159,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "打开与保存对话框提供的文件类型筛选器（多个通配符以空格分隔）"; } }
       .pf-ctl button.btn.sm:not(.pf-pick) { font-size: 0; &::after { content: "添加"; font-size: 12.5px; white-space: nowrap; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "支持的文件后缀：多个匹配模式之间用空格分隔"; } } }
   }
   > section.pf-sec:nth-of-type(3) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "数据库行为"; } }
@@ -1220,6 +1246,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "BLOB 占位文本"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "二进制数据 (BLOB) 单元格中显示的提示文字"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "网格字体：留空使用 Tern 默认等宽字体"; } } }
   }
   > section.pf-sec:nth-of-type(5) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "单元格配色"; } }
@@ -1239,6 +1266,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "格式化单元格"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "文字与背景十六进制颜色 (#rrggbb)，留空使用主题默认色"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "NULL 单元格：留空保持当前主题默认配色"; } } > p:nth-of-type(2) { font-size: 0; line-height: 0; max-width: none; &::before { content: "BLOB 单元格：留空保持当前主题默认配色"; } } > p:nth-of-type(3) { font-size: 0; line-height: 0; max-width: none; &::before { content: "普通单元格：留空保持当前主题默认配色"; } } > p:nth-of-type(4) { font-size: 0; line-height: 0; max-width: none; &::before { content: "格式化单元格：留空保持当前主题默认配色"; } } }
   }
   > section.pf-sec:nth-of-type(6) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "编辑单元格"; } }
@@ -1330,6 +1358,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "标签页显示关闭按钮"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "在每个 SQL 查询标签页上直接显示关闭按钮"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "编辑器字体：留空使用 Tern 默认等宽字体"; } } > p:nth-of-type(2) { font-size: 0; line-height: 0; max-width: none; &::before { content: "使用 Tab 缩进：关闭时按 Tab 插入空格"; } } > p:nth-of-type(3) { font-size: 0; line-height: 0; max-width: none; &::before { content: "编辑器与结果左右并排：关闭时查询结果显示在编辑器下方"; } } }
   }
   > section.pf-sec:nth-of-type(9) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "扩展与函数"; } }
@@ -1346,6 +1375,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "允许 SQL 调用 load_extension"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "允许在 SQL 语句中执行 load_extension()；仅建议对完全信任的数据库开启"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "允许 SQL 调用 load_extension：建议仅对完全信任的数据库开启"; } } }
   }
 }
 
@@ -1361,6 +1391,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "打开笔记本时立即启动内核"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "关闭则仅在首次运行单元格或补全时启动内核"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "本机 Python 解释器：留空则为每个笔记本自动选择；远程主机上的笔记本在其所在主机上选择"; } } }
   }
   > section.pf-sec:nth-of-type(2) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "运行控制"; } }
@@ -1387,6 +1418,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "输入时自动弹出补全"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "键入代码时自动弹出补全列表，不仅限按 Tab"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "代码单元自动折行：Markdown 单元格始终自动折行"; } } }
   }
   > section.pf-sec:nth-of-type(4) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "输出渲染"; } }
@@ -1405,6 +1437,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "交互式 HTML 输出"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "带脚本的 Plotly/Bokeh/Widget HTML 输出在 Web 视图中交互运行"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "图表渲染格式：对修改后新启动的内核生效"; } } > p:nth-of-type(2) { font-size: 0; line-height: 0; max-width: none; &::before { content: "交互式 HTML 输出：关闭时以静态内容展示"; } } }
   }
   > section.pf-sec:nth-of-type(5) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "保存与元数据"; } }
@@ -1433,6 +1466,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       .pf-ctl button.btn.sm:nth-of-type(1) { font-size: 0; &::after { content: "打开记忆"; font-size: 12.5px; white-space: nowrap; } }
       .pf-ctl button.btn.sm:nth-of-type(2) { font-size: 0; &::after { content: "新建对话"; font-size: 12.5px; white-space: nowrap; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "默认模型：直接复用你在 omp 中已登录的模型账号"; } } }
   }
   > section.pf-sec:nth-of-type(2) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "实时语音"; } }
@@ -1444,28 +1478,63 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "打开面板自动开启语音"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "唤出 Carly 时自动开启语音麦克风"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "语音音色：留空跟随 omp 配置；实时语音需 omp 已登录 ChatGPT（Codex），或在 omp 的 live.endpoint 配置自建实时语音服务"; } } > p:nth-of-type(2) { font-size: 0; line-height: 0; max-width: none; &::before { content: "打开面板自动开启语音：无论是否开启，点击麦克风按钮或在空输入框按回车均可随时开关麦克风"; } } }
   }
   > section.pf-sec:nth-of-type(3) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "定时任务"; } }
-    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
+    > .pf-rows > .pf-row:not(.pf-key):last-of-type {
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "心跳检查间隔"; } }
-      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "内置心跳定时任务执行间隔（0 为关闭，否则 5–1440 分钟）"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "Carly 按此间隔检查 HEARTBEAT.md 清单，仅在有待办事项时提醒（0 为关闭）"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "心跳检查间隔：当清单为空时不会运行任何任务"; } } }
   }
 }
 
 .pf-nav:has(> .pf-groups > .pf-group:nth-of-type(1) > .pf-items > .nav-row:nth-of-type(9).on) + .pf-scroll > .pf-doc {
   > header.pf-head > h1.pf-title::before { content: "快捷键"; }
   .tn-pf-hint { font-size: 0; max-width: none; &::before { content: "将鼠标悬停在下方任意命令上：点击 + 录制快捷键，点击按键上的 × 移除绑定；连续按键可组成按键序列，单独轻按修饰键（如双击 Ctrl / ⌘）也可绑定。"; font-size: 12px; line-height: 16px; display: block; } }
-  > section.pf-sec:first-of-type:not(:has(.pf-seg:not(.tn-at))):not(:has(.pf-sw)) {
+  > section.pf-sec:has(.pf-row:first-of-type .pf-seg:not(.tn-at) > button:nth-of-type(5)):has(.pf-row:nth-of-type(2) .pf-sw) {
+    > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "修饰键"; } }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
+      > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "Option 作为 Alt"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "指定哪侧 Option 键向终端程序发送 Alt；其余按键输入键盘布局中的字符"; } }
+      .pf-seg:not(.tn-at) > button:nth-of-type(1) { font-size: 0; &::after { content: "自动"; } }
+      .pf-seg:not(.tn-at) > button:nth-of-type(2) { font-size: 0; &::after { content: "关闭"; } }
+      .pf-seg:not(.tn-at) > button:nth-of-type(3) { font-size: 0; &::after { content: "两侧"; } }
+      .pf-seg:not(.tn-at) > button:nth-of-type(4) { font-size: 0; &::after { content: "左侧"; } }
+      .pf-seg:not(.tn-at) > button:nth-of-type(5) { font-size: 0; &::after { content: "右侧"; } }
+    }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
+      > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "Ctrl 与 ⌘ 已互换"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "适用于系统级已互换 Ctrl 和 ⌘ 的 PC 键盘：Tern 会按 PC/Linux 习惯还原按键映射"; } }
+    }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "Option 作为 Alt：「自动」在美式键盘布局下两侧均启用，其他布局下默认不启用 · option_as_alt"; } } > p:nth-of-type(2) { font-size: 0; line-height: 0; max-width: none; &::before { content: "Ctrl 与 ⌘ 已互换：Ctrl+C 发送中断，Ctrl+Shift+C / V 复制粘贴 · swap_ctrl_cmd"; } } }
+  }
+  > section.pf-sec:has(.pf-row:nth-of-type(3) .pf-sw):not(:has(.pf-row.pf-key)) {
+    > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "安全键盘输入"; } }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
+      > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "在密码提示时启用"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "聚焦窗格等待输入密码时，阻止其他应用读取键盘输入 · auto_secure_input"; } }
+    }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
+      > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "始终启用"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "只要 Tern 窗口处于焦点，便阻止其他应用读取你的键盘输入"; } }
+    }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(3) {
+      > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "显示锁形图标"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "安全键盘输入开启时，在聚焦窗格角落显示小锁标识 · secure_input_indication"; } }
+    }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "始终启用：开启期间部分依赖全局键盘监听的工具将暂停生效 · secure_keyboard_entry"; } } }
+  }
+  > section.pf-sec:not(:has(.pf-seg)):not(:has(.pf-sw)):not(:has(.pf-row.pf-key)) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "全局热键"; } }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "全局唤出热键"; } }
-      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "在任意应用中按下可将 Tern 切到前台，或在前台时隐藏它"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "在任意应用中按下可将 Tern 切到前台，或在前台时隐藏它 · global_hotkey"; } }
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "快捷终端热键"; } }
-      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "在任意应用中按下可在鼠标所在屏幕呼出或隐藏快捷终端"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "在任意应用中按下可在鼠标所在屏幕呼出或隐藏快捷终端 · quick_hotkey"; } }
     }
   }
   > section.pf-sec:has(.pf-row:first-of-type .pf-seg:not(.tn-at) > button:nth-of-type(2):last-of-type) {
@@ -1478,10 +1547,11 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "失去焦点时自动隐藏"; } }
-      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "点击其他应用或窗口时自动隐藏快捷终端；关闭则需再次按热键隐藏"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "点击其他应用或窗口时自动隐藏快捷终端；关闭则需再次按热键隐藏 · quick_autohide"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "弹出样式：可通过「全局热键 › 快捷终端」或在系统快捷键中绑定 tern quick 来显示与隐藏 · quick_style"; } } }
   }
-  > section.pf-sec:has(.pf-row:nth-of-type(1) .pf-sw):has(.pf-row:nth-of-type(2) .pf-sw) {
+  > section.pf-sec:has(.pf-row:nth-of-type(1) .pf-sw):has(.pf-row:nth-of-type(2) .pf-sw):not(:has(.pf-row:nth-of-type(3))) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "输入法 (IME)"; } }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "在终端中使用输入法"; } }
@@ -1489,10 +1559,11 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
     }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(2) {
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "在编辑器中使用输入法"; } }
-      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "在文件块的代码、纯文本和 Markdown 编辑器中使用系统输入法"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "在文件块的代码、纯文本和 Markdown 编辑器中使用系统输入法 · editor_ime"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "在终端中使用输入法：关闭时按键直接输入键盘布局字符，移动端键盘逐键发送而非整词提交 · terminal_ime"; } } }
   }
-  > section.pf-sec:has(.pf-row:first-of-type .pf-seg:not(.tn-at) > button:nth-of-type(5)) {
+  > section.pf-sec:has(.pf-row:first-of-type .pf-seg:not(.tn-at) > button:nth-of-type(5)):not(:has(.pf-row:nth-of-type(2) .pf-sw)) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "键位预设"; } }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "快捷键预设方案"; } }
@@ -1693,8 +1764,9 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "AI 辅助"; } }
     > .pf-rows > .pf-row:not(.pf-key):nth-of-type(1) {
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "使用模型"; } }
-      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "Git AI 辅助功能使用的 omp 模型选择器"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "Git AI 辅助功能使用的 omp 模型或角色选择器"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "使用模型：留空优先使用 omp 的 commit 角色，未配置时回退到 smol 角色"; } } }
   }
   > section.pf-sec:nth-of-type(13) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "当前仓库"; } }
@@ -1721,6 +1793,25 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "热修分支前缀"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "Git-flow hotfix 分支前缀"; } }
     }
+    > .pf-rows > .pf-row:not(.pf-key):nth-of-type(6) {
+      > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "初始化"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "将 gitflow.* 写入 .git/config 并创建开发分支"; } }
+      .pf-ctl button.btn.sm:first-of-type { font-size: 0; &::after { content: "初始化 git-flow"; font-size: 12.5px; white-space: nowrap; } }
+    }
+  }
+  > section.pf-sec:nth-of-type(15) {
+    > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "大文件存储 (LFS)"; } }
+    > .pf-rows > .pf-row:not(.pf-key):last-of-type {
+      > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "LFS 对象"; } }
+      > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "下载、上传或清理当前仓库的 Git LFS 大文件对象"; } }
+      .pf-ctl button.btn.sm:nth-of-type(1) { font-size: 0; &::after { content: "检出"; font-size: 12.5px; white-space: nowrap; } }
+      .pf-ctl button.btn.sm:nth-of-type(2) { font-size: 0; &::after { content: "拉取"; font-size: 12.5px; white-space: nowrap; } }
+      .pf-ctl button.btn.sm:nth-of-type(3) { font-size: 0; &::after { content: "推送"; font-size: 12.5px; white-space: nowrap; } }
+      .pf-ctl button.btn.sm:nth-of-type(4) { font-size: 0; &::after { content: "清理"; font-size: 12.5px; white-space: nowrap; } }
+    }
+  }
+  > section.pf-sec:nth-of-type(16) {
+    > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "稀疏检出"; } }
   }
 }
 
@@ -1743,6 +1834,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "填入本地插件目录路径或 Git 仓库地址（如 github.com/owner/repo），自动安装到插件目录"; } }
       .pf-ctl button.btn.sm:first-of-type { font-size: 0; &::after { content: "安装"; font-size: 12.5px; white-space: nowrap; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "启用插件系统：关闭后将不加载任何插件"; } } }
   }
 }
 
@@ -1762,6 +1854,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "Socket 路径"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "当前会话守护进程的本地 Unix Socket / 管道路径"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "显示系统托盘图标：「停止会话守护进程」入口也位于系统托盘/菜单栏图标中"; } } }
   }
   > section.pf-sec:nth-of-type(2) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "当前窗口"; } }
@@ -1775,6 +1868,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       .pf-seg:not(.tn-at) > button:nth-of-type(1) { font-size: 0; &::after { content: "切换过去"; } }
       .pf-seg:not(.tn-at) > button:nth-of-type(2) { font-size: 0; &::after { content: "留在当前"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "点击其他会话标签页时：选「留在当前」时需双击才切换会话；会话切换器与收件箱点击始终直接切换"; } } }
   }
   > section.pf-sec:nth-of-type(3) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "启动时"; } }
@@ -1782,6 +1876,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "自动重连上次远程主机"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "启动 Tern 时自动重新连接上个窗口连接过的远程主机"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "自动重连上次远程主机：关闭后远程主机仍会保留在「设置 › 主机」列表中供按需连接；本机会话由守护进程托管，始终自动恢复"; } } }
   }
   > section.pf-sec:nth-of-type(4) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "关闭确认"; } }
@@ -1796,6 +1891,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "自动关闭空会话"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "当会话中最后一个标签页关闭或移走时自动关闭该空会话，并将窗口切回上一会话"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "关闭前弹出确认：「运行程序时」仅在有忙碌任务（执行中命令、回复中智能体、未保存编辑器）时询问，空闲 Shell 与智能体直接关闭；已锁定的会话在任何情况下都不会被关闭"; } } > p:nth-of-type(2) { font-size: 0; line-height: 0; max-width: none; &::before { content: "自动关闭空会话：已锁定的会话、含有停靠窗格的会话以及最后一个会话会保留"; } } }
   }
 }
 
@@ -1807,6 +1903,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "允许共享本机终端会话"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "允许通过 tern remote serve 或 web serve 向其他设备或浏览器提供本机终端会话"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "允许共享本机终端会话：关闭后 remote serve 与 web serve 均拒绝启动；本机主动连接其他远程主机不受影响"; } } }
   }
   > section.pf-sec:nth-of-type(2) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "已保存主机"; } }
@@ -1822,6 +1919,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "连接状态通知"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "当远程主机无法连接或中途断开时发送提示；关闭或在某台主机旁点击静音后，仅在状态栏显示"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "连接状态通知：关闭后（或对点击铃铛静音的主机）仅在状态栏显示离线状态；手动发起连接失败时仍会提示原因"; } } }
   }
   > section.pf-sec:nth-of-type(4) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "主机指纹密钥"; } }
@@ -1858,6 +1956,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "环境快照重建周期"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "超过该时长的自托管环境快照将在下次发送后自动重建"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "同步 AI 模型登录凭据：部分会轮换刷新令牌的模型服务商，在云端机器刷新令牌后可能会使本机登出"; } } }
   }
 }
 
@@ -1904,6 +2003,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "GPU 排队帧数"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "GPU 允许提前排队的显示帧缓冲数量（1–3）"; } }
     }
+    > .pf-fn { > p:first-of-type { font-size: 0; line-height: 0; max-width: none; &::before { content: "渲染后端：「自动」优先使用独立显卡，显卡无响应时自动停用；修改后重启生效"; } } > p:nth-of-type(2):not(:nth-last-of-type(4)) { font-size: 0; line-height: 0; max-width: none; &::before { content: "当前绘制设备：Linux 下建议安装对应显卡的 Mesa Vulkan 驱动；纯色实底材质可省去窗口模糊开销"; } } > p:nth-last-of-type(4) { font-size: 0; line-height: 0; max-width: none; &::before { content: "图形抗锯齿：文字字形始终保持各自独立的平滑渲染方式"; } } > p:nth-last-of-type(3) { font-size: 0; line-height: 0; max-width: none; &::before { content: "多重采样 (MSAA)：实际倍率会自动降级至当前 GPU 支持的最高级别"; } } > p:nth-last-of-type(2) { font-size: 0; line-height: 0; max-width: none; &::before { content: "帧率上限：在高刷新率显示器上适当调低更省电；实际帧率会向下取整为显示器刷新率的整数分之一（例如 165 Hz 下选 60 实际按 55 Hz 绘制）"; } } > p:last-of-type { font-size: 0; line-height: 0; max-width: none; &::before { content: "垂直同步 (VSync)：关闭后每帧绘制完成立即上屏，延迟略低但可能产生画面撕裂；不影响帧率上限"; } } }
   }
   > section.pf-sec:nth-of-type(2) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "配置文件"; } }
@@ -1917,6 +2017,7 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "配置目录"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "存放 settings.json 与插件的本地配置目录路径"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "settings.json 配置文件：点击「重载」可立即应用手动编辑保存的内容"; } } }
   }
   > section.pf-sec:nth-of-type(3) {
     > h2.pf-sec-t { font-size: 0; max-width: none; &::before { content: "诊断与资源目录"; } }
@@ -1946,5 +2047,6 @@ button.tb-files > span.lbl { font-size: 0; &::before { content: "文件"; font-s
       > .pf-lbl > .t { font-size: 0; max-width: none; &::before { content: "omp 目录"; } }
       > .pf-lbl > .h { font-size: 0; max-width: none; &::before { content: "读取 omp 配置与主题的文件夹路径"; } }
     }
+    > .pf-fn { > p:nth-of-type(1) { font-size: 0; line-height: 0; max-width: none; &::before { content: "发送崩溃报告：无论是否上传，崩溃报告都会保留在本地日志目录中"; } } > p:nth-of-type(2) { font-size: 0; line-height: 0; max-width: none; &::before { content: "主题目录：目录不存在时会自动创建"; } } > p:nth-of-type(3) { font-size: 0; line-height: 0; max-width: none; &::before { content: "语法高亮目录：目录不存在时会自动创建；新增或修改语法规则在重启后生效"; } } > p:nth-of-type(4) { font-size: 0; line-height: 0; max-width: none; &::before { content: "omp 目录：留空则使用 omp 自身的默认配置目录"; } } }
   }
 }
