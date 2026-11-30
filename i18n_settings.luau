@@ -1,4 +1,4 @@
--- Tern 0.9.33 全部 337 项设置的简体中文分类、名称、说明与枚举翻译字典
+-- Tern 0.9.33–0.9.39+ 全部设置的简体中文分类、名称、说明与枚举翻译字典
 
 local M = {}
 
@@ -43,7 +43,9 @@ M.common_enums = {
 	["Focused"] = "当前聚焦目录",
 	["Home"] = "用户主目录 (~)",
 	["Glass"] = "毛玻璃 (Glass)",
-	["Clear"] = "半透明 (Clear)",
+	["LiquidGlass"] = "液态玻璃 (Liquid Glass)",
+	["liquid_glass"] = "液态玻璃 (Liquid Glass)",
+	["Clear"] = "通透模糊 (Clear)",
 	["Solid"] = "纯色实底 (Solid)",
 	["Compact"] = "紧凑模式",
 	["Islands"] = "岛屿卡片模式",
@@ -51,6 +53,8 @@ M.common_enums = {
 	["Float"] = "浮动布局 (Float)",
 	["Tiles"] = "平铺布局 (Tiles)",
 	["Studio"] = "工作室布局 (Studio)",
+	["Dock"] = "停靠栏布局 (Dock)",
+	["dock"] = "停靠栏布局 (Dock)",
 	["Split"] = "分屏时显示",
 	["Tern"] = "Tern 内置浏览器",
 	["Browser"] = "系统默认浏览器",
@@ -101,9 +105,11 @@ M.items = {
 	-- 1. 常规与窗口 (general)
 	["start_folder"] = { cat = "general", title = "默认启动目录", desc = "无继承目录时新建窗口、会话和标签页的起始路径（~ 代表主目录，留空默认主目录）" },
 	["new_blocks"] = { cat = "general", title = "新建标签/分屏默认类型", desc = "按下新建标签或分屏快捷键时默认启动 Shell、Agent 或每次询问" },
-	["new_tabs"] = { cat = "general", title = "新建标签页起始目录", desc = "新建标签页时使用当前聚焦目录还是用户主目录" },
+	["new_splits"] = { cat = "general", title = "新分屏块放置位置", desc = "在当前焦点块旁新建分屏块时的默认停靠方向", enums = { Fit = "自动适配", fit = "自动适配", Right = "右侧", right = "右侧", Below = "下方", below = "下方" } },
+	["new_tabs"] = { cat = "general", title = "新建标签页起始目录", desc = "新建标签页时使用当前聚焦目录还是默认启动目录" },
 	["confirm_close"] = { cat = "general", title = "关闭确认策略", desc = "关闭标签页或窗口前何时弹出确认提示" },
 	["close_empty_sessions"] = { cat = "general", title = "自动关闭空会话", desc = "当会话中不再包含任何标签页或停靠块时自动关闭该会话并切回上一会话" },
+	["focus_edge"] = { cat = "general", title = "焦点移出标签边缘时", desc = "在靠近标签边缘的窗格继续向外移动焦点时的行为", enums = { Stay = "停留在原处", stay = "停留在原处", Tab = "切换标签页", tab = "切换标签页", next_tab = "切换标签页", Wrap = "页内循环", wrap = "页内循环" } },
 	["focus_crosses_tabs"] = { cat = "general", title = "焦点越过边缘时切换标签页", desc = "在靠近窗口边缘的窗格继续向外移动焦点时自动切换到上一/下一标签页" },
 	["focus_enters_files"] = { cat = "general", title = "向左移动焦点进入文件树", desc = "在最左侧窗格继续向左移动焦点时，若文件树已展开则直接聚焦文件树" },
 	["cross_session_click"] = { cat = "general", title = "跨会话点击标签行为", desc = "点击其他会话的标签页时是否自动切换到该会话" },
@@ -130,6 +136,9 @@ M.items = {
 	["theme_light"] = { cat = "appearance", title = "浅色模式主题", desc = "浅色外观下使用的配色主题（留空则跟随 omp 主题）" },
 	["theme_dark"] = { cat = "appearance", title = "深色模式主题", desc = "深色外观下使用的配色主题（留空则跟随 omp 主题）" },
 	["layout"] = { cat = "appearance", title = "窗口布局风格", desc = "主界面的窗口框架与窗格组织方式" },
+	["tab_slide"] = { cat = "appearance", title = "平铺下横向滑动切标签", desc = "在平铺布局中将标签页横向并排铺开，支持三指左右滑动顺滑切换" },
+	["bell_ripple"] = { cat = "appearance", title = "响铃波纹动效", desc = "终端触发响铃时从光标位置向四周扩散水波纹动画" },
+	["crt_power_off"] = { cat = "appearance", title = "复古显像管关机动画", desc = "关闭窗口当前会话时播放老式显像管收束关机效果" },
 	["density"] = { cat = "appearance", title = "窗格界面密度", desc = "紧凑直角模式或带圆角边距的岛屿卡片模式" },
 	["tabs"] = { cat = "appearance", title = "标签栏位置", desc = "标签页列表放置在顶部水平栏还是左侧垂直栏" },
 	["tabs_autohide"] = { cat = "appearance", title = "垂直标签栏自动隐藏", desc = "垂直标签栏收起为左边缘细条，鼠标移入时滑出展开" },
@@ -242,7 +251,9 @@ M.items = {
 	-- 6. AI 与 Carly (ai)
 	["native_surfaces"] = { cat = "ai", title = "启用原生程序界面 (TSP)", desc = "允许支持 Tern Surface Protocol 的程序（如 omp）渲染原生界面" },
 	["surface_chat"] = { cat = "ai", title = "AI 对话流阅读风格", desc = "原生界面中对话记录的排版样式（Reader / Spine / Console）" },
+	["chat_width"] = { cat = "ai", title = "对话内容列宽", desc = "阅读与时间线风格下的对话栏宽度（标准 / 宽栏 / 全宽）" },
 	["spine_width"] = { cat = "ai", title = "时间线列宽 (Spine)", desc = "Spine 对话阅读风格下的内容列宽（标准 / 宽栏 / 全宽）" },
+	["welcome_intro"] = { cat = "ai", title = "欢迎页开场动效", desc = "空白阅读对话开启时的字符爆发、冲击波与点阵动画效果", enums = { Random = "随机", random = "随机", Shockwave = "冲击波", shockwave = "冲击波", DotMatrix = "点阵波纹", dot_matrix = "点阵波纹", ["dot-matrix"] = "点阵波纹" } },
 	["program_settings"] = { cat = "ai", title = "omp 设置打开方式", desc = "在 omp 中执行 /settings 时以独立弹窗还是对话侧栏形式打开" },
 	["surface_diffs"] = { cat = "ai", title = "代码编辑 Diff 展示方式", desc = "对话中展示文件修改差异时采用行内还是双栏对比" },
 	["surface_headings"] = { cat = "ai", title = "Markdown 标题样式", desc = "原生界面的 Markdown 标题采用标注式还是分级大字号" },

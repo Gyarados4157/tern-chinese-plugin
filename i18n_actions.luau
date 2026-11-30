@@ -1,4 +1,4 @@
--- Tern 0.9.33 全部 241 项内置菜单命令的简体中文分组、译名与高频命令面板入口
+-- Tern 0.9.33–0.9.39+ 全部内置菜单命令的简体中文分组、译名与高频命令面板入口
 
 local M = {}
 
@@ -105,6 +105,9 @@ M.actions = {
 
 	-- 终端、剪贴板与滚动
 	["find"] = { group = "terminal", label = "在终端历史中查找…" },
+	["find_older"] = { group = "terminal", label = "查找更早的匹配项" },
+	["find_newer"] = { group = "terminal", label = "查找更新的匹配项" },
+	["edit_draft"] = { group = "terminal", label = "在编辑器中编辑当前输入草稿" },
 	["select_all"] = { group = "terminal", label = "全选当前内容" },
 	["copy"] = { group = "terminal", label = "复制选中内容" },
 	["paste"] = { group = "terminal", label = "粘贴剪贴板内容" },
@@ -143,6 +146,7 @@ M.actions = {
 	["layout:float"] = { group = "appearance", label = "布局：浮动模式 (Float)" },
 	["layout:tiles"] = { group = "appearance", label = "布局：平铺模式 (Tiles)" },
 	["layout:studio"] = { group = "appearance", label = "布局：工作室模式 (Studio)" },
+	["layout:dock"] = { group = "appearance", label = "布局：停靠栏模式 (Dock)" },
 	["interface_style"] = { group = "appearance", label = "更改界面风格预设…" },
 	["toggle_tab_orientation"] = { group = "appearance", label = "切换水平/垂直标签栏" },
 	["tabs:horizontal"] = { group = "appearance", label = "标签栏：水平顶部" },
@@ -251,6 +255,9 @@ M.actions = {
 	["reload_config"] = { group = "system", label = "重新加载 settings.json 设置" },
 	["reload_plugins"] = { group = "system", label = "重新加载全部插件" },
 	["show_commands"] = { group = "system", label = "显示命令面板全部命令" },
+	["palette"] = { group = "system", label = "打开命令面板" },
+	["report_performance"] = { group = "system", label = "反馈性能问题" },
+	["report_issue"] = { group = "system", label = "反馈问题或功能建议…" },
 	["inbox"] = { group = "system", label = "打开待处理通知收件箱" },
 	["clear_inbox"] = { group = "system", label = "清空通知收件箱" },
 	["open_logs"] = { group = "system", label = "打开日志与应用状态目录" },
