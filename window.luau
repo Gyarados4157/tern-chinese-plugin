@@ -537,7 +537,7 @@ local function build_view(cx)
 				size = "sm",
 				actions = { click = "open_menu" },
 			}),
-			ui.button("原生英文设置", {
+			ui.button("原生设置页面", {
 				size = "sm",
 				variant = "quiet",
 				actions = { click = "open_native_prefs" },
@@ -1051,22 +1051,87 @@ tern.command({
 
 tern.command({
 	id = "open_native_settings",
-	title = "打开原生英文设置",
+	title = "打开原生设置页面",
 	group = "中文界面",
 	run = function(cx)
 		cx:command("preferences")
 	end,
 })
 
--- 在原生命令面板全量注册全部 223 项内置命令的中文直达入口
+-- 检测 Tern 0.9.40+ 原生多语言环境（存在 tern.i18n）
+local has_native_i18n = tern.i18n ~= nil and type(tern.i18n.locale) == "function"
+local function is_native_zh_locale()
+	if not has_native_i18n then
+		return false
+	end
+	local ok, loc = pcall(tern.i18n.locale)
+	return ok and type(loc) == "string" and string.sub(loc, 1, 2) == "zh"
+end
+
+if has_native_i18n then
+	tern.command({
+		id = "switch_native_zh",
+		title = "切换 Tern 原生简体中文 (0.9.40+)",
+		group = "中文界面",
+		run = function(cx)
+			local ok, err = pcall(function()
+				cx.settings:set("language", "zh-Hans")
+			end)
+			if ok then
+				cx:toast("info", "已切换为 Tern 原生简体中文", "漏译补全样式已同步生效")
+			else
+				cx:toast("error", "切换原生简体中文失败", tostring(err))
+			end
+		end,
+	})
+
+	-- 若在英文系统上安装本插件且未手动设置过 language，仅首次自动切到原生 zh-Hans，绝不覆盖用户后续手动切换
+	if not tern.kv.get("auto_native_zh_0940") then
+		tern.timer(300, function(cx)
+			if not cx then
+				return
+			end
+			tern.kv.set("auto_native_zh_0940", true)
+			if is_native_zh_locale() then
+				return
+			end
+			local ok, cur = pcall(function()
+				return cx.settings:get("language")
+			end)
+			if ok and (is_null(cur) or cur == "" or cur == "system" or cur == "System") then
+				local set_ok = pcall(function()
+					cx.settings:set("language", "zh-Hans")
+				end)
+				if set_ok then
+					cx:toast("info", "已启用 Tern 原生简体中文", "已同时加载 0.9.40+ 漏译补全包")
+				end
+			end
+		end)
+	end
+end
+
+-- 命令面板中文入口注册：
+-- - Tern <= 0.9.39 或非中文语言环境：全量注册全部内置命令的中文直达入口
+-- - Tern >= 0.9.40 且已处于原生中文：仅补全原生命令面板尚未汉化的少量新命令，避免重复刷屏
+local native_missing_actions = {
+	find_pane = true,
+	new_workplane = true,
+	browser_back = true,
+	browser_forward = true,
+	screen_fullscreen = true,
+	grab_screen_pointer = true,
+	focus_glance = true,
+}
+
 local group_labels = {}
 for _, g in ipairs(i18n_actions.groups) do
 	group_labels[g.id] = g.label
 end
 
+local skip_native_dups = is_native_zh_locale()
 local action_ids = {}
 for aid in pairs(i18n_actions.actions) do
-	if aid ~= "preferences" then
+	if aid ~= "preferences" and (not skip_native_dups or native_missing_actions[aid]) then
 		table.insert(action_ids, aid)
 	end
 end

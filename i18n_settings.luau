@@ -1,4 +1,4 @@
--- Tern 0.9.33–0.9.39+ 全部设置的简体中文分类、名称、说明与枚举翻译字典
+-- Tern 0.9.33–0.9.40+ 全部设置的简体中文分类、名称、说明与枚举翻译字典
 
 local M = {}
 
@@ -103,6 +103,7 @@ M.common_enums = {
 
 M.items = {
 	-- 1. 常规与窗口 (general)
+	["language"] = { cat = "general", title = "界面语言", desc = "Tern 原生界面使用的显示语言（跟随系统或手动选择简体中文等语言，无需重启）", enums = { System = "跟随系统", system = "跟随系统", ["zh-Hans"] = "简体中文", ["zh-Hant"] = "繁體中文", en = "English" } },
 	["start_folder"] = { cat = "general", title = "默认启动目录", desc = "无继承目录时新建窗口、会话和标签页的起始路径（~ 代表主目录，留空默认主目录）" },
 	["new_blocks"] = { cat = "general", title = "新建标签/分屏默认类型", desc = "按下新建标签或分屏快捷键时默认启动 Shell、Agent 或每次询问" },
 	["new_splits"] = { cat = "general", title = "新分屏块放置位置", desc = "在当前焦点块旁新建分屏块时的默认停靠方向", enums = { Fit = "自动适配", fit = "自动适配", Right = "右侧", right = "右侧", Below = "下方", below = "下方" } },
@@ -176,6 +177,7 @@ M.items = {
 	["msaa"] = { cat = "appearance", title = "多重采样抗锯齿 (MSAA)", desc = "GPU 图形多重采样抗锯齿等级" },
 	["snap_text"] = { cat = "appearance", title = "文字像素对齐", desc = "将所有字形对齐到整数设备像素，关闭则保留亚像素精度" },
 	["renderer"] = { cat = "appearance", title = "图形渲染后端", desc = "下次启动时使用的绘制后端（自动 / GPU / 集显 / CPU）" },
+	["opengl"] = { cat = "appearance", title = "强制使用 OpenGL 后端", desc = "优先使用 OpenGL 图形渲染后端（仅部分旧环境排障需要）" },
 	["frames_queued"] = { cat = "appearance", title = "GPU 最大排队帧数", desc = "GPU 提前排队的帧缓冲数量（1–3）" },
 	["frame_rate"] = { cat = "appearance", title = "渲染帧率上限", desc = "限制每秒最高绘制帧数（跟随显示器 / 120 / 60 / 30），低帧率可在高刷屏上更省电" },
 	["sync_to_display"] = { cat = "appearance", title = "垂直同步 (VSync)", desc = "同步显示器刷新率输出帧，关闭可降低延迟但可能撕裂" },
@@ -257,6 +259,7 @@ M.items = {
 	["program_settings"] = { cat = "ai", title = "omp 设置打开方式", desc = "在 omp 中执行 /settings 时以独立弹窗还是对话侧栏形式打开" },
 	["surface_diffs"] = { cat = "ai", title = "代码编辑 Diff 展示方式", desc = "对话中展示文件修改差异时采用行内还是双栏对比" },
 	["surface_headings"] = { cat = "ai", title = "Markdown 标题样式", desc = "原生界面的 Markdown 标题采用标注式还是分级大字号" },
+	["surface_md_colors"] = { cat = "ai", title = "Markdown 自定义配色", desc = "原生界面 Markdown 语法元素的自定义颜色映射" },
 	["surface_fold"] = { cat = "ai", title = "自动折叠连续工具调用", desc = "将连续的工具调用和思考过程折叠到同一条「Worked」摘要下" },
 	["surface_wrap"] = { cat = "ai", title = "对话代码块自动折行", desc = "在原生对话界面的代码块与行内代码中自动折行长行；关闭则横向滚动" },
 	["surface_tab_width"] = { cat = "ai", title = "原生代码块 Tab 宽度", desc = "原生界面代码与 Diff 中的 Tab 缩进空格数（1–16）" },
@@ -292,6 +295,7 @@ M.items = {
 	["files.wrap_code"] = { cat = "files", title = "代码视图自动折行", desc = "代码文件中长行自动折行显示" },
 	["files.wrap_prose"] = { cat = "files", title = "文档/Markdown 自动折行", desc = "Markdown 与纯文本文件中长行自动折行" },
 	["files.attachments"] = { cat = "files", title = "Markdown 粘贴图片保存目录", desc = "向 Markdown 粘贴图片时的相对保存路径（留空保存在同目录）" },
+	["files.external_editor"] = { cat = "files", title = "外部编辑器命令", desc = "点击「在编辑器中打开」时启动的外部程序及参数（如 code --wait），Git 块同样使用此设置" },
 	["file_tree.open"] = { cat = "files", title = "显示文件树侧栏", desc = "当前是否展开左侧文件树面板" },
 	["file_tree.width"] = { cat = "files", title = "文件树侧栏宽度 (px)", desc = "左侧文件树面板宽度（180–560）" },
 	["file_tree.compact"] = { cat = "files", title = "折叠单一子目录链", desc = "将只含单个子目录的路径链合并显示为一行" },

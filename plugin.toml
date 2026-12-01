@@ -1,7 +1,7 @@
 schema = 1
 id = "zh-cn"
 name = "中文设置与菜单 (zh-CN)"
-version = "0.4.4"
-description = "Tern 0.9.39+ 全量简体中文汉化：原生设置弹窗 14 页（含分节补充脚注与跨平台专属项）、命令面板（248 项中文直达命令 + 页签/底栏）、标签栏，以及 344 项交互式中文设置中心"
+version = "0.5.0"
+description = "Tern 0.9.33–0.9.40+ 三代版本精确兼容简体中文插件：0.9.33–0.9.39 全量汉化 + 0.9.40+ 原生中文精准漏译补全（Files & Editor、快捷键与各页缺失项），附带中文设置中心"
 window = "window.luau"
 styles = ["style.css"]

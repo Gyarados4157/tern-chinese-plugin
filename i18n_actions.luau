@@ -1,4 +1,4 @@
--- Tern 0.9.33–0.9.39+ 全部内置菜单命令的简体中文分组、译名与高频命令面板入口
+-- Tern 0.9.33–0.9.40+ 全部内置菜单命令的简体中文分组、译名与高频命令面板入口
 
 local M = {}
 
@@ -34,6 +34,8 @@ M.actions = {
 	["peek"] = { group = "tabs", label = "概览所有标签页 (Peek)" },
 	["mission_control"] = { group = "tabs", label = "任务调度中心 (Mission Control)" },
 	["switch_session"] = { group = "tabs", label = "切换会话…" },
+	["find_pane"] = { group = "tabs", label = "在所有会话中查找窗格…" },
+	["new_workplane"] = { group = "blocks", label = "新建工作面 (Workplane)" },
 	["new_session"] = { group = "tabs", label = "新建会话" },
 	["rename_session"] = { group = "tabs", label = "重命名当前会话…" },
 	["copy_session_link"] = { group = "tabs", label = "复制当前会话链接" },
@@ -74,6 +76,7 @@ M.actions = {
 	["pip_corner:top_right"] = { group = "panes", label = "画中画移至右上角" },
 	["pip_corner:bottom_left"] = { group = "panes", label = "画中画移至左下角" },
 	["pip_corner:bottom_right"] = { group = "panes", label = "画中画移至右下角" },
+	["focus_glance"] = { group = "panes", label = "聚焦概览窗口 (Glance)" },
 
 	-- 新建功能块
 	["new_shell_block"] = { group = "blocks", label = "新建 Shell 终端块" },
@@ -100,7 +103,11 @@ M.actions = {
 	["profile_process"] = { group = "blocks", label = "性能采样分析当前进程" },
 	["new_screen_block"] = { group = "blocks", label = "新建屏幕共享块" },
 	["release_screen"] = { group = "blocks", label = "停止控制远程屏幕" },
+	["screen_fullscreen"] = { group = "blocks", label = "屏幕共享：切换全屏" },
+	["grab_screen_pointer"] = { group = "blocks", label = "屏幕共享：接管远程指针与键盘" },
 	["focus_address"] = { group = "blocks", label = "浏览器：聚焦地址栏" },
+	["browser_back"] = { group = "blocks", label = "浏览器：后退" },
+	["browser_forward"] = { group = "blocks", label = "浏览器：前进" },
 	["inspect_page"] = { group = "blocks", label = "浏览器：检查页面元素 (DevTools)" },
 
 	-- 终端、剪贴板与滚动
@@ -131,6 +138,7 @@ M.actions = {
 	["secure_keyboard_entry"] = { group = "terminal", label = "切换安全键盘输入" },
 
 	-- 外观、主题与布局
+	["language"] = { group = "appearance", label = "更改界面语言…" },
 	["theme"] = { group = "appearance", label = "切换配色主题…" },
 	["appearance:system"] = { group = "appearance", label = "外观模式：跟随系统" },
 	["appearance:light"] = { group = "appearance", label = "外观模式：浅色" },

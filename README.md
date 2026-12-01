@@ -1,8 +1,12 @@
 # Tern Chinese Plugin (`zh-cn`)
 
-[Tern](https://stencil.so/tern) 简体中文汉化插件（`v0.4.4`，完整适配 **Tern 0.9.39+**）— **全面汉化原生设置弹窗（分类、标题、说明文案、分节补充脚注、分段选项、操作按钮与提示文案）、命令面板与标签栏**，并向命令面板注入全部 **248 项内置动作中文直达命令**，附带覆盖 **344 项设置的交互式中文设置中心**与**中文快捷键管理**。
+> [!NOTE]
+> Tern 官方已自 **0.9.40** 起原生内置简体中文，但目前仍存在部分漏译、中英混排（如 `Files & Editor` 新页、百余项快捷键、部分说明与脚注），旧版汉化方式也容易在新旧版本间产生错位。
+> 本插件会按 Tern 版本自动切换：**0.9.40+ 下只补全官方漏译与混排项，不覆盖原生已有中文；0.9.33–0.9.39 下保持完整全量汉化**。
 
-A Simplified Chinese (`zh-CN`) localization plugin for [Tern](https://stencil.so/tern) (`v0.4.4`, aligned with **Tern 0.9.39+**) that translates the native Settings dialog (sidebar, all 14 pages, descriptions, section footnotes, hints, segmented options, and action buttons), Command Palette scope tabs & footer, and tab-bar buttons via CSS, alongside an interactive Chinese Settings Center, Keybind Manager, and Chinese Command Menu.
+[Tern](https://stencil.so/tern) 简体中文汉化与补全插件（`v0.5.0`，精确兼容 **Tern 0.9.33–0.9.37 / 0.9.38–0.9.39 / 0.9.40+**）。通过纯 CSS 结构特征自动区分版本，并附带交互式中文设置中心与快捷键管理。
+
+A Simplified Chinese (`zh-CN`) localization & gap-completion plugin for [Tern](https://stencil.so/tern) (`v0.5.0`). Tern added native `zh-Hans` starting in **0.9.40**, though untranslated pages/strings and mixed-language hints remain. This plugin automatically adapts by version: acting as a surgical gap-filler on **0.9.40+** without overriding native Chinese, while preserving full 14-page localization for **0.9.33–0.9.39**.
 
 ![Tern 原生设置界面汉化效果](docs/preview.png)
 
@@ -10,11 +14,14 @@ A Simplified Chinese (`zh-CN`) localization plugin for [Tern](https://stencil.so
 
 ## 核心特性 / Features
 
-1. **原生设置弹窗全量汉化（v0.4.4 适配 Tern 0.9.39+，含分节脚注与三端跨平台对齐）**
-   - **分节补充脚注与跨平台专属项补齐（v0.4.4）**：保留并逐条汉化全部 14 个设置页的分节补充脚注（`.pf-fn > p`），针对 Windows / Linux / macOS 不同平台下脚注条数差异做首尾锚点防错位；补齐 Git 仓库条件分组（`Git-flow 初始化`、`大文件存储 LFS`、`稀疏检出`）以及 macOS 专属项（`快捷键 › 修饰键 / 安全键盘输入`、`常规 › macOS 权限`、`外观 › 字体加粗平滑`）。
-   - **修复 0.9.39 竖排换行与抗升级防空白（v0.4.3）**：针对 Tern 0.9.39 新增 `.pf-lbl > .h { max-width: 60ch }` 与 `font-size: 0` 叠加导致 `60ch = 0px` 单字竖排问题，重置宿主 `max-width: none` 并在伪元素上恢复宽度上限；同时将 `font-size: 0` 精准收敛到已映射选择器上，未来新版新增或动态生成的设置项自动保留原生英文显示，彻底告别升级后“空白行”。
-   - **同步对齐 0.9.39 新布局与新特性**：适配「常规」页合并后的 `标签与分屏`（含 `新分屏块放置位置`、`焦点移出标签边缘时` 三态选项）与「外观」页重组后的 `配色主题`、`字体与文本`（含 `响铃波纹动效`、`复古显像管关机动画`）、`界面风格`（含 `停靠栏 Dock` 布局、`平铺下横向滑动切标签`、`液态玻璃` 材质）及 `程序原生界面`（含 `对话内容列宽`、`欢迎页开场动效`）。
-   - **渲染性能优化**：合并公共伪元素排版规则、收敛 `:has()` 与直接子代选择器作用域，并在 `.pf-row` 中跳过快捷键列表（`.pf-key`），大幅降低设置页切换与滚动样式重算开销。
+1. **三代版本自动隔离，精确兼容不错位（v0.5.0）**
+   - **Tern `0.9.40+`（15 页设置 / 原生中文精准补全层）**：自动识别新增的 `Files & Editor` 第 4 项导航与 9 页签命令面板，**完全跳过旧版覆盖规则**，只精准补译官方 `zh-Hans` 词库遗漏与中英混排部分：
+     - 完整补全 `Files & Editor`（`文件与编辑器`）侧栏、标题、`文件面板` / `阅读与显示`（Markdown 打开方式、行号、代码/文本自动折行）及外部编辑器说明与脚注；
+     - 补全 `常规`（打开链接说明、自动更新说明与脚注、omp / ovnfs / ABKit 说明）、`外观`（布局/标签栏说明、小组件栏样式 4 按钮、Markdown 标题自动按钮）、`终端`（原生输入框说明与脚注、`安全` 权限按钮）、`数据库`（只读快捷键说明、`添加…` 按钮）、`会话 / 主机 / 高级` 遗漏副标题与中英混排脚注；
+     - 补全 `键盘` 页漏译的 **100+ 条快捷键名称**（`编辑器` 58 项、`Git` 28 项、`数据库` 最近项 18 项及新增的跨会话查找窗格 / 浏览器前进后退 / 屏幕共享全屏等）；
+     - `window.luau` 自动检测 `tern.i18n`：在 `0.9.40+` 原生中文下只补全官方缺失的新命令，不再重复刷屏；英文系统首次安装可一键或自动开启原生简体中文。
+   - **Tern `0.9.38–0.9.39`（14 页全量汉化 + 48 组分节脚注）**：完整适配重组后的常规/外观页、`max-width: 60ch/66ch` 防竖排与抗升级防空白架构，以及三端跨平台锚点。
+   - **Tern `0.9.33–0.9.37`（14 页旧布局精确兼容）**：通过结构特征区分旧版独立 `Shell` 节与位于 S2 首行的 `外观模式`，老版本同样零错位。
    - 汉化左侧导航栏全部 14 个分类（常规、智能体、外观、终端、命令镜头、数据库、笔记本、Carly 助手、快捷键、Git、插件、会话、主机、高级）。
    - 汉化右侧 14 个设置页的**标题、说明文案、提示信息、分段选项按钮与操作按钮**，同时保留动态信息（如当前版本号、当前绘制设备、当前会话统计、已安装插件名称与远程主机名称）；连接远程主机时汉化 `客户端 / 远程主机`（`At client / At host`）作用域切换按钮。
    - **跨平台防错位**：针对 Windows / macOS / Linux 不同平台下的设置项差异（如 Windows 无 `Browser` 与 `Three-finger swipes`、无/有 `Global hotkeys`、`Desktop integration`、`Middle-click paste`、`Thicken text`、`System title bar` / `System traffic lights`）采用结构特征与前后兄弟锚点定位，搜索设置时自动退出分类作用域。
