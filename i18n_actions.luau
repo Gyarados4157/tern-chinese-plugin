@@ -1,4 +1,4 @@
--- Tern 0.9.33 全部 241 项内置菜单命令的简体中文分组、译名与高频命令面板入口
+-- Tern 0.9.33–0.9.40+ 全部内置菜单命令的简体中文分组、译名与高频命令面板入口
 
 local M = {}
 
@@ -34,6 +34,8 @@ M.actions = {
 	["peek"] = { group = "tabs", label = "概览所有标签页 (Peek)" },
 	["mission_control"] = { group = "tabs", label = "任务调度中心 (Mission Control)" },
 	["switch_session"] = { group = "tabs", label = "切换会话…" },
+	["find_pane"] = { group = "tabs", label = "在所有会话中查找窗格…" },
+	["new_workplane"] = { group = "blocks", label = "新建工作面 (Workplane)" },
 	["new_session"] = { group = "tabs", label = "新建会话" },
 	["rename_session"] = { group = "tabs", label = "重命名当前会话…" },
 	["copy_session_link"] = { group = "tabs", label = "复制当前会话链接" },
@@ -74,6 +76,7 @@ M.actions = {
 	["pip_corner:top_right"] = { group = "panes", label = "画中画移至右上角" },
 	["pip_corner:bottom_left"] = { group = "panes", label = "画中画移至左下角" },
 	["pip_corner:bottom_right"] = { group = "panes", label = "画中画移至右下角" },
+	["focus_glance"] = { group = "panes", label = "聚焦概览窗口 (Glance)" },
 
 	-- 新建功能块
 	["new_shell_block"] = { group = "blocks", label = "新建 Shell 终端块" },
@@ -100,11 +103,18 @@ M.actions = {
 	["profile_process"] = { group = "blocks", label = "性能采样分析当前进程" },
 	["new_screen_block"] = { group = "blocks", label = "新建屏幕共享块" },
 	["release_screen"] = { group = "blocks", label = "停止控制远程屏幕" },
+	["screen_fullscreen"] = { group = "blocks", label = "屏幕共享：切换全屏" },
+	["grab_screen_pointer"] = { group = "blocks", label = "屏幕共享：接管远程指针与键盘" },
 	["focus_address"] = { group = "blocks", label = "浏览器：聚焦地址栏" },
+	["browser_back"] = { group = "blocks", label = "浏览器：后退" },
+	["browser_forward"] = { group = "blocks", label = "浏览器：前进" },
 	["inspect_page"] = { group = "blocks", label = "浏览器：检查页面元素 (DevTools)" },
 
 	-- 终端、剪贴板与滚动
 	["find"] = { group = "terminal", label = "在终端历史中查找…" },
+	["find_older"] = { group = "terminal", label = "查找更早的匹配项" },
+	["find_newer"] = { group = "terminal", label = "查找更新的匹配项" },
+	["edit_draft"] = { group = "terminal", label = "在编辑器中编辑当前输入草稿" },
 	["select_all"] = { group = "terminal", label = "全选当前内容" },
 	["copy"] = { group = "terminal", label = "复制选中内容" },
 	["paste"] = { group = "terminal", label = "粘贴剪贴板内容" },
@@ -128,6 +138,7 @@ M.actions = {
 	["secure_keyboard_entry"] = { group = "terminal", label = "切换安全键盘输入" },
 
 	-- 外观、主题与布局
+	["language"] = { group = "appearance", label = "更改界面语言…" },
 	["theme"] = { group = "appearance", label = "切换配色主题…" },
 	["appearance:system"] = { group = "appearance", label = "外观模式：跟随系统" },
 	["appearance:light"] = { group = "appearance", label = "外观模式：浅色" },
@@ -143,6 +154,7 @@ M.actions = {
 	["layout:float"] = { group = "appearance", label = "布局：浮动模式 (Float)" },
 	["layout:tiles"] = { group = "appearance", label = "布局：平铺模式 (Tiles)" },
 	["layout:studio"] = { group = "appearance", label = "布局：工作室模式 (Studio)" },
+	["layout:dock"] = { group = "appearance", label = "布局：停靠栏模式 (Dock)" },
 	["interface_style"] = { group = "appearance", label = "更改界面风格预设…" },
 	["toggle_tab_orientation"] = { group = "appearance", label = "切换水平/垂直标签栏" },
 	["tabs:horizontal"] = { group = "appearance", label = "标签栏：水平顶部" },
@@ -251,6 +263,9 @@ M.actions = {
 	["reload_config"] = { group = "system", label = "重新加载 settings.json 设置" },
 	["reload_plugins"] = { group = "system", label = "重新加载全部插件" },
 	["show_commands"] = { group = "system", label = "显示命令面板全部命令" },
+	["palette"] = { group = "system", label = "打开命令面板" },
+	["report_performance"] = { group = "system", label = "反馈性能问题" },
+	["report_issue"] = { group = "system", label = "反馈问题或功能建议…" },
 	["inbox"] = { group = "system", label = "打开待处理通知收件箱" },
 	["clear_inbox"] = { group = "system", label = "清空通知收件箱" },
 	["open_logs"] = { group = "system", label = "打开日志与应用状态目录" },

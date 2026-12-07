@@ -1,4 +1,4 @@
--- Tern 0.9.33 全部 337 项设置的简体中文分类、名称、说明与枚举翻译字典
+-- Tern 0.9.33–0.9.40+ 全部设置的简体中文分类、名称、说明与枚举翻译字典
 
 local M = {}
 
@@ -43,7 +43,9 @@ M.common_enums = {
 	["Focused"] = "当前聚焦目录",
 	["Home"] = "用户主目录 (~)",
 	["Glass"] = "毛玻璃 (Glass)",
-	["Clear"] = "半透明 (Clear)",
+	["LiquidGlass"] = "液态玻璃 (Liquid Glass)",
+	["liquid_glass"] = "液态玻璃 (Liquid Glass)",
+	["Clear"] = "通透模糊 (Clear)",
 	["Solid"] = "纯色实底 (Solid)",
 	["Compact"] = "紧凑模式",
 	["Islands"] = "岛屿卡片模式",
@@ -51,6 +53,8 @@ M.common_enums = {
 	["Float"] = "浮动布局 (Float)",
 	["Tiles"] = "平铺布局 (Tiles)",
 	["Studio"] = "工作室布局 (Studio)",
+	["Dock"] = "停靠栏布局 (Dock)",
+	["dock"] = "停靠栏布局 (Dock)",
 	["Split"] = "分屏时显示",
 	["Tern"] = "Tern 内置浏览器",
 	["Browser"] = "系统默认浏览器",
@@ -99,11 +103,14 @@ M.common_enums = {
 
 M.items = {
 	-- 1. 常规与窗口 (general)
+	["language"] = { cat = "general", title = "界面语言", desc = "Tern 原生界面使用的显示语言（跟随系统或手动选择简体中文等语言，无需重启）", enums = { System = "跟随系统", system = "跟随系统", ["zh-Hans"] = "简体中文", ["zh-Hant"] = "繁體中文", en = "English" } },
 	["start_folder"] = { cat = "general", title = "默认启动目录", desc = "无继承目录时新建窗口、会话和标签页的起始路径（~ 代表主目录，留空默认主目录）" },
 	["new_blocks"] = { cat = "general", title = "新建标签/分屏默认类型", desc = "按下新建标签或分屏快捷键时默认启动 Shell、Agent 或每次询问" },
-	["new_tabs"] = { cat = "general", title = "新建标签页起始目录", desc = "新建标签页时使用当前聚焦目录还是用户主目录" },
+	["new_splits"] = { cat = "general", title = "新分屏块放置位置", desc = "在当前焦点块旁新建分屏块时的默认停靠方向", enums = { Fit = "自动适配", fit = "自动适配", Right = "右侧", right = "右侧", Below = "下方", below = "下方" } },
+	["new_tabs"] = { cat = "general", title = "新建标签页起始目录", desc = "新建标签页时使用当前聚焦目录还是默认启动目录" },
 	["confirm_close"] = { cat = "general", title = "关闭确认策略", desc = "关闭标签页或窗口前何时弹出确认提示" },
 	["close_empty_sessions"] = { cat = "general", title = "自动关闭空会话", desc = "当会话中不再包含任何标签页或停靠块时自动关闭该会话并切回上一会话" },
+	["focus_edge"] = { cat = "general", title = "焦点移出标签边缘时", desc = "在靠近标签边缘的窗格继续向外移动焦点时的行为", enums = { Stay = "停留在原处", stay = "停留在原处", Tab = "切换标签页", tab = "切换标签页", next_tab = "切换标签页", Wrap = "页内循环", wrap = "页内循环" } },
 	["focus_crosses_tabs"] = { cat = "general", title = "焦点越过边缘时切换标签页", desc = "在靠近窗口边缘的窗格继续向外移动焦点时自动切换到上一/下一标签页" },
 	["focus_enters_files"] = { cat = "general", title = "向左移动焦点进入文件树", desc = "在最左侧窗格继续向左移动焦点时，若文件树已展开则直接聚焦文件树" },
 	["cross_session_click"] = { cat = "general", title = "跨会话点击标签行为", desc = "点击其他会话的标签页时是否自动切换到该会话" },
@@ -130,6 +137,9 @@ M.items = {
 	["theme_light"] = { cat = "appearance", title = "浅色模式主题", desc = "浅色外观下使用的配色主题（留空则跟随 omp 主题）" },
 	["theme_dark"] = { cat = "appearance", title = "深色模式主题", desc = "深色外观下使用的配色主题（留空则跟随 omp 主题）" },
 	["layout"] = { cat = "appearance", title = "窗口布局风格", desc = "主界面的窗口框架与窗格组织方式" },
+	["tab_slide"] = { cat = "appearance", title = "平铺下横向滑动切标签", desc = "在平铺布局中将标签页横向并排铺开，支持三指左右滑动顺滑切换" },
+	["bell_ripple"] = { cat = "appearance", title = "响铃波纹动效", desc = "终端触发响铃时从光标位置向四周扩散水波纹动画" },
+	["crt_power_off"] = { cat = "appearance", title = "复古显像管关机动画", desc = "关闭窗口当前会话时播放老式显像管收束关机效果" },
 	["density"] = { cat = "appearance", title = "窗格界面密度", desc = "紧凑直角模式或带圆角边距的岛屿卡片模式" },
 	["tabs"] = { cat = "appearance", title = "标签栏位置", desc = "标签页列表放置在顶部水平栏还是左侧垂直栏" },
 	["tabs_autohide"] = { cat = "appearance", title = "垂直标签栏自动隐藏", desc = "垂直标签栏收起为左边缘细条，鼠标移入时滑出展开" },
@@ -167,6 +177,7 @@ M.items = {
 	["msaa"] = { cat = "appearance", title = "多重采样抗锯齿 (MSAA)", desc = "GPU 图形多重采样抗锯齿等级" },
 	["snap_text"] = { cat = "appearance", title = "文字像素对齐", desc = "将所有字形对齐到整数设备像素，关闭则保留亚像素精度" },
 	["renderer"] = { cat = "appearance", title = "图形渲染后端", desc = "下次启动时使用的绘制后端（自动 / GPU / 集显 / CPU）" },
+	["opengl"] = { cat = "appearance", title = "强制使用 OpenGL 后端", desc = "优先使用 OpenGL 图形渲染后端（仅部分旧环境排障需要）" },
 	["frames_queued"] = { cat = "appearance", title = "GPU 最大排队帧数", desc = "GPU 提前排队的帧缓冲数量（1–3）" },
 	["frame_rate"] = { cat = "appearance", title = "渲染帧率上限", desc = "限制每秒最高绘制帧数（跟随显示器 / 120 / 60 / 30），低帧率可在高刷屏上更省电" },
 	["sync_to_display"] = { cat = "appearance", title = "垂直同步 (VSync)", desc = "同步显示器刷新率输出帧，关闭可降低延迟但可能撕裂" },
@@ -242,10 +253,13 @@ M.items = {
 	-- 6. AI 与 Carly (ai)
 	["native_surfaces"] = { cat = "ai", title = "启用原生程序界面 (TSP)", desc = "允许支持 Tern Surface Protocol 的程序（如 omp）渲染原生界面" },
 	["surface_chat"] = { cat = "ai", title = "AI 对话流阅读风格", desc = "原生界面中对话记录的排版样式（Reader / Spine / Console）" },
+	["chat_width"] = { cat = "ai", title = "对话内容列宽", desc = "阅读与时间线风格下的对话栏宽度（标准 / 宽栏 / 全宽）" },
 	["spine_width"] = { cat = "ai", title = "时间线列宽 (Spine)", desc = "Spine 对话阅读风格下的内容列宽（标准 / 宽栏 / 全宽）" },
+	["welcome_intro"] = { cat = "ai", title = "欢迎页开场动效", desc = "空白阅读对话开启时的字符爆发、冲击波与点阵动画效果", enums = { Random = "随机", random = "随机", Shockwave = "冲击波", shockwave = "冲击波", DotMatrix = "点阵波纹", dot_matrix = "点阵波纹", ["dot-matrix"] = "点阵波纹" } },
 	["program_settings"] = { cat = "ai", title = "omp 设置打开方式", desc = "在 omp 中执行 /settings 时以独立弹窗还是对话侧栏形式打开" },
 	["surface_diffs"] = { cat = "ai", title = "代码编辑 Diff 展示方式", desc = "对话中展示文件修改差异时采用行内还是双栏对比" },
 	["surface_headings"] = { cat = "ai", title = "Markdown 标题样式", desc = "原生界面的 Markdown 标题采用标注式还是分级大字号" },
+	["surface_md_colors"] = { cat = "ai", title = "Markdown 自定义配色", desc = "原生界面 Markdown 语法元素的自定义颜色映射" },
 	["surface_fold"] = { cat = "ai", title = "自动折叠连续工具调用", desc = "将连续的工具调用和思考过程折叠到同一条「Worked」摘要下" },
 	["surface_wrap"] = { cat = "ai", title = "对话代码块自动折行", desc = "在原生对话界面的代码块与行内代码中自动折行长行；关闭则横向滚动" },
 	["surface_tab_width"] = { cat = "ai", title = "原生代码块 Tab 宽度", desc = "原生界面代码与 Diff 中的 Tab 缩进空格数（1–16）" },
@@ -281,6 +295,7 @@ M.items = {
 	["files.wrap_code"] = { cat = "files", title = "代码视图自动折行", desc = "代码文件中长行自动折行显示" },
 	["files.wrap_prose"] = { cat = "files", title = "文档/Markdown 自动折行", desc = "Markdown 与纯文本文件中长行自动折行" },
 	["files.attachments"] = { cat = "files", title = "Markdown 粘贴图片保存目录", desc = "向 Markdown 粘贴图片时的相对保存路径（留空保存在同目录）" },
+	["files.external_editor"] = { cat = "files", title = "外部编辑器命令", desc = "点击「在编辑器中打开」时启动的外部程序及参数（如 code --wait），Git 块同样使用此设置" },
 	["file_tree.open"] = { cat = "files", title = "显示文件树侧栏", desc = "当前是否展开左侧文件树面板" },
 	["file_tree.width"] = { cat = "files", title = "文件树侧栏宽度 (px)", desc = "左侧文件树面板宽度（180–560）" },
 	["file_tree.compact"] = { cat = "files", title = "折叠单一子目录链", desc = "将只含单个子目录的路径链合并显示为一行" },
